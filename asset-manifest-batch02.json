@@ -1,0 +1,38 @@
+[
+  {
+    "path": "public/assets/hero/hero-001-sky.webp",
+    "width": 1672,
+    "height": 941,
+    "alpha": true
+  },
+  {
+    "path": "public/assets/hero/hero-004-mountains.png",
+    "width": 2172,
+    "height": 724,
+    "alpha": true
+  },
+  {
+    "path": "public/assets/hero/hero-005-hills.png",
+    "width": 2172,
+    "height": 724,
+    "alpha": true
+  },
+  {
+    "path": "public/assets/hero/hero-006-farmland.png",
+    "width": 2115,
+    "height": 743,
+    "alpha": true
+  },
+  {
+    "path": "public/assets/hero/hero-007-forest.png",
+    "width": 2172,
+    "height": 724,
+    "alpha": true
+  },
+  {
+    "path": "public/assets/hero/hero-008-meadow.png",
+    "width": 2172,
+    "height": 724,
+    "alpha": true
+  }
+]
