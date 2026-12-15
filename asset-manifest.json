@@ -1,0 +1,282 @@
+[
+  {
+    "path": "public/assets/animation/ani-001-sun.png",
+    "width": 1254,
+    "height": 1254,
+    "alpha": true,
+    "source": "a_watercolor_style_sun_illustration_on_a_transpare.png",
+    "derived": false
+  },
+  {
+    "path": "public/assets/animation/ani-002-cloud-01.png",
+    "width": 1536,
+    "height": 1024,
+    "alpha": true,
+    "source": "a_standalone_watercolor_style_cloud_illustration_o.png",
+    "derived": false
+  },
+  {
+    "path": "public/assets/animation/ani-003-tree-01.png",
+    "width": 1254,
+    "height": 1254,
+    "alpha": true,
+    "source": "a_watercolor_style_illustration_of_a_tree_on_a_tra.png",
+    "derived": false
+  },
+  {
+    "path": "public/assets/animation/ani-004-grass-flowers.png",
+    "width": 1536,
+    "height": 1024,
+    "alpha": true,
+    "source": "a_transparent_background_watercolor_style_illustra.png",
+    "derived": false
+  },
+  {
+    "path": "public/assets/animation/ani-005-butterfly-sheet.png",
+    "width": 2172,
+    "height": 724,
+    "alpha": true,
+    "source": "a_horizontal_strip_with_8_watercolor_style_butterf.png",
+    "derived": false
+  },
+  {
+    "path": "public/assets/animation/ani-006-bird-sheet.png",
+    "width": 2172,
+    "height": 724,
+    "alpha": true,
+    "source": "a_horizontal_sprite_sheet_on_a_transparent_checker.png",
+    "derived": false
+  },
+  {
+    "path": "public/assets/animation/ani-008-farmer-sheet.png",
+    "width": 2172,
+    "height": 724,
+    "alpha": true,
+    "source": "a_transparent_background_sprite_sheet_watercolor_i.png",
+    "derived": false
+  },
+  {
+    "path": "public/assets/animation/ani-009-truck.png",
+    "width": 1774,
+    "height": 887,
+    "alpha": true,
+    "source": "a_watercolor_style_illustration_on_a_transparent_b.png",
+    "derived": false
+  },
+  {
+    "path": "public/assets/animation/ani-010-harvest.png",
+    "width": 1536,
+    "height": 1024,
+    "alpha": true,
+    "source": "a_watercolor_watercolor_style_illustration_on_a_tr.png",
+    "derived": false
+  },
+  {
+    "path": "public/assets/animation/ani-011-growth-sheet.png",
+    "width": 2172,
+    "height": 724,
+    "alpha": true,
+    "source": "a_clean_transparent_background_illustration_of_eig.png",
+    "derived": false
+  },
+  {
+    "path": "public/assets/source/ani-007-sheet.png",
+    "width": 1536,
+    "height": 1024,
+    "alpha": true,
+    "source": "a_transparent_background_png_illustration_of_four.png",
+    "derived": false
+  },
+  {
+    "path": "public/assets/animation/ani-007-green.png",
+    "width": 768,
+    "height": 512,
+    "alpha": true,
+    "source": "a_transparent_background_png_illustration_of_four.png",
+    "derived": true
+  },
+  {
+    "path": "public/assets/animation/ani-007-ginkgo.png",
+    "width": 768,
+    "height": 512,
+    "alpha": true,
+    "source": "a_transparent_background_png_illustration_of_four.png",
+    "derived": true
+  },
+  {
+    "path": "public/assets/animation/ani-007-red.png",
+    "width": 768,
+    "height": 512,
+    "alpha": true,
+    "source": "a_transparent_background_png_illustration_of_four.png",
+    "derived": true
+  },
+  {
+    "path": "public/assets/animation/ani-007-olive.png",
+    "width": 768,
+    "height": 512,
+    "alpha": true,
+    "source": "a_transparent_background_png_illustration_of_four.png",
+    "derived": true
+  },
+  {
+    "path": "public/assets/source/ani-012-sheet.png",
+    "width": 1536,
+    "height": 1024,
+    "alpha": true,
+    "source": "a_transparent_png_style_image_with_four_watercolor.png",
+    "derived": false
+  },
+  {
+    "path": "public/assets/animation/ani-012-green.png",
+    "width": 768,
+    "height": 512,
+    "alpha": true,
+    "source": "a_transparent_png_style_image_with_four_watercolor.png",
+    "derived": true
+  },
+  {
+    "path": "public/assets/animation/ani-012-yellow.png",
+    "width": 768,
+    "height": 512,
+    "alpha": true,
+    "source": "a_transparent_png_style_image_with_four_watercolor.png",
+    "derived": true
+  },
+  {
+    "path": "public/assets/animation/ani-012-blue.png",
+    "width": 768,
+    "height": 512,
+    "alpha": true,
+    "source": "a_transparent_png_style_image_with_four_watercolor.png",
+    "derived": true
+  },
+  {
+    "path": "public/assets/animation/ani-012-orange.png",
+    "width": 768,
+    "height": 512,
+    "alpha": true,
+    "source": "a_transparent_png_style_image_with_four_watercolor.png",
+    "derived": true
+  },
+  {
+    "path": "public/assets/animation/ani-008-farmer-walk.png",
+    "width": 2172,
+    "height": 362,
+    "alpha": true,
+    "source": "a_transparent_background_sprite_sheet_watercolor_i.png",
+    "derived": true
+  },
+  {
+    "path": "public/assets/animation/ani-008-farmer-harvest.png",
+    "width": 2172,
+    "height": 362,
+    "alpha": true,
+    "source": "a_transparent_background_sprite_sheet_watercolor_i.png",
+    "derived": true
+  },
+  {
+    "path": "public/assets/hero/hero-desktop.webp",
+    "width": 1672,
+    "height": 941,
+    "alpha": false,
+    "source": "a_watercolor_watercolor_textured_hand_painted_lan.png",
+    "derived": false
+  },
+  {
+    "path": "public/assets/hero/hero-mobile-draft.webp",
+    "width": 1047,
+    "height": 1501,
+    "alpha": false,
+    "source": "a_watercolor_style_hand_painted_countryside_lands.png",
+    "derived": false
+  },
+  {
+    "path": "public/assets/source/hero-first.png",
+    "width": 1047,
+    "height": 1501,
+    "alpha": false,
+    "source": "a_watercolor_style_illustration_matching_the_soft.png",
+    "derived": false
+  },
+  {
+    "path": "public/assets/source/brand-board-v1.png",
+    "width": 1536,
+    "height": 1024,
+    "alpha": false,
+    "source": "a_large_illustrative_asset_board_in_watercolor_wat.png",
+    "derived": false
+  },
+  {
+    "path": "public/assets/source/brand-board-v2.png",
+    "width": 1536,
+    "height": 1024,
+    "alpha": false,
+    "source": "a_watercolor_hand_painted_style_brand_asset_board.png",
+    "derived": false
+  },
+  {
+    "path": "public/assets/source/landscape-board.png",
+    "width": 1536,
+    "height": 1024,
+    "alpha": false,
+    "source": "a_clean_transparent_background_illustration_sheet.png",
+    "derived": false
+  },
+  {
+    "path": "public/assets/drafts/hero/sky.png",
+    "width": 510,
+    "height": 140,
+    "alpha": false,
+    "source": "a_clean_transparent_background_illustration_sheet.png",
+    "derived": true
+  },
+  {
+    "path": "public/assets/drafts/hero/mountains.png",
+    "width": 520,
+    "height": 140,
+    "alpha": false,
+    "source": "a_clean_transparent_background_illustration_sheet.png",
+    "derived": true
+  },
+  {
+    "path": "public/assets/drafts/hero/hills.png",
+    "width": 506,
+    "height": 140,
+    "alpha": false,
+    "source": "a_clean_transparent_background_illustration_sheet.png",
+    "derived": true
+  },
+  {
+    "path": "public/assets/drafts/hero/farmland.png",
+    "width": 405,
+    "height": 184,
+    "alpha": false,
+    "source": "a_clean_transparent_background_illustration_sheet.png",
+    "derived": true
+  },
+  {
+    "path": "public/assets/drafts/hero/forest.png",
+    "width": 390,
+    "height": 184,
+    "alpha": false,
+    "source": "a_clean_transparent_background_illustration_sheet.png",
+    "derived": true
+  },
+  {
+    "path": "public/assets/drafts/hero/meadow.png",
+    "width": 380,
+    "height": 184,
+    "alpha": false,
+    "source": "a_clean_transparent_background_illustration_sheet.png",
+    "derived": true
+  },
+  {
+    "path": "public/assets/drafts/hero/path.png",
+    "width": 361,
+    "height": 184,
+    "alpha": false,
+    "source": "a_clean_transparent_background_illustration_sheet.png",
+    "derived": true
+  }
+]
