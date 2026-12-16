@@ -1,0 +1,125 @@
+// 首頁內容。商品、產區依專案 12/15 決定與 113 年農情統計核對的測站產區。
+// 最新情報目前是「示意資料」，等後端 /api/v1 情報卡上線後改成 API 讀取。
+
+export type RegionId = 'yilan' | 'nantou' | 'changhua' | 'yunlin' | 'import'
+
+export interface Region {
+  id: RegionId
+  name: string
+  detail: string
+  /** 在地圖 viewBox(0 0 200 300) 裡的位置 */
+  x: number
+  y: number
+}
+
+export const regions: Region[] = [
+  { id: 'yilan', name: '宜蘭', detail: '大同（南山）', x: 133, y: 78 },
+  { id: 'nantou', name: '南投', detail: '仁愛（梅峰）', x: 112, y: 112 },
+  { id: 'changhua', name: '彰化', detail: '溪州・埔鹽・芳苑', x: 44, y: 120 },
+  { id: 'yunlin', name: '雲林', detail: '土庫・古坑', x: 46, y: 146 },
+  { id: 'import', name: '進口', detail: '關務署進口月報', x: 14, y: 232 },
+]
+
+export type Tone = 'green' | 'yellow' | 'orange' | 'blue'
+
+export interface Crop {
+  id: string
+  name: string
+  /** 產區文字 */
+  origin: string
+  regions: RegionId[]
+  track: string
+  note?: string
+  tone: Tone
+}
+
+export const crops: Crop[] = [
+  { id: 'cabbage', name: '甘藍', origin: '宜蘭大同・南投仁愛・雲林', regions: ['yilan', 'nantou', 'yunlin'], track: '供苗、行情、採收期', tone: 'green' },
+  { id: 'napa', name: '大白菜', origin: '彰化溪州', regions: ['changhua'], track: '供苗、行情、進口月報', tone: 'green' },
+  { id: 'cauliflower', name: '花椰菜', origin: '彰化埔鹽', regions: ['changhua'], track: '供苗、行情', note: '指白花椰菜，不含青花菜', tone: 'yellow' },
+  { id: 'scallion', name: '青蔥', origin: '彰化芳苑・埔鹽', regions: ['changhua'], track: '颱風事件、行情、休市', tone: 'green' },
+  { id: 'orange', name: '柳橙', origin: '雲林古坑', regions: ['yunlin', 'import'], track: '行情、進口貿易', note: '年度產量面積於第二階段加入', tone: 'orange' },
+  { id: 'apple', name: '蘋果', origin: '進口為主', regions: ['import'], track: '進口月報、國別、行情', tone: 'orange' },
+  { id: 'cherry', name: '櫻桃', origin: '進口', regions: ['import'], track: '進口月報、國別、行情', tone: 'blue' },
+]
+
+export const reasons = [
+  {
+    no: '01',
+    title: '看上游',
+    body: '供苗株數、採收期、產量與進口，一個月前就看得到的訊號。',
+    image: '/assets/web/harvest.webp',
+  },
+  {
+    no: '02',
+    title: '看事件',
+    body: '颱風來了，過去幾次量價怎麼變？用歷史事件當參考。',
+    image: '/assets/web/cloud.webp',
+  },
+  {
+    no: '03',
+    title: '看出處',
+    body: '每張情報卡都標來源、觀測期和發布日，不知道的就寫不知道。',
+    image: '/assets/web/tree.webp',
+  },
+]
+
+export interface NewsItem {
+  date: string
+  title: string
+}
+
+export interface NewsCategory {
+  name: string
+  tone: Tone
+  featured: string
+  items: NewsItem[]
+}
+
+/** 示意資料：版面用，不是真實情報。 */
+export const newsCategories: NewsCategory[] = [
+  {
+    name: '行情預警',
+    tone: 'orange',
+    featured: '[示意] 甘藍到貨量連續一週高於近三年同期',
+    items: [
+      { date: '[日期]', title: '[示意] 青蔥休市前後到貨變化' },
+      { date: '[日期]', title: '[示意] 大白菜代表規格價差擴大' },
+    ],
+  },
+  {
+    name: '供苗與 30 日展望',
+    tone: 'green',
+    featured: '[示意] 本月甘藍供苗株數與去年同期比較',
+    items: [
+      { date: '[日期]', title: '[示意] 花椰菜供苗月報更新' },
+      { date: '[日期]', title: '[示意] 結球白菜供苗觀察' },
+    ],
+  },
+  {
+    name: '颱風事件',
+    tone: 'blue',
+    featured: '[示意] 過去颱風事件後青蔥量價回顧',
+    items: [
+      { date: '[日期]', title: '[示意] 產區測站雨量與陣風紀錄' },
+      { date: '[日期]', title: '[示意] 颱風事件清單更新' },
+    ],
+  },
+  {
+    name: '進口貿易',
+    tone: 'yellow',
+    featured: '[示意] 蘋果進口量按國別月報',
+    items: [
+      { date: '[日期]', title: '[示意] 櫻桃進口季節開始' },
+      { date: '[日期]', title: '[示意] 柳橙進口與批發到貨量對照' },
+    ],
+  },
+]
+
+export const links = {
+  // TODO：登入頁與 LINE 官方帳號網址確定後替換
+  login: '/login',
+  line: '#line',
+  allNews: '#news',
+  sources: '#sources',
+}
