@@ -117,10 +117,12 @@ export function BottomPair() {
 
       <section className="flex flex-col gap-4">
         <SubTitle id="contact" title="我們可以幫忙" icon="/assets/web/tree.webp" />
-        <div className="flex gap-4">
+        <div className="flex items-center gap-4">
           <img src="/assets/web/harvest.webp" alt="" aria-hidden="true" className="h-20 w-24 shrink-0 object-contain" />
-          <p className="text-[14px] leading-[1.9] text-ink-soft">
-            蔬果小道不替你喊價。我們把供苗、行情、氣象、颱風與進口資料放在一起，價格預測只當參考，報價還是由你決定。尊重現場的經驗，補上原本看不到的那一塊。
+          <p className="font-serif text-[18px] leading-[1.8] font-bold text-forest">
+            我們提供官方可信任消息，
+            <br />
+            你喊價！你報價！
           </p>
         </div>
         <ul className="flex flex-col gap-1 pl-1 text-[14px]">
