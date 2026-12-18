@@ -1,0 +1,55 @@
+@import 'tailwindcss';
+
+/* 品牌配色：取自 public/assets/source/brand-board-v2.png */
+@theme {
+  --color-forest: #46683c; /* 森林綠（主色） */
+  --color-field: #91b65c; /* 田野綠 */
+  --color-sprout: #c6dc97; /* 嫩芽綠 */
+  --color-sky: #a8d3e4; /* 天空藍 */
+  --color-mountain: #8da9c3; /* 山景藍 */
+  --color-sun: #ebd078; /* 陽光黃 */
+  --color-carrot: #df925d; /* 胡蘿蔔橘 */
+  --color-tomato: #cc705b; /* 番茄紅（預警） */
+  --color-paper: #f7f5ec; /* 米白紙（背景） */
+  --color-ink: #304538; /* 深墨綠（文字） */
+  --color-ink-soft: #55665a;
+
+  --font-sans: 'Noto Sans TC', system-ui, sans-serif;
+  --font-serif: 'Noto Serif TC', 'Noto Sans TC', serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  @apply bg-paper font-sans text-ink antialiased;
+}
+
+@keyframes drift {
+  from { transform: translateX(-30vw); }
+  to { transform: translateX(110vw); }
+}
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes glow {
+  0%, 100% { transform: scale(1); opacity: 0.95; }
+  50% { transform: scale(1.06); opacity: 1; }
+}
+@keyframes drive {
+  from { transform: translateX(-200px); }
+  to { transform: translateX(calc(100vw + 40px)); }
+}
+
+.anim-drift { animation: drift linear infinite; }
+.anim-bob { animation: bob 3.2s ease-in-out infinite; }
+.anim-glow { animation: glow 6s ease-in-out infinite; }
+.anim-drive { animation: drive 22s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .anim-drift, .anim-bob, .anim-glow, .anim-drive { animation: none; }
+}
