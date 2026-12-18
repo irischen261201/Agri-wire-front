@@ -120,7 +120,7 @@ export function BottomPair() {
         <div className="flex gap-4">
           <img src="/assets/web/harvest.webp" alt="" aria-hidden="true" className="h-20 w-24 shrink-0 object-contain" />
           <p className="text-[14px] leading-[1.9] text-ink-soft">
-            蔬果小道不預測價格。我們把供苗、行情、氣象、颱風與進口資料放在一起，報價還是由你決定。尊重現場的經驗，補上原本看不到的那一塊。
+            蔬果小道不替你喊價。我們把供苗、行情、氣象、颱風與進口資料放在一起，價格預測只當參考，報價還是由你決定。尊重現場的經驗，補上原本看不到的那一塊。
           </p>
         </div>
         <ul className="flex flex-col gap-1 pl-1 text-[14px]">
@@ -139,12 +139,12 @@ export function Sidebar() {
     <aside className="flex flex-col gap-5" aria-label="側欄">
       <section className="overflow-hidden rounded-xl border-2 border-field bg-white">
         <h2 className="bg-field px-4 py-2 text-center text-[15px] leading-snug font-bold text-white">
-          比一比就懂
+          價格預測
           <br />
-          為什麼不預測價格？
+          只當參考
         </h2>
         <div className="flex flex-col gap-3 p-4 text-[13px] leading-relaxed text-ink-soft">
-          <p>「系統說明天多少錢」不一定可信。我們只給看得到出處的資料，讓你自己判斷。</p>
+          <p>商品頁可展開未來 4 週的週均價參考區間（80%），但不給建議報價。判斷的主角，還是看得到出處的上游資料。</p>
           <a href="#why" className="rounded-full bg-forest py-2 text-center font-medium text-white hover:bg-ink">→ 詳細說明</a>
         </div>
       </section>
