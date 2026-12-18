@@ -1,53 +1,58 @@
 import { links } from '../data/home'
+import Logo from './Logo'
 
+/**
+ * 首屏：滿版水彩插畫＋左側直式標誌卡（版面參考：插畫橫幅左上疊一張直式白卡）。
+ * 右上角是小型工具連結。
+ */
 export default function Hero() {
   return (
     <section id="top" className="relative overflow-hidden">
-      {/* 飄過的雲 */}
-      <img src="/assets/web/cloud.webp" alt="" aria-hidden="true" className="anim-drift pointer-events-none absolute top-6 left-0 z-0 w-48 opacity-70 md:w-64" style={{ animationDuration: '70s' }} />
-      <img src="/assets/web/cloud.webp" alt="" aria-hidden="true" className="anim-drift pointer-events-none absolute top-40 left-0 z-0 hidden w-36 opacity-50 md:block" style={{ animationDuration: '95s', animationDelay: '-40s' }} />
+      {/* 工具連結 */}
+      <div className="absolute top-0 right-0 z-20 hidden rounded-bl-xl bg-white/85 px-4 text-[13px] text-ink-soft md:flex">
+        <a href={links.faq} className="px-3 py-2.5 hover:text-ink">常見問題</a>
+        <span className="py-2.5 text-ink/20" aria-hidden="true">|</span>
+        <a href={links.sources} className="px-3 py-2.5 hover:text-ink">資料來源</a>
+        <span className="py-2.5 text-ink/20" aria-hidden="true">|</span>
+        <a href={links.contact} className="px-3 py-2.5 hover:text-ink">聯絡我們</a>
+      </div>
 
-      <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-10 px-5 pt-10 pb-16 md:px-10 lg:grid-cols-[5fr_7fr] lg:gap-14 lg:pt-16 lg:pb-24">
-        <div className="flex flex-col gap-6">
-          <p className="text-[13px] font-medium tracking-[0.22em] text-field">AGRI-WIRE・農業經濟情報</p>
-          <h1 className="font-serif text-[40px] leading-[1.3] font-bold text-ink md:text-[52px]">
-            超越價格，
-            <br />
-            看懂<span className="relative whitespace-nowrap">
-              農業經濟
-              <svg className="absolute -bottom-2 left-0 w-full" height="12" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true">
-                <path d="M2 8 Q50 2 100 7 T198 5" fill="none" stroke="#EBD078" strokeWidth="5" strokeLinecap="round" />
-              </svg>
-            </span>
-          </h1>
-          <p className="max-w-xl text-[17px] leading-[1.9] text-ink-soft">
-            把散在各處的官方產銷資料，整理成行口、供貨商與中盤商提前一個月報價時用得上的情報。每一筆都標出來源，看得到出處。
-          </p>
-          <div className="flex flex-wrap gap-3">
-            <a href="#map" className="inline-flex items-center gap-2 rounded-full bg-forest px-7 py-3.5 font-medium text-white shadow-sm transition hover:bg-ink">
-              看七項商品
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" /></svg>
-            </a>
-            <a href={links.line} className="inline-flex rounded-full border-2 border-forest bg-white/60 px-7 py-3.5 font-medium text-forest transition hover:bg-forest/10">
-              加 LINE 收預警
-            </a>
-          </div>
-        </div>
+      {/* 插畫 */}
+      <div className="relative h-[300px] sm:h-[420px] lg:h-[540px]">
+        <picture>
+          <source media="(max-width: 640px)" srcSet="/assets/hero/hero-mobile-draft.webp" />
+          <img
+            src="/assets/hero/hero-desktop.webp"
+            alt="水彩插畫：雪山、丘陵與田地前，堆著高麗菜、白花椰菜、青蔥等新鮮蔬果"
+            width={1672}
+            height={941}
+            className="absolute inset-0 h-full w-full object-cover object-[60%_70%]"
+          />
+        </picture>
+        <img src="/assets/web/cloud.webp" alt="" aria-hidden="true" className="anim-drift pointer-events-none absolute top-10 left-0 w-40 opacity-80 md:w-56" style={{ animationDuration: '80s' }} />
+        {/* 底部漸淡到紙色，像參考圖插畫下緣暈開 */}
+        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-paper" aria-hidden="true" />
+      </div>
 
-        <div className="relative">
-          <picture>
-            <source media="(max-width: 640px)" srcSet="/assets/hero/hero-mobile-draft.webp" />
-            <img
-              src="/assets/hero/hero-desktop.webp"
-              alt="水彩插畫：雪山、丘陵與田地前，堆著高麗菜、白花椰菜、青蔥等新鮮蔬果"
-              width={1672}
-              height={941}
-              className="w-full rounded-[32px] shadow-[0_20px_50px_-24px_rgba(48,69,56,0.45)]"
-            />
-          </picture>
-          <img src="/assets/web/leaf-green.webp" alt="" aria-hidden="true" className="anim-bob absolute -bottom-8 -left-6 w-24 rotate-[-18deg] md:w-28" />
-          <img src="/assets/web/leaf-ginkgo.webp" alt="" aria-hidden="true" className="anim-bob absolute -top-6 -right-3 w-16 rotate-[24deg] md:w-20" style={{ animationDelay: '-1.4s' }} />
-        </div>
+      {/* 直式標誌卡 */}
+      <div className="absolute top-0 left-4 z-10 flex w-[132px] flex-col items-center gap-4 rounded-b-2xl bg-white/95 px-3 pt-4 pb-5 shadow-[0_10px_30px_-16px_rgba(48,69,56,0.5)] sm:left-8 sm:w-[156px] lg:left-[max(2rem,calc((100vw-1120px)/2))]">
+        <p className="text-center text-[11px] leading-snug text-ink-soft">
+          農業經濟情報
+          <br />
+          官方資料・標明出處
+        </p>
+        <a href="#top" aria-label="蔬果小道 首頁" className="rounded-full bg-sprout/40 p-3">
+          <Logo stacked />
+        </a>
+        <p
+          className="hidden font-serif text-[17px] leading-[1.9] font-bold tracking-[0.12em] text-forest sm:block"
+          style={{ writingMode: 'vertical-rl' }}
+        >
+          超越價格，
+          <br />
+          看懂農業經濟
+        </p>
+        <p className="text-[10px] font-medium tracking-[0.2em] text-field">AGRI-WIRE</p>
       </div>
     </section>
   )

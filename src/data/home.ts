@@ -43,25 +43,27 @@ export const crops: Crop[] = [
   { id: 'cherry', name: '櫻桃', origin: '進口', regions: ['import'], track: '進口月報、國別、行情', tone: 'blue' },
 ]
 
-export const reasons = [
-  {
-    no: '01',
-    title: '看上游',
-    body: '供苗株數、採收期、產量與進口，一個月前就看得到的訊號。',
-    image: '/assets/web/harvest.webp',
-  },
-  {
-    no: '02',
-    title: '看事件',
-    body: '颱風來了，過去幾次量價怎麼變？用歷史事件當參考。',
-    image: '/assets/web/cloud.webp',
-  },
-  {
-    no: '03',
-    title: '看出處',
-    body: '每張情報卡都標來源、觀測期和發布日，不知道的就寫不知道。',
-    image: '/assets/web/tree.webp',
-  },
+export interface Reason {
+  no: string
+  title: string
+  label: string
+  image: string
+}
+
+/** 「看得懂的理由」五張卡（版面參考：中央徽章＋五張理由卡）。 */
+export const reasons: Reason[] = [
+  { no: '01', title: '看上游', label: '供苗株數與採收期', image: '/assets/web/harvest.webp' },
+  { no: '02', title: '看產地', label: '產區測站的雨量與風', image: '/assets/web/sun.webp' },
+  { no: '03', title: '看事件', label: '颱風前後的量價變化', image: '/assets/web/cloud.webp' },
+  { no: '04', title: '看進口', label: '關務署進口月報與國別', image: '/assets/web/truck.webp' },
+  { no: '05', title: '看出處', label: '每個數字都標來源', image: '/assets/web/tree.webp' },
+]
+
+/** 報價試算三步驟。系統只算風險，不給建議價（SRS 非目標）。 */
+export const quoteSteps = [
+  { step: '步驟 1', title: '選商品與供貨期', image: '/assets/web/harvest.webp' },
+  { step: '步驟 2', title: '輸入你的報價與進貨成本', image: '/assets/web/truck.webp' },
+  { step: '步驟 3', title: '看歷史情境下的毛利', image: '/assets/web/sun.webp' },
 ]
 
 export interface NewsItem {
@@ -122,4 +124,14 @@ export const links = {
   line: '#line',
   allNews: '#news',
   sources: '#sources',
+  contact: '#contact',
+  faq: '#faq',
 }
+
+/** 側欄橫幅（版面參考右側那排）。 */
+export const sideBanners = [
+  { title: '加入 LINE 官方帳號', sub: '核准後的預警才會推播', image: '/assets/web/leaf-green.webp', href: '#line' },
+  { title: '資料來源與更新狀態', sub: '農業部・氣象署・關務署', image: '/assets/web/tree.webp', href: '#sources' },
+  { title: '颱風事件回顧', sub: '只收已核准、有陸警的事件', image: '/assets/web/cloud.webp', href: '#news' },
+  { title: '進口貿易月報', sub: '大白菜・柳橙・蘋果・櫻桃', image: '/assets/web/truck.webp', href: '#news' },
+]

@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { crops, regions, type RegionId } from '../data/home'
 import CropBadge from './CropBadge'
+import { SubTitle } from './Sections'
 
 // 臺灣海岸線簡化點（經緯度換算到 200×300 viewBox），用 Catmull-Rom 轉成圓滑曲線，像手繪。
 const coast: [number, number][] = [
@@ -37,17 +38,12 @@ export default function ProduceMap() {
   const activeRegion = regions.find((r) => r.id === region)
 
   return (
-    <section id="map" className="bg-white pt-10 pb-20 md:pb-24">
-      <div className="mx-auto flex max-w-7xl flex-col gap-10 px-5 md:px-10">
-        <div className="flex flex-col items-center gap-2 text-center">
-          <p className="text-[13px] font-medium tracking-[0.22em] text-field">PRODUCE MAP</p>
-          <h2 className="font-serif text-[32px] font-bold md:text-[36px]">產地地圖</h2>
-          <p className="text-ink-soft">七項商品，各自追蹤最關鍵的上游訊號</p>
-        </div>
-
-        <div className="grid items-start gap-8 lg:grid-cols-[minmax(280px,4fr)_8fr] lg:gap-12">
+    <section className="flex flex-col gap-6">
+      <SubTitle id="map" title="七項商品產地" sub="每項商品各自追蹤最關鍵的上游訊號" icon="/assets/web/grass.webp" />
+      <div>
+        <div className="grid items-start gap-6 md:grid-cols-[minmax(220px,4fr)_7fr]">
           {/* 地圖 */}
-          <div className="relative mx-auto w-full max-w-sm rounded-[28px] bg-paper p-6 lg:sticky lg:top-24">
+          <div className="relative mx-auto w-full max-w-xs rounded-[28px] bg-paper p-5 md:sticky md:top-24">
             <svg viewBox="0 0 200 300" className="relative w-full" role="img" aria-label="臺灣手繪地圖，標出甘藍、大白菜、花椰菜、青蔥、柳橙的主要產區，以及進口商品">
               <path d={outline} fill="#C6DC97" fillOpacity="0.55" stroke="#46683C" strokeWidth="2" strokeLinejoin="round" />
               <path d={outline} fill="none" stroke="#91B65C" strokeWidth="1" strokeDasharray="3 5" transform="translate(2 2)" opacity="0.7" />
@@ -90,7 +86,7 @@ export default function ProduceMap() {
           </div>
 
           {/* 商品卡 */}
-          <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          <ul className="grid gap-4 sm:grid-cols-2">
             {crops.map((c) => {
               const dim = region !== null && !c.regions.includes(region)
               return (
