@@ -18,17 +18,19 @@ export default function Hero() {
       </div>
 
       {/* 插畫 */}
-      <div className="relative pt-16 sm:h-[460px] sm:pt-4 lg:h-[580px]">
-        {/* 主視覺（A2 直式插畫）：保留它的暈開外形，不裁切；手機靠右讓出標誌卡，桌機置中 */}
+      <div className="relative overflow-hidden pt-16 sm:h-[480px] sm:pt-0 lg:h-[640px]">
+        {/* 主視覺（A2 直式插畫）：手機保留暈開外形、靠右讓出標誌卡；桌機滿版裁切 */}
         <img
           src="/assets/hero/hero-mobile.webp"
           alt="水彩插畫：群山腳下的田野、道路與村落"
           width={1211}
           height={1299}
-          className="relative ml-auto block w-[88%] sm:mx-auto sm:h-full sm:w-auto"
+          className="relative ml-auto block w-[88%] sm:absolute sm:inset-0 sm:h-full sm:w-full sm:scale-110 sm:object-cover sm:object-[50%_38%]"
         />
         <img src="/assets/web/cloud.webp" alt="" aria-hidden="true" className="anim-drift pointer-events-none absolute top-10 left-0 w-40 opacity-80 md:w-56" style={{ animationDuration: '80s' }} />
         <img src="/assets/web/cloud.webp" alt="" aria-hidden="true" className="anim-drift pointer-events-none absolute top-48 left-0 hidden w-40 opacity-60 md:block" style={{ animationDuration: '110s', animationDelay: '-55s' }} />
+        {/* 底部漸淡到紙色 */}
+        <div className="absolute inset-x-0 bottom-0 hidden h-28 bg-gradient-to-b from-transparent to-paper sm:block" aria-hidden="true" />
       </div>
 
       {/* 直式標誌卡 */}
