@@ -31,16 +31,18 @@ export interface Crop {
   track: string
   note?: string
   tone: Tone
+  /** 單品插畫（A11–A17） */
+  image: string
 }
 
 export const crops: Crop[] = [
-  { id: 'cabbage', name: '甘藍', origin: '宜蘭大同・南投仁愛・雲林', regions: ['yilan', 'nantou', 'yunlin'], track: '供苗、行情、採收期', tone: 'green' },
-  { id: 'napa', name: '大白菜', origin: '彰化溪州', regions: ['changhua'], track: '供苗、行情、進口月報', tone: 'green' },
-  { id: 'cauliflower', name: '花椰菜', origin: '彰化埔鹽', regions: ['changhua'], track: '供苗、行情', note: '指白花椰菜，不含青花菜', tone: 'yellow' },
-  { id: 'scallion', name: '青蔥', origin: '彰化芳苑・埔鹽', regions: ['changhua'], track: '颱風事件、行情、休市', tone: 'green' },
-  { id: 'orange', name: '柳橙', origin: '雲林古坑', regions: ['yunlin', 'import'], track: '行情、進口貿易', note: '年度產量面積於第二階段加入', tone: 'orange' },
-  { id: 'apple', name: '蘋果', origin: '進口為主', regions: ['import'], track: '進口月報、國別、行情', tone: 'orange' },
-  { id: 'cherry', name: '櫻桃', origin: '進口', regions: ['import'], track: '進口月報、國別、行情', tone: 'blue' },
+  { id: 'cabbage', name: '甘藍', origin: '宜蘭大同・南投仁愛・雲林', regions: ['yilan', 'nantou', 'yunlin'], track: '供苗、行情、採收期', tone: 'green', image: '/assets/illust/crop-cabbage.webp' },
+  { id: 'napa', name: '大白菜', origin: '彰化溪州', regions: ['changhua'], track: '供苗、行情、進口月報', tone: 'green', image: '/assets/illust/crop-napa.webp' },
+  { id: 'cauliflower', name: '花椰菜', origin: '彰化埔鹽', regions: ['changhua'], track: '供苗、行情', note: '指白花椰菜，不含青花菜', tone: 'yellow', image: '/assets/illust/crop-cauliflower.webp' },
+  { id: 'scallion', name: '青蔥', origin: '彰化芳苑・埔鹽', regions: ['changhua'], track: '颱風事件、行情、休市', tone: 'green', image: '/assets/illust/crop-scallion.webp' },
+  { id: 'orange', name: '柳橙', origin: '雲林古坑', regions: ['yunlin', 'import'], track: '行情、進口貿易', note: '年度產量面積於第二階段加入', tone: 'orange', image: '/assets/illust/crop-orange.webp' },
+  { id: 'apple', name: '蘋果', origin: '進口為主', regions: ['import'], track: '進口月報、國別、行情', tone: 'orange', image: '/assets/illust/crop-apple.webp' },
+  { id: 'cherry', name: '櫻桃', origin: '進口', regions: ['import'], track: '進口月報、國別、行情', tone: 'blue', image: '/assets/illust/crop-cherry.webp' },
 ]
 
 export interface Reason {
@@ -52,18 +54,18 @@ export interface Reason {
 
 /** 「看得懂的理由」五張卡（版面參考：中央徽章＋五張理由卡）。 */
 export const reasons: Reason[] = [
-  { no: '01', title: '看上游', label: '供苗株數與採收期', image: '/assets/web/harvest.webp' },
-  { no: '02', title: '看產地', label: '產區測站的雨量與風', image: '/assets/web/sun.webp' },
-  { no: '03', title: '看事件', label: '颱風前後的量價變化', image: '/assets/web/cloud.webp' },
-  { no: '04', title: '看進口', label: '關務署進口月報與國別', image: '/assets/web/truck.webp' },
-  { no: '05', title: '看出處', label: '每個數字都標來源', image: '/assets/web/tree.webp' },
+  { no: '01', title: '看上游', label: '供苗株數與採收期', image: '/assets/illust/reason-01-seedling.webp' },
+  { no: '02', title: '看產地', label: '產區測站的雨量與風', image: '/assets/illust/reason-02-station.webp' },
+  { no: '03', title: '看事件', label: '颱風前後的量價變化', image: '/assets/illust/reason-03-typhoon.webp' },
+  { no: '04', title: '看進口', label: '關務署進口月報與國別', image: '/assets/illust/reason-04-ship.webp' },
+  { no: '05', title: '看出處', label: '每個數字都標來源', image: '/assets/illust/reason-05-magnifier.webp' },
 ]
 
 /** 報價試算三步驟。系統只算風險，不給建議價（SRS 非目標）。 */
 export const quoteSteps = [
-  { step: '步驟 1', title: '選商品與供貨期', image: '/assets/web/harvest.webp' },
-  { step: '步驟 2', title: '輸入你的報價與進貨成本', image: '/assets/web/truck.webp' },
-  { step: '步驟 3', title: '看歷史情境下的毛利', image: '/assets/web/sun.webp' },
+  { step: '步驟 1', title: '選商品與供貨期', image: '/assets/illust/step-1-calendar.webp' },
+  { step: '步驟 2', title: '輸入你的報價與進貨成本', image: '/assets/illust/step-2-quote.webp' },
+  { step: '步驟 3', title: '看歷史情境下的毛利', image: '/assets/illust/step-3-margin.webp' },
 ]
 
 export interface NewsItem {
@@ -131,7 +133,7 @@ export const links = {
 /** 側欄橫幅（版面參考右側那排）。 */
 export const sideBanners = [
   { title: '加入 LINE 官方帳號', sub: '核准後的預警才會推播', image: '/assets/web/leaf-green.webp', href: '#line' },
-  { title: '資料來源與更新狀態', sub: '農業部・氣象署・關務署', image: '/assets/web/tree.webp', href: '#sources' },
-  { title: '颱風事件回顧', sub: '只收已核准、有陸警的事件', image: '/assets/web/cloud.webp', href: '#news' },
-  { title: '進口貿易月報', sub: '大白菜・柳橙・蘋果・櫻桃', image: '/assets/web/truck.webp', href: '#news' },
+  { title: '資料來源與更新狀態', sub: '農業部・氣象署・關務署', image: '/assets/illust/reason-05-magnifier.webp', href: '#sources' },
+  { title: '颱風事件回顧', sub: '只收已核准、有陸警的事件', image: '/assets/illust/reason-03-typhoon.webp', href: '#news' },
+  { title: '進口貿易月報', sub: '大白菜・柳橙・蘋果・櫻桃', image: '/assets/illust/reason-04-ship.webp', href: '#news' },
 ]

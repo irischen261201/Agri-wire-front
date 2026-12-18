@@ -17,9 +17,9 @@ export function SubTitle({ id, title, sub, icon = '/assets/web/leaf-green.webp' 
 export function Reasons() {
   const card = (r: (typeof reasons)[number]) => (
     <li key={r.no} className="flex flex-col overflow-hidden rounded-[18px] border-2 border-white bg-white/90 shadow-[0_8px_20px_-16px_rgba(48,69,56,0.6)]">
-      <div className="flex flex-1 items-center justify-center gap-3 px-4 pt-4 pb-2">
-        <img src={r.image} alt="" aria-hidden="true" className="h-16 w-20 object-contain" />
-        <p className="font-serif text-forest">
+      <div className="flex flex-1 items-center justify-center gap-2 px-3 pt-4 pb-2">
+        <img src={r.image} alt="" aria-hidden="true" width={320} height={240} loading="lazy" className="h-16 w-[84px] shrink-0 object-contain" />
+        <p className="font-serif whitespace-nowrap text-forest">
           <span className="text-[13px]">理由</span>
           <span className="text-[30px] leading-none font-bold">{r.no}</span>
         </p>
@@ -68,7 +68,7 @@ export function QuoteSteps() {
           <li key={s.step} className="flex flex-1 flex-col items-center gap-4 md:flex-row">
             <div className="flex flex-1 flex-col items-center gap-2 text-center">
               <span className="rounded-md bg-carrot/85 px-4 py-1 text-[13px] font-bold text-white [clip-path:polygon(0_0,100%_0,94%_50%,100%_100%,0_100%,6%_50%)]">{s.step}</span>
-              <img src={s.image} alt="" aria-hidden="true" className="h-20 w-28 object-contain" />
+              <img src={s.image} alt="" aria-hidden="true" width={240} height={160} loading="lazy" className="h-24 w-36 object-contain" />
               <p className="flex min-h-[3em] items-start text-[14px] font-medium text-ink">{s.title}</p>
             </div>
             {i < quoteSteps.length - 1 && (
@@ -164,7 +164,7 @@ export function Sidebar() {
       <section className="flex flex-col gap-2">
         <h2 className="rounded-md bg-ink-soft px-3 py-1.5 text-[13px] font-bold text-white">業者怎麼說（UAT 回饋）</h2>
         <div className="flex items-center gap-3 px-1 text-[13px] text-ink-soft">
-          <img src="/assets/web/harvest.webp" alt="" aria-hidden="true" className="h-12 w-14 object-contain" />
+          <img src="/assets/illust/trader.webp" alt="" aria-hidden="true" width={160} height={160} loading="lazy" className="h-16 w-16 shrink-0 object-contain" />
           <p>12 月 UAT 後放上行口與供貨商的使用心得。</p>
         </div>
       </section>
@@ -228,7 +228,7 @@ export function Footer() {
             <p className="text-white/80">資料來源：農業部、農糧署、交通部中央氣象署、財政部關務署、臺北市政府等政府開放資料。</p>
           </div>
           <div className="flex flex-col items-start gap-1 md:items-end">
-            <Logo inverse />
+            <Logo inverse className="w-40" />
             <p className="text-[11px] text-white/70">© 蔬果小道 Agri-Wire</p>
           </div>
         </div>

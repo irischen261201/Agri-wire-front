@@ -102,7 +102,7 @@ export default function ProduceMap() {
                     }`}
                   >
                     <div className="flex items-center gap-3">
-                      <CropBadge name={c.name} tone={c.tone} />
+                      <CropBadge name={c.name} tone={c.tone} image={c.image} size={64} />
                       <div className="flex flex-col">
                         <span className="text-lg font-bold text-ink">{c.name}</span>
                         <span className="text-[13px] text-ink-soft">{c.origin}</span>

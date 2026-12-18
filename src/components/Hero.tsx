@@ -18,20 +18,26 @@ export default function Hero() {
       </div>
 
       {/* 插畫 */}
-      <div className="relative h-[300px] sm:h-[420px] lg:h-[540px]">
-        <picture>
-          <source media="(max-width: 640px)" srcSet="/assets/hero/hero-mobile-draft.webp" />
-          <img
-            src="/assets/hero/hero-desktop.webp"
-            alt="水彩插畫：雪山、丘陵與田地前，堆著高麗菜、白花椰菜、青蔥等新鮮蔬果"
-            width={1672}
-            height={941}
-            className="absolute inset-0 h-full w-full object-cover object-[60%_70%]"
-          />
-        </picture>
+      <div className="relative pt-16 sm:h-[420px] sm:pt-0 lg:h-[540px]">
+        {/* 手機：直式主視覺（A2），保留它的暈開外形，不裁切 */}
+        <img
+          src="/assets/hero/hero-mobile.webp"
+          alt="水彩插畫：群山腳下的田野、道路與村落"
+          width={1211}
+          height={1299}
+          className="relative ml-auto block w-[88%] sm:hidden"
+        />
+        {/* 桌機：橫式主視覺 */}
+        <img
+          src="/assets/hero/hero-desktop.webp"
+          alt="水彩插畫：雪山、丘陵與田地前，堆著高麗菜、白花椰菜、青蔥等新鮮蔬果"
+          width={1672}
+          height={941}
+          className="absolute inset-0 hidden h-full w-full object-cover object-[60%_70%] sm:block"
+        />
         <img src="/assets/web/cloud.webp" alt="" aria-hidden="true" className="anim-drift pointer-events-none absolute top-10 left-0 w-40 opacity-80 md:w-56" style={{ animationDuration: '80s' }} />
         {/* 底部漸淡到紙色，像參考圖插畫下緣暈開 */}
-        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-paper" aria-hidden="true" />
+        <div className="absolute inset-x-0 bottom-0 hidden h-24 bg-gradient-to-b from-transparent to-paper sm:block" aria-hidden="true" />
       </div>
 
       {/* 直式標誌卡 */}
@@ -41,8 +47,8 @@ export default function Hero() {
           <br />
           官方資料・標明出處
         </p>
-        <a href="#top" aria-label="蔬果小道 首頁" className="rounded-full bg-sprout/40 p-3">
-          <Logo stacked />
+        <a href="#top" className="block w-full">
+          <Logo className="w-full" />
         </a>
         <p
           className="hidden font-serif text-[17px] leading-[1.9] font-bold tracking-[0.12em] text-forest sm:block"
@@ -52,7 +58,6 @@ export default function Hero() {
           <br />
           看懂農業經濟
         </p>
-        <p className="text-[10px] font-medium tracking-[0.2em] text-field">AGRI-WIRE</p>
       </div>
     </section>
   )
