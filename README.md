@@ -20,6 +20,15 @@ npm run build    # 型別檢查＋打包到 dist/
 - 配色取自 `public/assets/source/brand-board-v2.png`，寫在 `src/index.css` 的 `@theme`。
 - 首頁文字與商品資料集中在 `src/data/home.ts`。
 
+## 手機 App（Android、iPhone）
+
+用 Capacitor 把同一份網頁包成 App，另外加上原生桌面小工具。`npm run app` 會打包網頁並更新 `android/`、`ios/`。
+
+- 通知由手機自己排程（`src/data/plan.ts` 算出未來一年、`src/data/native.ts` 排入），不經過推播後端，沒有網路也會跳。不要求「鬧鐘」權限，可能比整點晚幾分鐘。
+- 小工具只顯示 `plan.ts` 算好的內容。Android：`QuoteWidget.java`；iPhone：`ios/App/QuoteWidget/`。
+- 供苗資料包在 App 裡，更新資料後要重新發 App。
+- `.github/workflows/app.yml` 會打包並在模擬器上檢查；Android 測試安裝檔在該次執行的 Artifacts。iPhone 要裝到實機，需要 Apple 開發者帳號，並在 Xcode 為 App 和 QuoteWidget 兩個 target 選 Team。
+
 ## 上線
 
 推到 `main` 時，`.github/workflows/pages.yml` 會打包並部署到 GitHub Pages。Settings → Pages 的 Source 要選「GitHub Actions」。

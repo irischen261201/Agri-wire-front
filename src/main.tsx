@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App'
 import Assistant from './components/Assistant'
+import { isNative, onNativeOpen } from './data/native'
 import QuoteCheck from './pages/QuoteCheck'
 
 /** 用 hash 分頁，靜態主機不需要另外設定轉址。後兩個給圖示長按選單使用。 */
@@ -33,7 +34,13 @@ function Root() {
   )
 }
 
-if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+if (isNative) {
+  // App 直接開報價檢查；從小工具、圖示選單或通知進來時，再換到指定畫面
+  if (!location.hash) history.replaceState(null, '', '#quote-check')
+  onNativeOpen((hash) => { location.hash = hash })
+}
+
+if (!isNative && import.meta.env.PROD && 'serviceWorker' in navigator) {
   navigator.serviceWorker.register('./sw.js').catch(() => {
     /* 不支援或被擋時，網頁照常使用 */
   })

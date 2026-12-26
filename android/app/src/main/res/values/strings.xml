@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">報價檢查</string>
+    <string name="title_activity_main">報價檢查</string>
+    <string name="package_name">tw.agriwire.quote</string>
+    <string name="custom_url_scheme">tw.agriwire.quote</string>
+    <string name="shortcut_quote">報價檢查</string>
+    <string name="shortcut_notices">看提醒</string>
+    <string name="shortcut_reminder">設定推播</string>
+    <string name="widget_description">報價前的提醒，一按就能檢查會不會賠</string>
+    <string name="widget_empty_title">目前沒有新消息</string>
+    <string name="widget_empty_body">打開 App 設定報價日</string>
+</resources>

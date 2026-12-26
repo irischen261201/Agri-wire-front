@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import InstallApp from '../components/InstallApp'
 import Logo from '../components/Logo'
+import { isNative } from '../data/native'
 import { getReminder, QUOTE_STORE, read, saveReminder, write } from '../data/notices'
 import { disablePush, enablePush, refreshPush, type PushState } from '../data/push'
 import { aiReadingDate, dataEnd, evaluate, factorsFor, openPeriods, products, reminderIcs, risk, weeksUntil, type ProductId } from '../data/quote'
@@ -71,7 +72,7 @@ function CostRange({ low, high, cost, breakEven }: { low: number; high: number; 
 const pushText: Record<PushState, string> = {
   on: '已開啟。App 關著時，手機或電腦也會在你選的時間通知。',
   install: 'iPhone 要先把這頁加入主畫面，從主畫面打開後再按「開啟通知」。',
-  denied: '還沒允許通知，所以只有打開 App 時才看得到提醒。按「開啟通知」，或到瀏覽器設定裡允許。',
+  denied: `還沒允許通知，所以只有打開 App 時才看得到提醒。按「開啟通知」，或到${isNative ? '手機的 App 設定' : '瀏覽器設定'}裡允許。`,
   unsupported: '這個瀏覽器不支援通知，打開 App 時才看得到提醒。',
   error: '通知沒有開成功，請檢查網路後再試一次。',
 }
@@ -137,7 +138,8 @@ function Reminder() {
         {on && push && push !== 'on' && push !== 'unsupported' && (
           <button type="button" disabled={busy} onClick={() => void turnOn()} className="rounded-full bg-forest px-5 py-3 text-[16px] font-bold text-white hover:bg-ink">開啟通知</button>
         )}
-        <button type="button" onClick={download} className="py-2 text-[14px] font-medium text-forest underline">也加到行事曆</button>
+        {/* App 內建的瀏覽器不能下載檔案 */}
+        {!isNative && <button type="button" onClick={download} className="py-2 text-[14px] font-medium text-forest underline">也加到行事曆</button>}
       </div>
       <p role="status" className="mt-2 text-[13px] text-ink-soft">
         {!on && setting ? '設定改了，按「儲存新設定」才會生效。' : !on ? '有消息才會提醒，沒有消息時不會打擾你。' : busy ? '正在開啟通知…' : push ? pushText[push] : '已設定。'}

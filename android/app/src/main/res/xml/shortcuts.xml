@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="quote"
+        android:enabled="true"
+        android:icon="@drawable/shortcut_quote"
+        android:shortcutShortLabel="@string/shortcut_quote">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="agriwire://quote-check"
+            android:targetClass="tw.agriwire.quote.MainActivity"
+            android:targetPackage="tw.agriwire.quote" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="notices"
+        android:enabled="true"
+        android:icon="@drawable/shortcut_notices"
+        android:shortcutShortLabel="@string/shortcut_notices">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="agriwire://notices"
+            android:targetClass="tw.agriwire.quote.MainActivity"
+            android:targetPackage="tw.agriwire.quote" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="reminder"
+        android:enabled="true"
+        android:icon="@drawable/shortcut_reminder"
+        android:shortcutShortLabel="@string/shortcut_reminder">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="agriwire://reminder"
+            android:targetClass="tw.agriwire.quote.MainActivity"
+            android:targetPackage="tw.agriwire.quote" />
+    </shortcut>
+</shortcuts>
