@@ -41,7 +41,7 @@ export const products: Product[] = [
   {
     id: 'CABBAGE',
     name: '高麗菜',
-    image: '/assets/illust/crop-cabbage.webp',
+    image: './assets/illust/crop-cabbage.webp',
     example: { price: '30', cost: '22', other: '2', qty: '1000' },
     seedlingNote: '過去三年苗多時價格偏低，但關聯偏弱',
     aiReading: [
@@ -54,7 +54,7 @@ export const products: Product[] = [
   {
     id: 'CHN_CABBAGE',
     name: '大白菜',
-    image: '/assets/illust/crop-napa.webp',
+    image: './assets/illust/crop-napa.webp',
     example: { price: '34', cost: '26', other: '2', qty: '1000' },
     seedlingNote: '過去三年供苗和到貨量較有關，和價格的關聯偏弱',
     aiReading: [
@@ -67,7 +67,7 @@ export const products: Product[] = [
   {
     id: 'CAULIFLOWER',
     name: '白花椰菜',
-    image: '/assets/illust/crop-cauliflower.webp',
+    image: './assets/illust/crop-cauliflower.webp',
     example: { price: '60', cost: '45', other: '3', qty: '500' },
     seedlingNote: '過去三年供苗和價格幾乎看不出關聯',
     aiReading: [
@@ -79,7 +79,7 @@ export const products: Product[] = [
   {
     id: 'SCALLION',
     name: '青蔥',
-    image: '/assets/illust/crop-scallion.webp',
+    image: './assets/illust/crop-scallion.webp',
     example: { price: '85', cost: '65', other: '4', qty: '300' },
     seedlingNote: '',
     aiReading: [
@@ -165,7 +165,7 @@ export function factorsFor(product: Product, period: Period, weeks: number): Fac
       fact: `${period.label}採收的供苗比近三年平均${pct(s.pct)}（${lights[s.light] ?? s.light}${plenty ? '，總量仍偏多' : ''}）`,
       note: product.seedlingNote,
       source: '農糧署供苗預警',
-      image: '/assets/illust/reason-01-seedling.webp',
+      image: './assets/illust/reason-01-seedling.webp',
     })
   } else {
     out.push({
@@ -174,7 +174,7 @@ export function factorsFor(product: Product, period: Period, weeks: number): Fac
       fact: product.id === 'SCALLION' ? '青蔥沒有官方供苗資料' : `${period.label}採收的供苗，這份資料還沒有`,
       note: '不能當成貨量正常，只是還不知道',
       source: '農糧署供苗預警',
-      image: '/assets/illust/reason-01-seedling.webp',
+      image: './assets/illust/reason-01-seedling.webp',
     })
   }
 
@@ -186,7 +186,7 @@ export function factorsFor(product: Product, period: Period, weeks: number): Fac
     fact: `過去隔 ${weeks} 週，十次有八次落在跌 ${down}% 到漲 ${up}% 之間`,
     note: `2024 年 1 月到 2026 年 11 月，共 ${r.samples[weeks]} 組週均價，不分季節`,
     source: '農業部行情，臺北一、二市場',
-    image: '/assets/illust/step-3-margin.webp',
+    image: './assets/illust/step-3-margin.webp',
   })
 
   if (period.id === '2027-02-1') {
@@ -196,7 +196,7 @@ export function factorsFor(product: Product, period: Period, weeks: number): Fac
       fact: '2027 年 2 月 6 日是春節，市場前後會休市',
       note: '2027 年的休市日還沒收進資料，請先跟市場確認',
       source: '國曆農曆對照',
-      image: '/assets/illust/step-1-calendar.webp',
+      image: './assets/illust/step-1-calendar.webp',
     })
   }
 
@@ -207,7 +207,7 @@ export function factorsFor(product: Product, period: Period, weeks: number): Fac
     fact: `${r.rain.county}${r.rain.station}站 11 月雨量 ${rain['2026']} 毫米，去年同月 ${rain['2025']} 毫米`,
     note: '只有 11 月以前的觀測，不含之後的寒流或大雨',
     source: '中央氣象署 CODiS',
-    image: '/assets/illust/reason-02-station.webp',
+    image: './assets/illust/reason-02-station.webp',
   })
   return out
 }

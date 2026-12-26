@@ -1,10 +1,10 @@
 import type { Tone } from '../data/home'
 
 const wash: Record<Tone, string> = {
-  green: '/assets/web/wash-green.webp',
-  yellow: '/assets/web/wash-yellow.webp',
-  orange: '/assets/web/wash-orange.webp',
-  blue: '/assets/web/wash-blue.webp',
+  green: './assets/web/wash-green.webp',
+  yellow: './assets/web/wash-yellow.webp',
+  orange: './assets/web/wash-orange.webp',
+  blue: './assets/web/wash-blue.webp',
 }
 
 /** 有插畫時：淡暈染底＋單品插畫；沒有時：水彩暈染底＋首字。 */

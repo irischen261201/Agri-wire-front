@@ -1,18 +1,11 @@
 import { useEffect, useState } from 'react'
+import InstallApp from '../components/InstallApp'
 import Logo from '../components/Logo'
+import { getReminder, QUOTE_STORE, read, saveReminder, write } from '../data/notices'
 import { aiReadingDate, dataEnd, evaluate, factorsFor, openPeriods, products, reminderIcs, risk, weeksUntil, type ProductId } from '../data/quote'
 
-const STORE = 'agri-wire-quote'
 type Fields = { price: string; cost: string; other: string; qty: string }
 type Saved = Partial<Record<ProductId, Fields>>
-
-function load(): Saved {
-  try {
-    return JSON.parse(localStorage.getItem(STORE) ?? '{}') as Saved
-  } catch {
-    return {}
-  }
-}
 
 const money = (n: number) => Math.round(Math.abs(n)).toLocaleString('zh-TW')
 const gain = (n: number) => (n < 0 ? `賠 ${money(n)} 元` : `賺 ${money(n)} 元`)
@@ -75,10 +68,15 @@ function CostRange({ low, high, cost, breakEven }: { low: number; high: number; 
 }
 
 function Reminder() {
-  const [day, setDay] = useState(25)
-  const [lead, setLead] = useState(2)
-  const [done, setDone] = useState(false)
+  const [setting, setSetting] = useState(getReminder)
+  const [day, setDay] = useState(setting?.day ?? 25)
+  const [lead, setLead] = useState(setting?.lead ?? 2)
+  const on = setting?.day === day && setting.lead === lead
 
+  const save = (next: { day: number; lead: number } | null) => {
+    saveReminder(next)
+    setSetting(next)
+  }
   const download = () => {
     const url = URL.createObjectURL(new Blob([reminderIcs(day, lead, location.href, new Date())], { type: 'text/calendar' }))
     const a = document.createElement('a')
@@ -86,7 +84,6 @@ function Reminder() {
     a.download = '報價前提醒.ics'
     a.click()
     setTimeout(() => URL.revokeObjectURL(url), 1000)
-    setDone(true)
   }
   const select = 'rounded-lg border-2 border-ink/20 bg-white px-2 py-2 text-[16px] font-bold'
 
@@ -95,20 +92,23 @@ function Reminder() {
       <h2 className="font-serif text-[20px] font-bold">報價前提醒我</h2>
       <p className="mt-3 flex flex-wrap items-center gap-2 text-[15px]">
         我每月
-        <select aria-label="每月報價日" className={select} value={day} onChange={(e) => { setDay(+e.target.value); setDone(false) }}>
+        <select aria-label="每月報價日" className={select} value={day} onChange={(e) => setDay(+e.target.value)}>
           {Array.from({ length: 28 }, (_, i) => <option key={i} value={i + 1}>{i + 1}</option>)}
         </select>
         日報價，提前
-        <select aria-label="提前幾天" className={select} value={lead} onChange={(e) => { setLead(+e.target.value); setDone(false) }}>
+        <select aria-label="提前幾天" className={select} value={lead} onChange={(e) => setLead(+e.target.value)}>
           {[1, 2, 3, 5, 7].map((n) => <option key={n} value={n}>{n}</option>)}
         </select>
         天提醒
       </p>
-      <button type="button" onClick={download} className="mt-4 w-full rounded-full bg-forest px-5 py-3 text-[16px] font-bold text-white hover:bg-ink sm:w-auto">
-        加到我的行事曆
-      </button>
+      <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+        <button type="button" onClick={() => save(on ? null : { day, lead })} className={`rounded-full border-2 border-forest px-5 py-3 text-[16px] font-bold ${on ? 'bg-white text-forest' : 'bg-forest text-white hover:bg-ink'}`}>
+          {on ? '關閉提醒' : '開始提醒'}
+        </button>
+        <button type="button" onClick={download} className="py-2 text-[14px] font-medium text-forest underline">也加到行事曆</button>
+      </div>
       <p role="status" className="mt-2 text-[13px] text-ink-soft">
-        {done ? '提醒檔已下載，打開它就會加進行事曆。' : 'LINE 提醒尚未開通，目前先用手機或電腦的行事曆。'}
+        {on ? '已設定。時間到了，右下角會出現小圖示；按「知道了」或過了報價日就會隱藏。' : '有消息才會出現小圖示，沒有消息時不會打擾你。'}
       </p>
     </section>
   )
@@ -119,15 +119,9 @@ export default function QuoteCheck() {
   const open = openPeriods(now)
   const [pid, setPid] = useState<ProductId>('CABBAGE')
   const [periodId, setPeriodId] = useState(() => (open.find((p) => weeksUntil(p, now) >= 4) ?? open[0])?.id)
-  const [saved, setSaved] = useState<Saved>(load)
+  const [saved, setSaved] = useState<Saved>(() => read<Saved>(QUOTE_STORE, {}))
 
-  useEffect(() => {
-    try {
-      localStorage.setItem(STORE, JSON.stringify(saved))
-    } catch {
-      /* 無法儲存時照常試算 */
-    }
-  }, [saved])
+  useEffect(() => write(QUOTE_STORE, saved), [saved])
 
   const product = products.find((p) => p.id === pid)!
   const fields = saved[pid] ?? product.example
@@ -267,7 +261,10 @@ export default function QuoteCheck() {
           </section>
         )}
 
-        <div className="mt-8"><Reminder /></div>
+        <div className="mt-8 grid items-start gap-5 lg:grid-cols-2">
+          <Reminder />
+          <InstallApp />
+        </div>
       </main>
     </div>
   )

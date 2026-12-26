@@ -3,7 +3,7 @@ import CropBadge from './CropBadge'
 import Logo from './Logo'
 
 /** 小節標題：小圖示＋粗體標題＋虛線底線（版面參考各小節的標題樣式）。 */
-export function SubTitle({ id, title, sub, icon = '/assets/web/leaf-green.webp' }: { id?: string; title: string; sub?: string; icon?: string }) {
+export function SubTitle({ id, title, sub, icon = './assets/web/leaf-green.webp' }: { id?: string; title: string; sub?: string; icon?: string }) {
   return (
     <div id={id} className="flex flex-wrap items-end gap-x-3 gap-y-1 border-b-2 border-dashed border-field/50 pb-2">
       <img src={icon} alt="" aria-hidden="true" className="h-7 w-9 object-contain" />
@@ -41,7 +41,7 @@ export function Reasons() {
       </p>
 
       <div className="relative rounded-[48px] bg-sprout/45 px-4 py-8 sm:px-8 md:rounded-[64px]">
-        <img src="/assets/web/wash-green.webp" alt="" aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-40 mix-blend-multiply" />
+        <img src="./assets/web/wash-green.webp" alt="" aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-40 mix-blend-multiply" />
         <ul className="relative grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           <li className="flex items-center justify-center sm:col-span-2 lg:col-span-1" aria-hidden="false">
             <div className="flex h-40 w-40 flex-col items-center justify-center rounded-full bg-forest text-center text-white shadow-[0_10px_24px_-14px_rgba(48,69,56,0.9)]">
@@ -61,7 +61,7 @@ export function Reasons() {
 export function QuoteSteps() {
   return (
     <section className="flex flex-col gap-5">
-      <SubTitle id="quote" title="報價試算怎麼用" sub="三個步驟，看你的報價在不同情境下撐不撐得住" icon="/assets/web/sun.webp" />
+      <SubTitle id="quote" title="報價試算怎麼用" sub="三個步驟，看你的報價在不同情境下撐不撐得住" icon="./assets/web/sun.webp" />
       <p className="text-[15px] text-ink-soft">報價由你自己填，系統只算風險，不提供建議價。</p>
       <ol className="flex flex-col items-stretch gap-4 md:flex-row md:items-center">
         {quoteSteps.map((s, i) => (
@@ -96,7 +96,7 @@ export function BottomPair() {
   return (
     <div className="grid gap-10 md:grid-cols-2">
       <section className="flex flex-col gap-4">
-        <SubTitle id="news" title="最新情報" icon="/assets/web/leaf-ginkgo.webp" />
+        <SubTitle id="news" title="最新情報" icon="./assets/web/leaf-ginkgo.webp" />
         <p className="inline-flex w-fit items-center gap-2 rounded-full bg-sun/40 px-3 py-1 text-[12px] text-ink">
           <span className="inline-block h-2 w-2 rounded-full bg-carrot" aria-hidden="true" />
           版面示意：情報卡 API 上線後顯示真實內容與來源
@@ -116,9 +116,9 @@ export function BottomPair() {
       </section>
 
       <section className="flex flex-col gap-4">
-        <SubTitle id="contact" title="我們可以幫忙" icon="/assets/web/tree.webp" />
+        <SubTitle id="contact" title="我們可以幫忙" icon="./assets/web/tree.webp" />
         <div className="flex items-center gap-4">
-          <img src="/assets/web/harvest.webp" alt="" aria-hidden="true" className="h-20 w-24 shrink-0 object-contain" />
+          <img src="./assets/web/harvest.webp" alt="" aria-hidden="true" className="h-20 w-24 shrink-0 object-contain" />
           <p className="font-serif text-[18px] leading-[1.8] font-bold text-forest">
             我們提供官方可信任消息，
             <br />
@@ -164,7 +164,7 @@ export function Sidebar() {
       <section className="flex flex-col gap-2">
         <h2 className="rounded-md bg-ink-soft px-3 py-1.5 text-[13px] font-bold text-white">業者怎麼說（UAT 回饋）</h2>
         <div className="flex items-center gap-3 px-1 text-[13px] text-ink-soft">
-          <img src="/assets/illust/trader.webp" alt="" aria-hidden="true" width={160} height={160} loading="lazy" className="h-16 w-16 shrink-0 object-contain" />
+          <img src="./assets/illust/trader.webp" alt="" aria-hidden="true" width={160} height={160} loading="lazy" className="h-16 w-16 shrink-0 object-contain" />
           <p>12 月 UAT 後放上行口與供貨商的使用心得。</p>
         </div>
       </section>

@@ -39,7 +39,7 @@ export default function ProduceMap() {
 
   return (
     <section className="flex flex-col gap-6">
-      <SubTitle id="map" title="七項商品產地" sub="每項商品各自追蹤最關鍵的上游訊號" icon="/assets/web/grass.webp" />
+      <SubTitle id="map" title="七項商品產地" sub="每項商品各自追蹤最關鍵的上游訊號" icon="./assets/web/grass.webp" />
       <div>
         <div className="grid items-start gap-6 md:grid-cols-[minmax(220px,4fr)_7fr]">
           {/* 地圖 */}

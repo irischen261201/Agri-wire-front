@@ -14,7 +14,8 @@ npm run build    # 型別檢查＋打包到 dist/
 - 報價風險檢查（`#quote-check`）：選商品、交貨時間、填報價，直接看會不會賠；下方列官方資料的風險因素與 AI 判讀，並可下載每月報價前的行事曆提醒。
   - 數字在 `src/data/risk.json`，由 `python scripts/build_risk_data.py <ETL repo 路徑>`（需要 pandas）產生。
   - AI 判讀是事先寫好的文字（`src/data/quote.ts`），不是即時呼叫；更新資料時要一起重寫並更新 `aiReadingDate`。
-  - LINE 提醒尚未接上。
+  - 可安裝成 App（`public/manifest.webmanifest`、`public/sw.js`，需要 HTTPS）。右下角提醒助理有未讀消息才出現，規則在 `src/data/notices.ts`。
+  - `sw.js` 已能接收推播，但發送推播的後端和訂閱流程還沒做，所以 App 關著時不會自動通知。LINE 提醒也尚未接上。
 - 配色取自 `public/assets/source/brand-board-v2.png`，寫在 `src/index.css` 的 `@theme`。
 - 首頁文字與商品資料集中在 `src/data/home.ts`。
 
