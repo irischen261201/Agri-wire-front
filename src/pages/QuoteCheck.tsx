@@ -69,7 +69,7 @@ function CostRange({ low, high, cost, breakEven }: { low: number; high: number; 
 }
 
 const pushText: Record<PushState, string> = {
-  on: '已開啟。App 關著時，手機或電腦也會通知你。',
+  on: '已開啟。App 關著時，手機或電腦也會在你選的時間通知。',
   install: 'iPhone 要先把這頁加入主畫面，從主畫面打開後再按「開啟通知」。',
   denied: '還沒允許通知，所以只有打開 App 時才看得到提醒。按「開啟通知」，或到瀏覽器設定裡允許。',
   unsupported: '這個瀏覽器不支援通知，打開 App 時才看得到提醒。',
@@ -80,9 +80,10 @@ function Reminder() {
   const [setting, setSetting] = useState(getReminder)
   const [day, setDay] = useState(setting?.day ?? 25)
   const [lead, setLead] = useState(setting?.lead ?? 2)
+  const [hour, setHour] = useState(setting?.hour ?? 8)
   const [push, setPush] = useState<PushState | null>(null)
   const [busy, setBusy] = useState(false)
-  const on = setting?.day === day && setting.lead === lead
+  const on = setting?.day === day && setting.lead === lead && setting.hour === hour
 
   useEffect(() => {
     void refreshPush().then(setPush)
@@ -94,7 +95,7 @@ function Reminder() {
     setBusy(false)
   }
 
-  const save = (next: { day: number; lead: number } | null) => {
+  const save = (next: { day: number; lead: number; hour: number } | null) => {
     saveReminder(next)
     setSetting(next)
     setPush(null)
@@ -102,7 +103,7 @@ function Reminder() {
     else void disablePush()
   }
   const download = () => {
-    const url = URL.createObjectURL(new Blob([reminderIcs(day, lead, location.href, new Date())], { type: 'text/calendar' }))
+    const url = URL.createObjectURL(new Blob([reminderIcs(day, lead, hour, location.href, new Date())], { type: 'text/calendar' }))
     const a = document.createElement('a')
     a.href = url
     a.download = '報價前提醒.ics'
@@ -112,7 +113,7 @@ function Reminder() {
   const select = 'rounded-lg border-2 border-ink/20 bg-white px-2 py-2 text-[16px] font-bold'
 
   return (
-    <section className="rounded-2xl bg-sky/30 p-5">
+    <section id="reminder" className="scroll-mt-4 rounded-2xl bg-sky/30 p-5">
       <h2 className="font-serif text-[20px] font-bold">報價前提醒我</h2>
       <p className="mt-3 flex flex-wrap items-center gap-2 text-[15px]">
         我每月
@@ -123,11 +124,15 @@ function Reminder() {
         <select aria-label="提前幾天" className={select} value={lead} onChange={(e) => setLead(+e.target.value)}>
           {[1, 2, 3, 5, 7].map((n) => <option key={n} value={n}>{n}</option>)}
         </select>
-        天提醒
+        天，
+        <select aria-label="幾點推播" className={select} value={hour} onChange={(e) => setHour(+e.target.value)}>
+          {Array.from({ length: 24 }, (_, h) => <option key={h} value={h}>{h}:00</option>)}
+        </select>
+        推播
       </p>
       <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
-        <button type="button" onClick={() => save(on ? null : { day, lead })} className={`rounded-full border-2 border-forest px-5 py-3 text-[16px] font-bold ${on ? 'bg-white text-forest' : 'bg-forest text-white hover:bg-ink'}`}>
-          {on ? '關閉提醒' : '開始提醒'}
+        <button type="button" onClick={() => save(on ? null : { day, lead, hour })} className={`rounded-full border-2 border-forest px-5 py-3 text-[16px] font-bold ${on ? 'bg-white text-forest' : 'bg-forest text-white hover:bg-ink'}`}>
+          {on ? '關閉提醒' : setting ? '儲存新設定' : '開始提醒'}
         </button>
         {on && push && push !== 'on' && push !== 'unsupported' && (
           <button type="button" disabled={busy} onClick={() => void turnOn()} className="rounded-full bg-forest px-5 py-3 text-[16px] font-bold text-white hover:bg-ink">開啟通知</button>
@@ -135,7 +140,7 @@ function Reminder() {
         <button type="button" onClick={download} className="py-2 text-[14px] font-medium text-forest underline">也加到行事曆</button>
       </div>
       <p role="status" className="mt-2 text-[13px] text-ink-soft">
-        {!on ? '有消息才會提醒，沒有消息時不會打擾你。' : busy ? '正在開啟通知…' : push ? pushText[push] : '已設定。'}
+        {!on && setting ? '設定改了，按「儲存新設定」才會生效。' : !on ? '有消息才會提醒，沒有消息時不會打擾你。' : busy ? '正在開啟通知…' : push ? pushText[push] : '已設定。'}
       </p>
     </section>
   )
@@ -174,7 +179,11 @@ export default function QuoteCheck() {
       <header className="border-b border-ink/10 bg-white">
         <div className="mx-auto flex max-w-[1040px] items-center justify-between px-4 py-2">
           <a href="#top" aria-label="回首頁"><Logo className="w-24" /></a>
-          <a href="#top" className="py-2 text-[14px] text-forest hover:underline">回首頁</a>
+          <nav aria-label="App 選單" className="flex gap-4 text-[14px] text-forest">
+            <a href="#notices" className="py-2 hover:underline">看提醒</a>
+            <a href="#reminder" className="py-2 hover:underline">設定推播</a>
+            <a href="#top" className="py-2 hover:underline">回首頁</a>
+          </nav>
         </div>
       </header>
 

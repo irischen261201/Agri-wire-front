@@ -1,4 +1,4 @@
-import { getReminder, QUOTE_STORE, read, seenIds } from './notices'
+import { getReminder, QUOTE_STORE, read, readIds } from './notices'
 
 const API = 'https://bganqyvvmbccayqrviur.supabase.co/functions/v1/push'
 
@@ -39,10 +39,10 @@ async function sync(): Promise<PushState | null> {
     const { publicKey } = await request('GET')
     subscription = await registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: publicKey })
   }
-  const settings = { subscription, reminder, products: Object.keys(read<Record<string, unknown>>(QUOTE_STORE, {})) }
+  const settings = { subscription, reminder, products: Object.keys(read<Record<string, unknown>>(QUOTE_STORE, {})), seen: readIds(new Date()) }
   const key = JSON.stringify(settings)
   if (key !== lastSent) {
-    await request('POST', { ...settings, seen: seenIds(new Date()) })
+    await request('POST', settings)
     lastSent = key
   }
   return 'on'

@@ -5,10 +5,12 @@ import App from './App'
 import Assistant from './components/Assistant'
 import QuoteCheck from './pages/QuoteCheck'
 
-/** 用 hash 分頁（#quote-check），靜態主機不需要另外設定轉址。 */
+/** 用 hash 分頁，靜態主機不需要另外設定轉址。後兩個給圖示長按選單使用。 */
+const QUOTE_PAGES = ['#quote-check', '#notices', '#reminder']
+
 function Root() {
   const [hash, setHash] = useState(location.hash)
-  const quote = hash === '#quote-check'
+  const quote = QUOTE_PAGES.includes(hash)
 
   useEffect(() => {
     const onChange = () => setHash(location.hash)
@@ -18,7 +20,7 @@ function Root() {
 
   // 換頁後才有目標元素，所以要在畫面更新後再捲動
   useEffect(() => {
-    const target = !quote && hash.length > 1 ? document.getElementById(hash.slice(1)) : null
+    const target = hash.length > 1 ? document.getElementById(hash.slice(1)) : null
     if (target) target.scrollIntoView()
     else if (quote) scrollTo(0, 0)
   }, [quote, hash])
@@ -26,7 +28,7 @@ function Root() {
   return (
     <>
       {quote ? <QuoteCheck /> : <App />}
-      <Assistant />
+      <Assistant asked={hash === '#notices'} />
     </>
   )
 }

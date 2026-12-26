@@ -4,7 +4,11 @@ import seedlings from './seedlings.json' with { type: 'json' }
 export interface ReminderSetting {
   day: number
   lead: number
+  /** 每天幾點推播（臺北時間 0–23） */
+  hour: number
 }
+
+export const DEFAULT_HOUR = 8
 
 export interface Notice {
   id: string
@@ -22,7 +26,7 @@ const label = (iso: string) => {
 }
 
 /** today 是臺北日期 YYYY-MM-DD */
-export function buildNotices(reminder: ReminderSetting | null, products: string[], today: string): Notice[] {
+export function buildNotices(reminder: Pick<ReminderSetting, 'day' | 'lead'> | null, products: string[], today: string): Notice[] {
   const out: Notice[] = []
   if (reminder) {
     const now = Date.parse(today)
@@ -54,4 +58,5 @@ export function buildNotices(reminder: ReminderSetting | null, products: string[
   return out
 }
 
+export const taipeiHour = (now: Date) => (now.getUTCHours() + 8) % 24
 export const taipeiToday = (now: Date) => new Date(now.getTime() + 8 * 3_600_000).toISOString().slice(0, 10)

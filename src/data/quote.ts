@@ -213,11 +213,11 @@ export function factorsFor(product: Product, period: Period, weeks: number): Fac
 }
 
 /** 每月報價日的行事曆提醒（.ics） */
-export function reminderIcs(day: number, lead: number, url: string, now: Date) {
+export function reminderIcs(day: number, lead: number, hour: number, url: string, now: Date) {
   const p2 = (n: number) => String(n).padStart(2, '0')
-  let first = new Date(now.getFullYear(), now.getMonth(), day, 9)
+  let first = new Date(now.getFullYear(), now.getMonth(), day, hour)
   // 提醒時間已過就從下個月開始
-  if (first.getTime() - lead * DAY <= now.getTime()) first = new Date(now.getFullYear(), now.getMonth() + 1, day, 9)
+  if (first.getTime() - lead * DAY <= now.getTime()) first = new Date(now.getFullYear(), now.getMonth() + 1, day, hour)
   const d = `${first.getFullYear()}${p2(first.getMonth() + 1)}${p2(first.getDate())}`
   return [
     'BEGIN:VCALENDAR',
@@ -226,7 +226,7 @@ export function reminderIcs(day: number, lead: number, url: string, now: Date) {
     'BEGIN:VEVENT',
     `UID:agri-wire-quote-${day}-${lead}@agri-wire`,
     `DTSTAMP:${now.toISOString().replace(/[-:]|\.\d{3}/g, '')}`,
-    `DTSTART:${d}T090000`,
+    `DTSTART:${d}T${p2(hour)}0000`,
     'DURATION:PT30M',
     'RRULE:FREQ=MONTHLY',
     'SUMMARY:報價日：先看會不會賠',
