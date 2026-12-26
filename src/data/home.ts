@@ -121,6 +121,7 @@ export const newsCategories: NewsCategory[] = [
 ]
 
 export const links = {
+  quote: '#quote-check',
   // TODO：登入頁與 LINE 官方帳號網址確定後替換
   login: '/login',
   line: '#line',

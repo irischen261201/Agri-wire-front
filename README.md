@@ -11,6 +11,10 @@ npm run build    # 型別檢查＋打包到 dist/
 ## 目前內容
 
 - 首頁（對外介紹頁）：2026-12-18 依使用者提供的參考圖改版（只取版面，不用對方文字圖片）。滿版水彩插畫＋左側直式標誌卡、橫向選單列，下方主欄＋右側欄：看得懂的理由（中央徽章＋五張理由卡）、報價試算三步驟、七項商品產地（產區互動）、最新情報、我們可以幫忙；側欄放說明卡、聯絡卡、UAT 回饋與橫幅；灰色兩層頁尾。
+- 報價風險檢查（`#quote-check`）：選商品、交貨時間、填報價，直接看會不會賠；下方列官方資料的風險因素與 AI 判讀，並可下載每月報價前的行事曆提醒。
+  - 數字在 `src/data/risk.json`，由 `python scripts/build_risk_data.py <ETL repo 路徑>`（需要 pandas）產生。
+  - AI 判讀是事先寫好的文字（`src/data/quote.ts`），不是即時呼叫；更新資料時要一起重寫並更新 `aiReadingDate`。
+  - LINE 提醒尚未接上。
 - 配色取自 `public/assets/source/brand-board-v2.png`，寫在 `src/index.css` 的 `@theme`。
 - 首頁文字與商品資料集中在 `src/data/home.ts`。
 

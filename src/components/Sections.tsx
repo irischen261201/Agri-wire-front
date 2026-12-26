@@ -82,8 +82,8 @@ export function QuoteSteps() {
             <br />
             一次看清楚
           </p>
-          <a href={links.login} className="inline-flex items-center gap-1 rounded-full bg-forest px-5 py-2.5 text-[14px] font-medium text-white hover:bg-ink">
-            <span aria-hidden="true">→</span> 登入後試試看
+          <a href={links.quote} className="inline-flex items-center gap-1 rounded-full bg-forest px-5 py-2.5 text-[14px] font-medium text-white hover:bg-ink">
+            <span aria-hidden="true">→</span> 現在試試看
           </a>
         </li>
       </ol>
@@ -141,13 +141,13 @@ export function Sidebar() {
     <aside className="flex flex-col gap-5" aria-label="側欄">
       <section className="overflow-hidden rounded-xl border-2 border-field bg-white">
         <h2 className="bg-field px-4 py-2 text-center text-[15px] leading-snug font-bold text-white">
-          價格預測
+          報價前
           <br />
-          只當參考
+          先檢查風險
         </h2>
         <div className="flex flex-col gap-3 p-4 text-[13px] leading-relaxed text-ink-soft">
-          <p>商品頁可展開未來 4 週的週均價參考區間（80%），但不給建議報價。判斷的主角，還是看得到出處的上游資料。</p>
-          <a href="#why" className="rounded-full bg-forest py-2 text-center font-medium text-white hover:bg-ink">→ 詳細說明</a>
+          <p>依官方供苗與過去行情，列出交貨前的風險因素。報價由你決定，系統不給建議價。</p>
+          <a href={links.quote} className="rounded-full bg-forest py-2 text-center font-medium text-white hover:bg-ink">→ 檢查我的報價</a>
         </div>
       </section>
 
