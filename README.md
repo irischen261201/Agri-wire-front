@@ -22,7 +22,7 @@ npm run build    # 型別檢查＋打包到 dist/
 
 ## 手機 App（Android、iPhone）
 
-用 Capacitor 把同一份網頁包成 App，另外加上原生桌面小工具。`npm run app` 會打包網頁並更新 `android/`、`ios/`。
+用 Capacitor 把同一份網頁包成 App，另外加上原生桌面小工具。`npm run app` 會打包網頁並更新 `android/`、`ios/`，需要 Node 24 以上。
 
 - 通知由手機自己排程（`src/data/plan.ts` 算出未來一年、`src/data/native.ts` 排入），不經過推播後端，沒有網路也會跳。不要求「鬧鐘」權限，可能比整點晚幾分鐘。
 - 小工具只顯示 `plan.ts` 算好的內容。Android：`QuoteWidget.java`；iPhone：`ios/App/QuoteWidget/`。
