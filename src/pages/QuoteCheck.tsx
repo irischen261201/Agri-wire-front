@@ -237,7 +237,14 @@ export default function QuoteCheck() {
             <h2 className="font-serif text-[22px] font-bold">{product.name}交貨前要注意什麼</h2>
             <div className="mt-3 rounded-2xl border-2 border-field bg-white p-5">
               <p className="text-[13px] font-bold text-forest">AI 判讀</p>
-              <p className="mt-1 text-[16px] leading-relaxed">{product.aiReading}</p>
+              <ul className="mt-2 flex flex-col gap-2">
+                {product.aiReading.map((a) => (
+                  <li key={a.label} className="grid grid-cols-[4.5rem_minmax(0,1fr)] text-[16px] leading-relaxed">
+                    <b>{a.label}</b>
+                    <span>{a.text}</span>
+                  </li>
+                ))}
+              </ul>
               <p className="mt-2 text-[12px] text-ink-soft">
                 Claude 於 {slash(aiReadingDate)} 依下列官方資料撰寫，尚未經人工審核。上面的賠賺試算不使用這段文字。
               </p>

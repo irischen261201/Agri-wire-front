@@ -32,7 +32,7 @@ export interface Product {
   /** 供苗與採收期價格的關聯強弱（2024-01 至 2026-11 等級相關） */
   seedlingNote: string
   /** AI 判讀：由 Claude 於 2026-12-26 依 risk.json 的官方資料撰寫，未經人工審核。資料更新時要重寫。 */
-  aiReading: string
+  aiReading: { label: string; text: string }[]
 }
 
 export const aiReadingDate = '2026-12-26'
@@ -44,8 +44,12 @@ export const products: Product[] = [
     image: '/assets/illust/crop-cabbage.webp',
     example: { price: '30', cost: '22', other: '2', qty: '1000' },
     seedlingNote: '過去三年苗多時價格偏低，但關聯偏弱',
-    aiReading:
-      '1 月上、中旬採收的供苗略多於近三年平均，而且亮紅燈，貨源看起來不缺，進價大漲的壓力較小。2 月上旬的供苗少了 15%，又接近春節，越晚交貨越要替進價上漲留空間。供苗和價格的關聯偏弱，寒流或大雨仍可能讓結果相反。',
+    aiReading: [
+      { label: '貨量', text: '1 月上、中旬採收的供苗略多於近三年平均，而且亮紅燈，貨源看起來不缺。' },
+      { label: '進價', text: '1 月上、中旬大漲的壓力較小。' },
+      { label: '要小心', text: '2 月上旬的供苗少 15%，又接近春節，越晚交貨越要替進價上漲留空間。' },
+      { label: '不確定', text: '供苗和價格的關聯偏弱，寒流或大雨仍可能讓結果相反。' },
+    ],
   },
   {
     id: 'CHN_CABBAGE',
@@ -53,8 +57,12 @@ export const products: Product[] = [
     image: '/assets/illust/crop-napa.webp',
     example: { price: '34', cost: '26', other: '2', qty: '1000' },
     seedlingNote: '過去三年供苗和到貨量較有關，和價格的關聯偏弱',
-    aiReading:
-      '12 月下旬到 1 月中旬採收的供苗，比近三年平均少 17% 到 26%，到貨可能偏少，進價有上漲壓力。1 月下旬以後的供苗在這份資料裡還沒有公告，越晚的交貨期越難判斷，報價前應再看一次新公告。',
+    aiReading: [
+      { label: '貨量', text: '12 月下旬到 1 月中旬採收的供苗，比近三年平均少 17% 到 26%，到貨可能偏少。' },
+      { label: '進價', text: '這段期間有上漲壓力。' },
+      { label: '要小心', text: '1 月下旬以後的供苗還沒有資料，越晚交貨越難判斷。' },
+      { label: '報價前', text: '再看一次新的供苗公告。' },
+    ],
   },
   {
     id: 'CAULIFLOWER',
@@ -62,8 +70,11 @@ export const products: Product[] = [
     image: '/assets/illust/crop-cauliflower.webp',
     example: { price: '60', cost: '45', other: '3', qty: '500' },
     seedlingNote: '過去三年供苗和價格幾乎看不出關聯',
-    aiReading:
-      '1 月到 2 月上旬採收的供苗，比近三年平均少 25% 到 51%，看起來偏緊。不過過去三年白花椰菜的供苗和價格幾乎沒有關聯，所以不能只憑這點認定會漲。這項商品比較該看的是歷史波動，價格本來就容易大起大落。',
+    aiReading: [
+      { label: '貨量', text: '1 月到 2 月上旬採收的供苗，比近三年平均少 25% 到 51%，看起來偏緊。' },
+      { label: '進價', text: '不能只憑供苗認定會漲，過去三年兩者幾乎沒有關聯。' },
+      { label: '要小心', text: '價格本來就容易大起大落，這項商品應先看歷史波動。' },
+    ],
   },
   {
     id: 'SCALLION',
@@ -71,8 +82,12 @@ export const products: Product[] = [
     image: '/assets/illust/crop-scallion.webp',
     example: { price: '85', cost: '65', other: '4', qty: '300' },
     seedlingNote: '',
-    aiReading:
-      '青蔥沒有官方供苗資料，無法提前判斷下個月的貨量。11 月底的均價比四週前低，但過去價格常在幾週內大幅變動，所以主要風險是波動本身。長天期的固定價要先確認自己能承受多少漲幅。',
+    aiReading: [
+      { label: '貨量', text: '青蔥沒有官方供苗資料，無法提前判斷下個月的貨量。' },
+      { label: '進價', text: '11 月底的均價比四週前低。' },
+      { label: '要小心', text: '過去價格常在幾週內大幅變動，主要風險是波動本身。' },
+      { label: '報價前', text: '報長天期的固定價，先確認自己能承受多少漲幅。' },
+    ],
   },
 ]
 
