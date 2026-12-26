@@ -1,0 +1,57 @@
+// 消息規則：網頁的小圖示和每天的推播共用，兩邊看到的消息才會一致。
+import seedlings from './seedlings.json' with { type: 'json' }
+
+export interface ReminderSetting {
+  day: number
+  lead: number
+}
+
+export interface Notice {
+  id: string
+  title: string
+  body: string
+}
+
+// 白花椰菜的供苗與價格看不出關聯，不發消息
+const NAMES: Record<string, string> = { CABBAGE: '高麗菜', CHN_CABBAGE: '大白菜', SCALLION: '青蔥' }
+const DAY = 86_400_000
+
+const label = (iso: string) => {
+  const day = +iso.slice(8)
+  return `${+iso.slice(5, 7)} 月${day < 11 ? '上' : day < 21 ? '中' : '下'}旬`
+}
+
+/** today 是臺北日期 YYYY-MM-DD */
+export function buildNotices(reminder: ReminderSetting | null, products: string[], today: string): Notice[] {
+  const out: Notice[] = []
+  if (reminder) {
+    const now = Date.parse(today)
+    const [year, month] = today.split('-').map(Number)
+    let quoteDay = Date.UTC(year, month - 1, reminder.day)
+    if (quoteDay < now) quoteDay = Date.UTC(year, month, reminder.day)
+    const left = Math.round((quoteDay - now) / DAY)
+    if (left <= reminder.lead) {
+      out.push({
+        id: `quote-${new Date(quoteDay).toISOString().slice(0, 10)}`,
+        title: left === 0 ? '今天是你的報價日' : `再 ${left} 天就要報價`,
+        body: '報價前，先看會不會賠。',
+      })
+    }
+  }
+
+  const items: Record<string, { start: string; pct: number }[]> = seedlings.products
+  for (const [id, name] of Object.entries(NAMES)) {
+    if (!products.includes(id)) continue
+    const short = (items[id] ?? []).filter((s) => s.start > today && s.pct <= -15)
+    if (short.length) {
+      out.push({
+        id: `seed-${id}-${seedlings.dataEnd}`,
+        title: `${name}供苗偏少`,
+        body: `和近三年平均比，${short.map((s) => `${label(s.start)}少 ${-s.pct}%`).join('、')}，進價可能上漲。`,
+      })
+    }
+  }
+  return out
+}
+
+export const taipeiToday = (now: Date) => new Date(now.getTime() + 8 * 3_600_000).toISOString().slice(0, 10)

@@ -55,6 +55,11 @@ def main(etl: Path) -> None:
         }
     target = Path(__file__).resolve().parent.parent / "src" / "data" / "risk.json"
     target.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    # 推播後端只需要供苗增減，另存一份小檔；更新後要重新部署 supabase/functions/push
+    news = {"dataEnd": out["dataEnd"],
+            "products": {k: [{"start": s["start"], "pct": s["pct"]} for s in p["seedlings"]] for k, p in out["products"].items()}}
+    news_file = target.parents[2] / "supabase" / "functions" / "push" / "seedlings.json"
+    news_file.write_text(json.dumps(news, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     for pid, p in out["products"].items():
         print(pid, p["lastPrice"], p["prev4Price"], p["samples"][4], [p["ratios"][h][10] for h in (2, 4, 6)],
               [p["ratios"][h][90] for h in (2, 4, 6)], p["rain"], [(x["start"], x["pct"], x["light"]) for x in p["seedlings"]])

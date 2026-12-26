@@ -52,7 +52,7 @@ export default function InstallApp() {
           {isIos ? '在 Safari 按「分享」，再選「加入主畫面」。' : '打開瀏覽器選單，選「安裝應用程式」或「加到主畫面」。'}
         </p>
       )}
-      <p className="mt-2 text-[13px] text-ink-soft">安裝後，圖示上的數字就是未讀消息。App 關著時的自動通知尚未開通。</p>
+      <p className="mt-2 text-[13px] text-ink-soft">安裝後，圖示上的數字就是未讀消息。要在 App 關著時也收到，請開啟「報價前提醒我」。</p>
     </section>
   )
 }

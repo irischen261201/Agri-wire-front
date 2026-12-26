@@ -1,17 +1,33 @@
 import { useEffect, useState } from 'react'
 import { currentNotices, markRead, onNoticesChange } from '../data/notices'
+import { refreshPush } from '../data/push'
 
 /** 提醒助理：有未讀消息才出現在右下角，讀完或過期就整個隱藏，安裝後的圖示數字也同步。 */
 export default function Assistant() {
   const [notices, setNotices] = useState(() => currentNotices(new Date()))
   const [open, setOpen] = useState(false)
 
-  useEffect(() => onNoticesChange(() => setNotices(currentNotices(new Date()))), [])
+  useEffect(() => {
+    void refreshPush()
+    return onNoticesChange(() => {
+      setNotices(currentNotices(new Date()))
+      void refreshPush()
+    })
+  }, [])
   useEffect(() => {
     if (!('setAppBadge' in navigator)) return
     const done = notices.length ? navigator.setAppBadge(notices.length) : navigator.clearAppBadge()
     done.catch(() => {})
   }, [notices.length])
+  // 已讀或過期的消息，也從系統通知區收掉
+  const ids = notices.map((n) => n.id).join()
+  useEffect(() => {
+    if (!('serviceWorker' in navigator)) return
+    navigator.serviceWorker.getRegistration()
+      .then((r) => r?.getNotifications())
+      .then((shown) => shown?.forEach((n) => { if (!ids.split(',').includes(n.tag)) n.close() }))
+      .catch(() => {})
+  }, [ids])
   // 隱藏時收合，下次有消息先只出現圖示
   useEffect(() => {
     if (!notices.length) setOpen(false)

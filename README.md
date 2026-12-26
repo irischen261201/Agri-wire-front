@@ -14,10 +14,15 @@ npm run build    # 型別檢查＋打包到 dist/
 - 報價風險檢查（`#quote-check`）：選商品、交貨時間、填報價，直接看會不會賠；下方列官方資料的風險因素與 AI 判讀，並可下載每月報價前的行事曆提醒。
   - 數字在 `src/data/risk.json`，由 `python scripts/build_risk_data.py <ETL repo 路徑>`（需要 pandas）產生。
   - AI 判讀是事先寫好的文字（`src/data/quote.ts`），不是即時呼叫；更新資料時要一起重寫並更新 `aiReadingDate`。
-  - 可安裝成 App（`public/manifest.webmanifest`、`public/sw.js`，需要 HTTPS）。右下角提醒助理有未讀消息才出現，規則在 `src/data/notices.ts`。
-  - `sw.js` 已能接收推播，但發送推播的後端和訂閱流程還沒做，所以 App 關著時不會自動通知。LINE 提醒也尚未接上。
+  - 可安裝成 App（`public/manifest.webmanifest`、`public/sw.js`，需要 HTTPS）。右下角提醒助理有未讀消息才出現，規則在 `supabase/functions/push/notices.ts`。
+  - 推播：`supabase/functions/push`（訂閱與發送）、`supabase/migrations`（資料表與每天臺北 08:00 的排程）。消息規則 `notices.ts` 由網頁和後端共用；更新資料或規則後，要重新部署這個 function。VAPID 金鑰由 function 第一次執行時自動產生，存在資料庫，不在 repo 裡。
+  - LINE 提醒尚未接上。
 - 配色取自 `public/assets/source/brand-board-v2.png`，寫在 `src/index.css` 的 `@theme`。
 - 首頁文字與商品資料集中在 `src/data/home.ts`。
+
+## 上線
+
+推到 `main` 時，`.github/workflows/pages.yml` 會打包並部署到 GitHub Pages。Settings → Pages 的 Source 要選「GitHub Actions」。
 
 ## 待接
 

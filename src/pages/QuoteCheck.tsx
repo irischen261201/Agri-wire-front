@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import InstallApp from '../components/InstallApp'
 import Logo from '../components/Logo'
 import { getReminder, QUOTE_STORE, read, saveReminder, write } from '../data/notices'
+import { disablePush, enablePush, refreshPush, type PushState } from '../data/push'
 import { aiReadingDate, dataEnd, evaluate, factorsFor, openPeriods, products, reminderIcs, risk, weeksUntil, type ProductId } from '../data/quote'
 
 type Fields = { price: string; cost: string; other: string; qty: string }
@@ -67,15 +68,38 @@ function CostRange({ low, high, cost, breakEven }: { low: number; high: number; 
   )
 }
 
+const pushText: Record<PushState, string> = {
+  on: '已開啟。App 關著時，手機或電腦也會通知你。',
+  install: 'iPhone 要先把這頁加入主畫面，從主畫面打開後再按「開啟通知」。',
+  denied: '還沒允許通知，所以只有打開 App 時才看得到提醒。按「開啟通知」，或到瀏覽器設定裡允許。',
+  unsupported: '這個瀏覽器不支援通知，打開 App 時才看得到提醒。',
+  error: '通知沒有開成功，請檢查網路後再試一次。',
+}
+
 function Reminder() {
   const [setting, setSetting] = useState(getReminder)
   const [day, setDay] = useState(setting?.day ?? 25)
   const [lead, setLead] = useState(setting?.lead ?? 2)
+  const [push, setPush] = useState<PushState | null>(null)
+  const [busy, setBusy] = useState(false)
   const on = setting?.day === day && setting.lead === lead
+
+  useEffect(() => {
+    void refreshPush().then(setPush)
+  }, [])
+
+  const turnOn = async () => {
+    setBusy(true)
+    setPush(await enablePush())
+    setBusy(false)
+  }
 
   const save = (next: { day: number; lead: number } | null) => {
     saveReminder(next)
     setSetting(next)
+    setPush(null)
+    if (next) void turnOn()
+    else void disablePush()
   }
   const download = () => {
     const url = URL.createObjectURL(new Blob([reminderIcs(day, lead, location.href, new Date())], { type: 'text/calendar' }))
@@ -105,10 +129,13 @@ function Reminder() {
         <button type="button" onClick={() => save(on ? null : { day, lead })} className={`rounded-full border-2 border-forest px-5 py-3 text-[16px] font-bold ${on ? 'bg-white text-forest' : 'bg-forest text-white hover:bg-ink'}`}>
           {on ? '關閉提醒' : '開始提醒'}
         </button>
+        {on && push && push !== 'on' && push !== 'unsupported' && (
+          <button type="button" disabled={busy} onClick={() => void turnOn()} className="rounded-full bg-forest px-5 py-3 text-[16px] font-bold text-white hover:bg-ink">開啟通知</button>
+        )}
         <button type="button" onClick={download} className="py-2 text-[14px] font-medium text-forest underline">也加到行事曆</button>
       </div>
       <p role="status" className="mt-2 text-[13px] text-ink-soft">
-        {on ? '已設定。時間到了，右下角會出現小圖示；按「知道了」或過了報價日就會隱藏。' : '有消息才會出現小圖示，沒有消息時不會打擾你。'}
+        {!on ? '有消息才會提醒，沒有消息時不會打擾你。' : busy ? '正在開啟通知…' : push ? pushText[push] : '已設定。'}
       </p>
     </section>
   )
