@@ -1,0 +1,33 @@
+# 蔬果小道 Agri-Wire 前端
+
+技術棧：React + TypeScript、Vite、Tailwind CSS v4（依 SRS）。
+
+```bash
+npm install
+npm run dev      # 開發伺服器 http://localhost:5173
+npm run build    # 型別檢查＋打包到 dist/
+```
+
+## 目前內容
+
+- 首頁（對外介紹頁）：2026-12-18 依使用者提供的參考圖改版（只取版面，不用對方文字圖片）。滿版水彩插畫＋左側直式標誌卡、橫向選單列，下方主欄＋右側欄：看得懂的理由（中央徽章＋五張理由卡）、報價試算三步驟、七項商品產地（產區互動）、最新情報、我們可以幫忙；側欄放說明卡、聯絡卡、UAT 回饋與橫幅；灰色兩層頁尾。
+- 報價風險檢查（`#quote-check`）：選商品、交貨時間、填報價，直接看會不會賠；下方列官方資料的風險因素與 AI 判讀，並可下載每月報價前的行事曆提醒。
+  - 數字在 `src/data/risk.json`，由 `python scripts/build_risk_data.py <ETL repo 路徑>`（需要 pandas）產生。
+  - AI 判讀是事先寫好的文字（`src/data/quote.ts`），不是即時呼叫；更新資料時要一起重寫並更新 `aiReadingDate`。
+  - 可安裝成 App（`public/manifest.webmanifest`、`public/sw.js`，需要 HTTPS）。右下角提醒助理有未讀消息才出現，規則在 `supabase/functions/push/notices.ts`。
+  - 推播：`supabase/functions/push`（訂閱與發送）、`supabase/migrations`（資料表與每天臺北 08:00 的排程）。消息規則 `notices.ts` 由網頁和後端共用；更新資料或規則後，要重新部署這個 function。VAPID 金鑰由 function 第一次執行時自動產生，存在資料庫，不在 repo 裡。
+  - LINE 提醒尚未接上。
+- 配色取自 `public/assets/source/brand-board-v2.png`，寫在 `src/index.css` 的 `@theme`。
+- 首頁文字與商品資料集中在 `src/data/home.ts`。
+
+## 上線
+
+推到 `main` 時，`.github/workflows/pages.yml` 會打包並部署到 GitHub Pages。Settings → Pages 的 Source 要選「GitHub Actions」。
+
+## 待接
+
+- 「最新情報」與商品卡的最新一則情報目前是示意資料，等情報卡 API（/api/v1）上線後改為讀取。
+- 「登入平台」連到 `/login`、「加入 LINE」連到 `#line`，正式網址確定後改 `src/data/home.ts` 的 `links`。
+- `public/assets/web/` 是首頁用的壓縮版插畫（由原始 PNG 縮圖轉 WebP），原始檔保留不動。
+
+素材說明見 [README-assets.md](README-assets.md)。
