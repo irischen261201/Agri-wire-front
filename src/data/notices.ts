@@ -1,4 +1,4 @@
-import { buildNotices, taipeiToday, type Notice, type ReminderSetting } from '../../supabase/functions/push/notices'
+import { buildNotices, DEFAULT_HOUR, taipeiToday, type Notice, type ReminderSetting } from '../../supabase/functions/push/notices'
 
 export const QUOTE_STORE = 'agri-wire-quote'
 const REMINDER_STORE = 'agri-wire-reminder'
@@ -26,7 +26,11 @@ export function write(key: string, value: unknown) {
   dispatchEvent(new Event(CHANGED))
 }
 
-export const getReminder = () => read<ReminderSetting | null>(REMINDER_STORE, null)
+export function getReminder(): ReminderSetting | null {
+  const saved = read<ReminderSetting | null>(REMINDER_STORE, null)
+  // 先前存的設定沒有鐘點
+  return saved && { ...saved, hour: saved.hour ?? DEFAULT_HOUR }
+}
 export const saveReminder = (s: ReminderSetting | null) => write(REMINDER_STORE, s)
 export const markRead = (id: string) => write(READ_STORE, [...new Set([...read<string[]>(READ_STORE, []), id])])
 
@@ -49,5 +53,8 @@ export function currentNotices(now: Date): Notice[] {
   return all(now).filter((n) => !done.includes(n.id))
 }
 
-/** 已經顯示在畫面上或讀過的消息，後端不用再推播 */
-export const seenIds = (now: Date) => all(now).map((n) => n.id)
+/** 按過「知道了」的消息，後端不用再推播 */
+export function readIds(now: Date) {
+  const done = read<string[]>(READ_STORE, [])
+  return all(now).map((n) => n.id).filter((id) => done.includes(id))
+}

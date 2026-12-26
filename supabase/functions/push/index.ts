@@ -1,8 +1,8 @@
-// GET 取得公鑰；POST 訂閱或更新；DELETE 取消；帶 x-cron-secret 的 POST 是每天的定時發送。
+// GET 取得公鑰；POST 訂閱或更新；DELETE 取消；帶 x-cron-secret 的 POST 是每小時的定時發送。
 // 開放給未登入的瀏覽器使用，所以關閉 verify_jwt，由這裡自行檢查內容。
 import { createClient } from 'npm:@supabase/supabase-js@2'
 import webpush from 'npm:web-push@3.6.7'
-import { buildNotices, taipeiToday, type Notice } from './notices.ts'
+import { buildNotices, DEFAULT_HOUR, taipeiHour, taipeiToday, type Notice } from './notices.ts'
 
 const SITE = 'https://irischen261201.github.io/Agri-wire-front/'
 const MAX_SUBSCRIPTIONS = 5000
@@ -60,13 +60,16 @@ async function send(row: Pick<Row, 'endpoint' | 'p256dh' | 'auth'>, notice: Noti
   }
 }
 
-async function sendDaily() {
-  const today = taipeiToday(new Date())
+/** 每小時執行一次，只處理選了這個鐘點的訂閱 */
+async function sendDue() {
+  const now = new Date()
+  const today = taipeiToday(now)
+  const hour = taipeiHour(now)
   let delivered = 0
   let failed = 0
   let after = ''
   while (true) {
-    const { data, error } = await db.from('push_subscriptions').select('*').gt('endpoint', after).order('endpoint').limit(50)
+    const { data, error } = await db.from('push_subscriptions').select('*').eq('notify_hour', hour).gt('endpoint', after).order('endpoint').limit(50)
     if (error) throw error
     if (!data.length) return { delivered, failed }
     after = data[data.length - 1].endpoint
@@ -102,9 +105,11 @@ function allowed(endpoint: unknown): endpoint is string {
 
 async function subscribe(body: Record<string, any>) {
   const { subscription, reminder } = body
+  // 舊版網頁不會送鐘點
+  const hour = reminder?.hour ?? DEFAULT_HOUR
   const products = Array.isArray(body.products) ? PRODUCTS.filter((p) => body.products.includes(p)) : []
   const seen = Array.isArray(body.seen) ? body.seen.filter((x: unknown) => text(x, 60)).slice(0, 10) : []
-  if (!allowed(subscription?.endpoint) || !text(subscription.keys?.p256dh, 200) || !text(subscription.keys?.auth, 100) || !whole(reminder?.day, 1, 28) || !whole(reminder?.lead, 1, 7)) {
+  if (!allowed(subscription?.endpoint) || !text(subscription.keys?.p256dh, 200) || !text(subscription.keys?.auth, 100) || !whole(reminder?.day, 1, 28) || !whole(reminder?.lead, 1, 7) || !whole(hour, 0, 23)) {
     return reply({ error: 'invalid request' }, 400)
   }
 
@@ -122,8 +127,9 @@ async function subscribe(body: Record<string, any>) {
     auth: subscription.keys.auth as string,
     quote_day: reminder.day as number,
     lead_days: reminder.lead as number,
+    notify_hour: hour as number,
     products,
-    // 已在畫面上看過的消息，不再推播一次
+    // 在 App 裡按過「知道了」的消息，不再推播
     sent: [...new Set([...(old?.sent ?? []), ...seen])].slice(-50),
     updated_at: new Date().toISOString(),
   }
@@ -131,7 +137,7 @@ async function subscribe(body: Record<string, any>) {
   if (error) throw error
   if (old) return reply({ ok: true })
   // 第一次開啟時馬上送一則，讓使用者確認真的收得到
-  const ok = await send(row, { id: 'welcome', title: '提醒已開啟', body: `每月 ${row.quote_day} 日報價前 ${row.lead_days} 天，會在這裡提醒你。` })
+  const ok = await send(row, { id: 'welcome', title: '提醒已開啟', body: `每月 ${row.quote_day} 日報價前 ${row.lead_days} 天，${row.notify_hour}:00 會在這裡提醒你。` })
   return reply({ ok }, ok ? 200 : 502)
 }
 
@@ -142,7 +148,7 @@ Deno.serve(async (req) => {
     if (req.method === 'GET') return reply({ publicKey: config.vapid_public })
 
     const secret = req.headers.get('x-cron-secret')
-    if (secret !== null) return secret === config.cron_secret ? reply(await sendDaily()) : reply({ error: 'forbidden' }, 403)
+    if (secret !== null) return secret === config.cron_secret ? reply(await sendDue()) : reply({ error: 'forbidden' }, 403)
 
     const body = await req.json().catch(() => null)
     if (!body || typeof body !== 'object') return reply({ error: 'invalid request' }, 400)

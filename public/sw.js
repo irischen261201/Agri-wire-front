@@ -59,7 +59,7 @@ self.addEventListener('notificationclick', (event) => {
       await syncBadge()
       const [open] = await self.clients.matchAll({ type: 'window' })
       if (open) return open.focus()
-      return self.clients.openWindow(new URL('./#quote-check', self.registration.scope))
+      return self.clients.openWindow(new URL('./#notices', self.registration.scope))
     })(),
   )
 })
