@@ -25,7 +25,7 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run app -- android
-      - run: ./gradlew assembleDebug assembleDebugAndroidTest
+      - run: ./gradlew -I ../.github/scripts/maven-mirror.init.gradle assembleDebug assembleDebugAndroidTest
         working-directory: android
       # 測試版安裝檔：可直接裝到 Android 手機
       - uses: actions/upload-artifact@v4

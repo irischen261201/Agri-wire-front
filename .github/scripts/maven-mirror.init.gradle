@@ -1,0 +1,10 @@
+// Maven Central 會對 GitHub 的共用主機限流（429），CI 改用 Google 的鏡像
+def mirror = 'https://maven-central.storage-download.googleapis.com/maven2/'
+def useMirror = { repo ->
+    if (repo instanceof MavenArtifactRepository && repo.url.host == 'repo.maven.apache.org') repo.url = uri(mirror)
+}
+beforeSettings { settings -> settings.pluginManagement.repositories.configureEach(useMirror) }
+allprojects {
+    buildscript.repositories.configureEach(useMirror)
+    repositories.configureEach(useMirror)
+}
