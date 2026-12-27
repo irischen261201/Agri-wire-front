@@ -1,6 +1,6 @@
 import { useEffect, type CSSProperties, type ReactNode } from 'react'
 
-/** 手作風元件：緞帶標題、標籤按鈕、橫線紙文字。樣式在 src/craft.css。 */
+/** 手作風元件：緞帶標題、標籤按鈕。樣式在 src/craft.css。 */
 
 /** 捲到畫面內時加上 data-in，讓帶 data-reveal 的元素播放一次進場動畫。 */
 export function useReveal() {
@@ -68,15 +68,4 @@ export function Ribbon({ id, children }: { id?: string; children: ReactNode }) {
 
 export function LabelLink({ href, children, big = false }: { href: string; children: ReactNode; big?: boolean }) {
   return <a href={href} className={big ? 'label-link label-link-big' : 'label-link'}>{children}</a>
-}
-
-/** 每行一條點線的橫線紙，文字由左往右逐行出現。 */
-export function Ruled({ lines, className = '' }: { lines: string[]; className?: string }) {
-  return (
-    <p data-reveal className={`ruled ${className}`}>
-      {lines.map((l, i) => (
-        <span key={l} style={{ transitionDelay: `${i * 0.2}s` }}>{l}</span>
-      ))}
-    </p>
-  )
 }
