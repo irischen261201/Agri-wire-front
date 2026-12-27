@@ -53,7 +53,7 @@ describe('API', { skip: !DATABASE_URL || !ETL_DATA }, () => {
   })
 
   test('預測和網頁內建的 risk.json 一致', async () => {
-    for (const [slug, id] of [['cabbage', 'CABBAGE'], ['chinese_cabbage', 'CHN_CABBAGE'], ['cauliflower', 'CAULIFLOWER'], ['scallion', 'SCALLION']] as const) {
+    for (const [slug, id] of [['cabbage', 'CABBAGE'], ['chinese_cabbage', 'CHN_CABBAGE'], ['cauliflower', 'CAULIFLOWER'], ['scallion', 'SCALLION'], ['sweet_orange', 'ORANGE'], ['apple', 'APPLE'], ['cherry', 'CHERRY']] as const) {
       const { data } = await call('GET', `/market/forecast?product=${slug}`)
       const expected = risk.products[id]
       assert.deepEqual(data.history.map((w: any) => [w.weekEnd, w.price]), expected.history)

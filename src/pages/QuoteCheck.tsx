@@ -8,7 +8,7 @@ import { isNative } from '../data/native'
 import { getReminder, QUOTE_STORE, read, saveReminder, write } from '../data/notices'
 import { emptyDraft, QUOTATION_STORE, type QuotationDraft } from '../data/quotation'
 import { disablePush, enablePush, refreshPush, type PushState } from '../data/push'
-import { aiReadingDate, dataEnd, evaluate, factorsFor, openPeriods, products, reminderIcs, risk, weeksUntil, type ProductId } from '../data/quote'
+import { dataEnd, evaluate, factorsFor, openPeriods, products, reminderIcs, risk, weeksUntil, type ProductId } from '../data/quote'
 
 type Fields = { price: string; cost: string; other: string; qty: string }
 type Saved = Partial<Record<ProductId, Fields>>
@@ -261,6 +261,7 @@ export default function QuoteCheck() {
                   </dl>
                   <p className="text-[12px] leading-relaxed text-ink-soft">
                     假設你的進價和臺北一、二市場同比例漲跌。這是過去的情況，不是對未來的保證，也不是建議報價。
+                    {product.series && `${product.series}只有三個冬天的資料可比，請保守看。`}
                   </p>
                   {/* 範例數字不能帶進報價單 */}
                   {saved[pid] && (
@@ -288,7 +289,7 @@ export default function QuoteCheck() {
                 ))}
               </ul>
               <p className="mt-2 text-[12px] text-ink-soft">
-                Claude 於 {slash(aiReadingDate)} 依下列官方資料撰寫，尚未經人工審核。上面的賠賺試算不使用這段文字。
+                Claude 於 {slash(product.readingDate)} 依下列官方資料撰寫，尚未經人工審核。上面的賠賺試算不使用這段文字。
               </p>
             </div>
             <ul className="mt-4 divide-y divide-ink/10 rounded-2xl border border-ink/10 bg-white">
@@ -306,7 +307,7 @@ export default function QuoteCheck() {
                 </li>
               ))}
             </ul>
-            <PriceForecast key={pid} name={product.name} history={risk[pid].history} forecast={risk[pid].forecast} now={now} />
+            <PriceForecast key={pid} name={product.name} history={risk[pid].history} forecast={risk[pid].forecast} now={now} source={product.series ? `（${product.series}）` : ''} />
           </section>
         )}
 
