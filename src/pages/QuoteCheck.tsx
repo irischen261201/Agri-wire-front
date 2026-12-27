@@ -306,7 +306,7 @@ export default function QuoteCheck() {
                 </li>
               ))}
             </ul>
-            <PriceForecast key={pid} product={product} now={now} />
+            <PriceForecast key={pid} name={product.name} history={risk[pid].history} forecast={risk[pid].forecast} now={now} />
           </section>
         )}
 

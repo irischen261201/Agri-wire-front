@@ -1,5 +1,5 @@
 // 首頁內容。商品、產區依專案 12/15 決定與 113 年農情統計核對的測站產區。
-// 最新情報目前是「示意資料」，等後端 /api/v1 情報卡上線後改成 API 讀取。
+// 最新情報由後端的情報卡提供，見 components/Sections.tsx。
 
 import type { SceneName } from '../components/Scene'
 
@@ -106,59 +106,11 @@ export const features: Feature[] = [
   },
 ]
 
-export interface NewsItem {
-  date: string
-  title: string
-}
-
-export interface NewsCategory {
-  name: string
-  featured: string
-  items: NewsItem[]
-}
-
-/** 示意資料：版面用，不是真實情報。 */
-export const newsCategories: NewsCategory[] = [
-  {
-    name: '行情預警',
-    featured: '[示意] 甘藍到貨量連續一週高於近三年同期',
-    items: [
-      { date: '[日期]', title: '[示意] 青蔥休市前後到貨變化' },
-      { date: '[日期]', title: '[示意] 大白菜代表規格價差擴大' },
-    ],
-  },
-  {
-    name: '供苗與 30 日展望',
-    featured: '[示意] 本月甘藍供苗株數與去年同期比較',
-    items: [
-      { date: '[日期]', title: '[示意] 花椰菜供苗月報更新' },
-      { date: '[日期]', title: '[示意] 結球白菜供苗觀察' },
-    ],
-  },
-  {
-    name: '颱風事件',
-    featured: '[示意] 過去颱風事件後青蔥量價回顧',
-    items: [
-      { date: '[日期]', title: '[示意] 產區測站雨量與陣風紀錄' },
-      { date: '[日期]', title: '[示意] 颱風事件清單更新' },
-    ],
-  },
-  {
-    name: '進口貿易',
-    featured: '[示意] 蘋果進口量按國別月報',
-    items: [
-      { date: '[日期]', title: '[示意] 櫻桃進口季節開始' },
-      { date: '[日期]', title: '[示意] 柳橙進口與批發到貨量對照' },
-    ],
-  },
-]
-
 export const links = {
   quote: '#quote-check',
-  // TODO：登入頁網址確定後替換
-  login: '/login',
+  login: '#login',
+  dashboard: '#dashboard',
   reminder: '#reminder',
-  allNews: '#news',
   sources: '#sources',
   contact: '#contact',
   faq: '#faq',

@@ -46,7 +46,7 @@ export default function InstallApp() {
           }}
           className="mt-3 rounded-full bg-forest px-5 py-3 text-[16px] font-bold text-white hover:bg-ink"
         >
-          安裝報價檢查
+          安裝蔬菜小道
         </button>
       ) : (
         <p className="mt-2 text-[15px]">

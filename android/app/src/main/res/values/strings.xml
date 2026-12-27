@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">報價檢查</string>
-    <string name="title_activity_main">報價檢查</string>
+    <string name="app_name">蔬菜小道</string>
+    <string name="title_activity_main">蔬菜小道</string>
     <string name="package_name">tw.agriwire.quote</string>
     <string name="custom_url_scheme">tw.agriwire.quote</string>
     <string name="shortcut_quote">報價檢查</string>

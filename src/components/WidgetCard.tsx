@@ -26,7 +26,7 @@ export default function WidgetCard() {
 
   if (!state) return null
 
-  const manual = '請長按手機桌面空白處，選「小工具」，再找「報價檢查」。'
+  const manual = '請長按手機桌面空白處，選「小工具」，再找「蔬菜小道」。'
   const pin = async () => {
     try {
       await QuoteWidget.pin()

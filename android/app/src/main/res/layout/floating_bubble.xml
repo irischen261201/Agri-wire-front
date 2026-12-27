@@ -11,7 +11,7 @@
         android:background="@drawable/bubble_background"
         android:contentDescription="@null"
         android:padding="7dp"
-        android:src="@drawable/widget_cabbage" />
+        android:src="@drawable/app_logo" />
 
     <TextView
         android:id="@+id/bubble_count"
