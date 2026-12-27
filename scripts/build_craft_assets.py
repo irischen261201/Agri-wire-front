@@ -11,7 +11,7 @@ from PIL import Image, ImageDraw, ImageFilter
 ROOT = Path(__file__).resolve().parent.parent / 'public/assets'
 OUT = ROOT / 'craft'
 S = 2  # 2 倍解析度
-GREEN = (79, 128, 56)
+GREEN = (86, 140, 59)
 WOOD = (203, 167, 112)
 
 
@@ -90,7 +90,7 @@ def textures():
 
 
 def ribbon():
-    W, H = 600 * S, 72 * S
+    W, H = 660 * S, 72 * S
     top, bot = 4 * S, 62 * S
     a = shape(W, H, lambda d: d.rectangle([-40, top, W + 40, bot], fill=255), seed=3, wobble=0.3)
     im = shadow(a, 0, 3 * S, 5, 0.28)
@@ -113,7 +113,7 @@ def ribbon():
         st[..., 3] = (st[..., 3] * tail).astype('uint8')
         im.alpha_composite(Image.fromarray(st))
     fold = shape(W, H, lambda d: d.polygon([(40 * S, 61 * S), (x1, 61 * S), (x1, y1)], fill=255), blur=1.4, wobble=0)
-    im.alpha_composite(layer(felt(W, H, (46, 82, 32), 60), fold))
+    im.alpha_composite(layer(felt(W, H, (52, 90, 35), 60), fold))
     save(im, 'ribbon-tail.webp')
 
 
@@ -170,7 +170,7 @@ def board():
 def stamp():
     n = 84 * S
     a = shape(n, n, lambda d: d.ellipse([4 * S, 4 * S, 76 * S, 76 * S], fill=255), 3, 95, 0.18)
-    im = layer((221, 231, 196), np.roll(a, (3 * S, 3 * S), (0, 1)))
+    im = layer((206, 221, 171), np.roll(a, (3 * S, 3 * S), (0, 1)))
     im.alpha_composite(layer(felt(n, n, seed=96), a))
     save(im, 'stamp.webp')
 

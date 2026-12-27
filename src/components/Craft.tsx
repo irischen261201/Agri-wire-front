@@ -66,8 +66,9 @@ export function Ribbon({ id, children }: { id?: string; children: ReactNode }) {
   )
 }
 
-export function Bubble({ children }: { children: ReactNode }) {
-  return <p data-reveal className="bubble">{children}</p>
+/** late：晚幾秒彈出，讓並排的幾個依序出現。 */
+export function Bubble({ children, late = 0 }: { children: ReactNode; late?: number }) {
+  return <p data-reveal className="bubble" style={{ '--late': `${late}s` } as CSSProperties}>{children}</p>
 }
 
 export function LabelLink({ href, children, big = false }: { href: string; children: ReactNode; big?: boolean }) {
@@ -75,11 +76,11 @@ export function LabelLink({ href, children, big = false }: { href: string; child
 }
 
 /** 每行一條點線的橫線紙，文字由左往右逐行出現。 */
-export function Ruled({ lines, className = '' }: { lines: string[]; className?: string }) {
+export function Ruled({ lines, className = '', late = 0 }: { lines: string[]; className?: string; late?: number }) {
   return (
     <p data-reveal className={`ruled ${className}`}>
       {lines.map((l, i) => (
-        <span key={l} style={{ transitionDelay: `${i * 0.2}s` }}>{l}</span>
+        <span key={l} style={{ transitionDelay: `${late + i * 0.2}s` }}>{l}</span>
       ))}
     </p>
   )

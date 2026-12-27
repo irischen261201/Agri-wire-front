@@ -15,7 +15,7 @@ export default function Header() {
 
   return (
     <header className="felt stitch-bar sticky top-0 z-40 text-white">
-      <div className="mx-auto flex h-[68px] max-w-[1120px] items-stretch px-4 lg:h-[88px]">
+      <div className="mx-auto flex h-[68px] max-w-[1120px] items-stretch px-4 lg:h-[96px]">
         <a href="#top" className="flex items-center pr-5" aria-label="回到首頁頂端">
           <Logo inverse className="mb-2 w-[92px] lg:w-[122px]" />
         </a>
@@ -25,7 +25,7 @@ export default function Header() {
             <a key={n.href} href={n.href} className="stitch-item flex flex-1 items-center justify-center gap-3 transition hover:bg-white/15">
               <span className="flex flex-col leading-tight">
                 <span className="text-[20px]">{n.label}</span>
-                <span className="text-[14px]">{n.sub}</span>
+                <span className="text-[16px]">{n.sub}</span>
               </span>
               <img src={n.icon} alt="" className="h-11 w-12 object-contain" />
             </a>
@@ -55,7 +55,7 @@ export default function Header() {
             <a key={n.label} href={n.href} onClick={() => setOpen(false)} className="flex items-center gap-3 border-b-2 border-dashed border-white/40 py-3 text-[18px]">
               <img src={n.icon} alt="" className="h-9 w-10 object-contain" />
               {n.label}
-              <span className="text-[14px]">{n.sub}</span>
+              <span className="text-[16px]">{n.sub}</span>
             </a>
           ))}
         </nav>

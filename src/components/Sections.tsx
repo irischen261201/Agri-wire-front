@@ -14,7 +14,7 @@ export function QuoteSteps() {
         <ol className="mt-8 grid gap-14 md:grid-cols-3 md:gap-8">
           {quoteSteps.map((s, i) => (
             <li key={s.step} className="mx-auto flex w-full max-w-[320px] flex-col items-center">
-              <Bubble>{s.bubble}</Bubble>
+              <Bubble late={i * 0.4}>{s.bubble}</Bubble>
               <div className="mt-4 flex items-center gap-3 text-forest">
                 <span className="stamp text-[38px]" aria-hidden="true">{i + 1}</span>
                 <span className="flex flex-col leading-tight">
@@ -25,7 +25,7 @@ export function QuoteSteps() {
               <div className="blob mt-6 flex aspect-[1/0.95] w-full max-w-[280px] items-center justify-center" style={{ backgroundColor: s.wash, animationDelay: `${-i * 3}s` }}>
                 <img src={s.sticker} alt="" width={536} height={376} loading="lazy" className="w-[84%]" />
               </div>
-              <Ruled className="mt-6 w-full max-w-[250px]" lines={s.lines} />
+              <Ruled className="mt-6 w-full max-w-[250px]" late={i * 0.2} lines={s.lines} />
             </li>
           ))}
         </ol>

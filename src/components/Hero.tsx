@@ -40,7 +40,7 @@ export default function Hero() {
 
           <ul className="mt-14 flex w-full items-end justify-center gap-1 sm:mt-20 sm:gap-3 lg:mt-24" aria-label="七項商品">
             {crops.map((c, i) => (
-              <li key={c.id} className={`crop-pop w-[24%] sm:w-[13%] ${i > 3 ? 'hidden sm:block' : ''}`} style={{ animationDelay: `${0.5 + i * 0.15}s` }}>
+              <li key={c.id} className={`crop-pop w-[24%] sm:w-[13%] ${i > 3 ? 'hidden sm:block' : ''}`} style={{ animationDelay: `${0.5 + i * 0.3}s` }}>
                 <div className="crop-sway" style={{ animationDelay: `${-i * 0.7}s`, animationDuration: `${2.4 + (i % 3) * 0.4}s` }}>
                   <img src={`./assets/craft/sticker-crop-${c.id}.webp`} alt={c.name} width={268} height={268} className="h-auto w-full" />
                 </div>
