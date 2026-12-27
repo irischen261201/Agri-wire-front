@@ -1,5 +1,5 @@
 import { slash, slugs, useApi, type FeedCard } from '../data/api'
-import { links, sideBanners } from '../data/home'
+import { links, newsImages, sideBanners } from '../data/home'
 import { Ribbon, after } from './Craft'
 import CropBadge from './CropBadge'
 import Logo from './Logo'
@@ -25,7 +25,7 @@ function News() {
       <ul className="mt-2 flex flex-col">
         {firsts.map((n, i) => (
           <li key={n.id} className="dotted-row flex items-center gap-4 py-3">
-            <CropBadge name={n.category} size={48} image={n.product ? slugs[n.product].image : undefined} />
+            <CropBadge name={n.category} size={64} image={newsImages[n.category] ?? (n.product ? slugs[n.product].image : undefined)} />
             <div className="wipe" style={after(0.4 + i * 0.1)}>
               <p className="text-[15px] text-forest">{n.category}</p>
               <a href={n.product ? `#product/${n.product}` : links.dashboard} className="text-[17px] text-ink hover:underline">{n.title}</a>
