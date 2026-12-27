@@ -38,8 +38,8 @@ describe('API', { skip: !DATABASE_URL || !ETL_DATA }, () => {
     await sql.unsafe(`drop schema if exists agri cascade; drop table if exists public.push_admins; drop schema if exists auth cascade;
       create schema auth; create table auth.users (id uuid primary key); create table public.push_admins (user_id uuid primary key);
       insert into auth.users values ('${boss}'), ('${shop}'); insert into public.push_admins values ('${boss}');`)
-    for (const file of ['20261228100000_data_api', '20261228110000_agri_rls']) await sql.unsafe(await readFile(new URL(`../supabase/migrations/${file}.sql`, import.meta.url), 'utf8'))
-    const read = (path: string) => readFile(`${ETL_DATA}/${path}`, 'utf8')
+    for (const file of ['20261228100000_data_api', '20261228110000_agri_rls', '20261228120000_production']) await sql.unsafe(await readFile(new URL(`../supabase/migrations/${file}.sql`, import.meta.url), 'utf8'))
+    const read = (path: string) => readFile(path.startsWith('./') ? new URL(`../supabase/data/${path}`, import.meta.url) : `${ETL_DATA}/${path}`, 'utf8')
     for (const name of Object.keys(TABLES)) await load(sql, name, read)
   })
   after(() => close())
@@ -47,7 +47,7 @@ describe('API', { skip: !DATABASE_URL || !ETL_DATA }, () => {
   test('載入筆數和檔案相同，重跑不會重複', async () => {
     const rows = async () => Object.fromEntries((await call('GET', '/system/data-status', boss)).data.map((t: any) => [t.table, t.rows]))
     const first = await rows()
-    assert.deepEqual(first, { products: 7, markets: 2, countries: 23, product_code_maps: 68, weather_stations: 7, weather_station_products: 10, market_prices: 28201, market_closures: 438, seedling_reports: 180, typhoon_events: 14, typhoon_warning_snapshots: first.typhoon_warning_snapshots, weather_daily: 7455, monthly_imports: 876 })
+    assert.deepEqual(first, { products: 7, markets: 2, countries: 23, product_code_maps: 68, weather_stations: 7, weather_station_products: 10, market_prices: 28201, market_closures: 438, seedling_reports: 180, typhoon_events: 14, typhoon_warning_snapshots: first.typhoon_warning_snapshots, weather_daily: 7455, monthly_imports: 876, crop_survey: 5792, fruit_production: 36 })
     await load(sql, 'market_closures', (path) => readFile(`${ETL_DATA}/${path}`, 'utf8'))
     assert.deepEqual(await rows(), first)
   })
@@ -125,6 +125,20 @@ describe('API', { skip: !DATABASE_URL || !ETL_DATA }, () => {
     assert.ok(Math.abs(data.countries.reduce((s: number, c: any) => s + c.share, 0) - 1) < 1e-9)
     assert.equal(data.months.at(-1).month, '2026-11')
     assert.equal((await call('GET', '/trade/imports?product=cabbage')).data, null)
+  })
+
+  test('年度產量：柳橙和官方總計一致，占比加起來是 1，櫻桃沒有國內生產', async () => {
+    const { data, meta } = await call('GET', '/structure/annual?product=sweet_orange')
+    assert.deepEqual(data.years.map((y: any) => [y.year, y.kg, Math.round(y.planted_ha * 100) / 100]), [[2024, 98246189, 4651.92], [2025, 91242135, 4687.61]])
+    assert.ok(data.years.every((y: any) => y.kg_per_tree > 15 && y.kg_per_tree < 60))
+    assert.equal(data.seasons.length, 0)
+    assert.equal(data.townships[0].name, '雲林縣古坑鄉')
+    assert.equal(meta.sources.length, 2)
+    const cabbage = (await call('GET', '/structure/annual?product=cabbage')).data
+    assert.ok(Math.abs(cabbage.counties.reduce((s: number, c: any) => s + c.share, 0) - 1) < 1e-9)
+    assert.equal(cabbage.seasons.length, 6)
+    assert.equal(cabbage.years[0].planted_trees, null)
+    assert.equal((await call('GET', '/structure/annual?product=cherry')).data, null)
   })
 
   test('情報卡都有來源和觀測日', async () => {

@@ -27,7 +27,7 @@ const levels = {
 const effects = {
   up: { label: '進價可能漲', cls: 'bg-tomato/20 text-ink' },
   down: { label: '進價可能跌', cls: 'bg-sprout/60 text-ink' },
-  unknown: { label: '方向不明', cls: 'bg-ink/8 text-ink-soft' },
+  unknown: { label: '漲跌趨勢不明', cls: 'bg-ink/8 text-ink-soft' },
 }
 
 function Field({ label, unit: u, value, onChange, bad }: { label: string; unit: string; value: string; onChange: (v: string) => void; bad: boolean }) {

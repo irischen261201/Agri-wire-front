@@ -56,4 +56,5 @@ npm run build    # 型別檢查＋打包到 dist/
 - 登入用 Supabase Auth（`src/data/session.ts`）。帳號在 Supabase 後台建立；管理者要再加進 `public.push_admins`。
 - API 是 Edge Function `supabase/functions/api`，路徑 `/functions/v1/api/v1/…`，路由都在 `handler.ts`。官方資料不用登入；`/me`、`/decision` 只回傳本人的資料；`/system`、`/admin` 只給管理者。
 - 資料表在 `agri` schema，不會被 Supabase 的自動 API 開放。資料固定到 2026-11-30，由 `load.ts` 從 ETL repo 的固定版本載入。
+- 年度產量（農情調查、果品生產概況）放在 `supabase/data/`，由 `scripts/build_production_data.py` 從官方回應整理；農業部網站只接受臺灣的網路。
 - 測試 API 要有 PostgreSQL：`DATABASE_URL=… ETL_DATA=<ETL repo>/etl/data npm test`。會清空那個資料庫的 `agri` 和 `auth`，不要指到正式環境。沒設定時會略過。

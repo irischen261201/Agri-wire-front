@@ -120,6 +120,88 @@ function SeedlingTab({ slug }: { slug: Slug }) {
   )
 }
 
+interface Amount { planted_ha: number; harvested_ha: number; kg: number; kg_per_ha: number | null }
+interface Place { name: string; kg: number; share: number; before_kg: number | null }
+interface Annual {
+  years: (Amount & { year: number; planted_trees: number | null; kg_per_tree: number | null })[]
+  seasons: (Amount & { year: number; season: string })[]
+  counties: Place[]
+  townships: Place[]
+}
+// 農糧署的定義
+const seasonMonths: Record<string, string> = { 裡作: '前一年 10–12 月種', 一期作: '1–4 月種', 二期作: '5–9 月種' }
+const tons = (kg: number) => (kg < 1_000_000 ? (kg / 1000).toLocaleString('zh-TW', { maximumFractionDigits: 1 }) : int(kg / 1000))
+const versus = (now: number, before: number) => {
+  const pct = (now / before - 1) * 100
+  return Math.abs(pct) < 0.5 ? '差不多' : `${pct > 0 ? '多' : '少'} ${Math.abs(pct).toFixed(Math.abs(pct) < 10 ? 1 : 0)}%`
+}
+
+function OriginTab({ slug }: { slug: Slug }) {
+  const { reply, error, reload } = useApi<Annual | null>(`/structure/annual?product=${slug}`)
+  if (!reply) return <Loading error={error} retry={reload} />
+  if (!reply.data) return <Card><p className="text-[15px]">{reply.meta.note}</p></Card>
+  const { years, seasons, counties, townships } = reply.data
+  const [before, now] = years.slice(-2)
+  const rows: { label: string; unit: string; value: (y: Annual['years'][number]) => number | null; show: (n: number) => string }[] = [
+    { label: '產量', unit: '公噸', value: (y) => y.kg, show: tons },
+    { label: '種植面積', unit: '公頃', value: (y) => y.planted_ha, show: int },
+    { label: '收穫面積', unit: '公頃', value: (y) => y.harvested_ha, show: int },
+    { label: '每公頃產量', unit: '公斤', value: (y) => y.kg_per_ha, show: int },
+    { label: '種植株數', unit: '萬株', value: (y) => y.planted_trees, show: (n) => (n / 10_000).toFixed(1) },
+    { label: '每株產量', unit: '公斤', value: (y) => y.kg_per_tree, show: (n) => n.toFixed(1) },
+  ]
+  const top = counties.slice(0, 6)
+  return (
+    <div className="flex flex-col gap-4">
+      <Card>
+        <h2 className="text-[16px] font-bold">{now.year} 年全臺產量 {tons(now.kg)} 公噸，和前一年比{versus(now.kg, before.kg)}</h2>
+        {slug === 'apple' && <p className="mt-1 text-[15px]">這是臺灣自己種的，市場上的貨以進口為主。</p>}
+        <div className="overflow-x-auto">
+          <table className="mt-2 w-full">
+            <thead><tr><th className={th}>項目</th><th className={th}>{before.year} 年</th><th className={th}>{now.year} 年</th><th className={th}>增減</th></tr></thead>
+            <tbody>
+              {rows.map((r) => {
+                const [a, b] = [r.value(before), r.value(now)]
+                return a !== null && b !== null && <tr key={r.label}><td className={td}>{r.label}<span className="block text-[12px] text-ink-soft">{r.unit}</span></td><td className={td}>{r.show(a)}</td><td className={td}>{r.show(b)}</td><td className={td}><b>{versus(b, a)}</b></td></tr>
+              })}
+            </tbody>
+          </table>
+        </div>
+        <Source meta={{ ...reply.meta, note: `${reply.meta.note}官方一年公布一次，${now.year + 1} 年的還沒出來。只有兩年，看得出增減，看不出長期趨勢。` }} />
+      </Card>
+      <Card>
+        <Chart title="主要產區的產量" unit="公噸" labels={top.map((c) => c.name)} start={0} format={(n) => tons(n * 1000)}
+          series={[{ name: `${before.year} 年`, color: COLORS[1], type: 'bar', values: top.map((c) => (c.before_kg === null ? null : c.before_kg / 1000)) }, { name: `${now.year} 年`, color: COLORS[0], type: 'bar', values: top.map((c) => c.kg / 1000) }]} />
+        <h2 className="mt-5 text-[16px] font-bold">產量前 {townships.length} 名的鄉鎮，{now.year} 年</h2>
+        <div className="overflow-x-auto">
+          <table className="mt-2 w-full">
+            <thead><tr><th className={th}>鄉鎮</th><th className={th}>占全臺</th><th className={th}>公噸</th><th className={th}>和前一年比</th></tr></thead>
+            <tbody>{townships.map((t) => <tr key={t.name}><td className={td}>{t.name}</td><td className={td}>{(t.share * 100).toFixed(1)}%</td><td className={td}>{tons(t.kg)}</td><td className={td}>{t.before_kg ? versus(t.kg, t.before_kg) : '前一年沒有資料'}</td></tr>)}</tbody>
+          </table>
+        </div>
+        <Source meta={{ ...reply.meta, note: null }} />
+      </Card>
+      {!!seasons.length && (
+        <Card>
+          <h2 className="text-[16px] font-bold">哪個時期種的比較多<span className="ml-2 text-[13px] font-normal text-ink-soft">公噸</span></h2>
+          <div className="overflow-x-auto">
+            <table className="mt-2 w-full">
+              <thead><tr><th className={th}>期作</th><th className={th}>{before.year} 年</th><th className={th}>{now.year} 年</th><th className={th}>增減</th></tr></thead>
+              <tbody>
+                {Object.entries(seasonMonths).map(([name, months]) => {
+                  const [a, b] = [before.year, now.year].map((y) => seasons.find((s) => s.year === y && s.season === name)?.kg)
+                  return a && b && <tr key={name}><td className={td}>{name}<span className="block text-[13px] text-ink-soft">{months}</span></td><td className={td}>{tons(a)}</td><td className={td}>{tons(b)}</td><td className={td}>{versus(b, a)}</td></tr>
+                })}
+              </tbody>
+            </table>
+          </div>
+          <Source meta={{ ...reply.meta, note: '期作是依種植時間分的，不是採收時間。' }} />
+        </Card>
+      )}
+    </div>
+  )
+}
+
 export interface Typhoon {
   id: string
   name: string
@@ -283,6 +365,7 @@ function SourceTab({ slug }: { slug: Slug }) {
 const tabs = [
   { id: 'market', label: '行情與預測', view: MarketTab },
   { id: 'seedling', label: '供苗', view: SeedlingTab },
+  { id: 'origin', label: '產量與產地', view: OriginTab },
   { id: 'typhoon', label: '颱風影響', view: TyphoonTab },
   { id: 'import', label: '進口', view: ImportTab },
   { id: 'source', label: '資料來源', view: SourceTab },

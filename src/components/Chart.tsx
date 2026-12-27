@@ -9,7 +9,7 @@ export interface Series {
 }
 
 const HEIGHT = 240
-const PAD = { top: 22, right: 12, bottom: 26, left: 46 }
+const PAD = { top: 22, right: 12, bottom: 26, left: 54 }
 
 /** 刻度取 1、2、5 的倍數，約 4 格 */
 export function ticksTo(max: number) {
