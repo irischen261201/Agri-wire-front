@@ -15,7 +15,7 @@ export interface Region {
 }
 
 export const regions: Region[] = [
-  { id: 'yilan', name: '宜蘭', detail: '大同（南山）', x: 845, y: 405 },
+  { id: 'yilan', name: '宜蘭', detail: '大同（南山）、三星', x: 845, y: 405 },
   { id: 'nantou', name: '南投', detail: '仁愛（梅峰）', x: 596, y: 690 },
   { id: 'changhua', name: '彰化', detail: '溪州・埔鹽・芳苑', x: 265, y: 625 },
   { id: 'yunlin', name: '雲林', detail: '土庫・古坑', x: 212, y: 762 },
@@ -40,7 +40,7 @@ export const crops: Crop[] = [
   { id: 'cabbage', name: '甘藍', origin: '宜蘭大同・南投仁愛・雲林', regions: ['yilan', 'nantou', 'yunlin'], track: '供苗、行情、採收期', image: './assets/illust/crop-cabbage.webp', sticker: './assets/craft/sticker-crop-cabbage.webp' },
   { id: 'napa', name: '大白菜', origin: '彰化溪州', regions: ['changhua'], track: '供苗、行情、進口月報', image: './assets/illust/crop-napa.webp', sticker: './assets/craft/sticker-crop-napa.webp' },
   { id: 'cauliflower', name: '花椰菜', origin: '彰化埔鹽', regions: ['changhua'], track: '供苗、行情', note: '指白花椰菜，不含青花菜', image: './assets/illust/crop-cauliflower.webp', sticker: './assets/craft/sticker-crop-cauliflower.webp' },
-  { id: 'scallion', name: '青蔥', origin: '彰化芳苑・埔鹽', regions: ['changhua'], track: '颱風事件、行情、休市', image: './assets/illust/crop-scallion.webp', sticker: './assets/craft/sticker-crop-scallion.webp' },
+  { id: 'scallion', name: '青蔥', origin: '彰化芳苑・埔鹽・宜蘭三星', regions: ['changhua', 'yilan'], track: '颱風事件、行情、休市', image: './assets/illust/crop-scallion.webp', sticker: './assets/craft/sticker-crop-scallion.webp' },
   { id: 'orange', name: '柳橙', origin: '雲林古坑', regions: ['yunlin', 'import'], track: '行情、年度產量、進口貿易', image: './assets/illust/crop-orange.webp', sticker: './assets/craft/sticker-crop-orange.webp' },
   { id: 'apple', name: '蘋果', origin: '進口為主', regions: ['import'], track: '進口月報、國別、行情', image: './assets/illust/crop-apple.webp', sticker: './assets/craft/sticker-crop-apple.webp' },
   { id: 'cherry', name: '櫻桃', origin: '進口', regions: ['import'], track: '進口月報、國別、行情', image: './assets/illust/crop-cherry.webp', sticker: './assets/craft/sticker-crop-cherry.webp' },
