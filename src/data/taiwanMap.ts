@@ -1,6 +1,6 @@
 import type { RegionId } from './home'
 
-/** 臺灣地圖底圖（public/assets/craft/taiwan.webp）的座標大小。 */
+/** 臺灣地圖底圖（public/assets/craft/taiwan-map.webp）的座標大小。 */
 export const mapSize = { width: 1024, height: 1535 }
 
 /** 四個產區縣市的範圍，沿底圖上的縣市界線描出，換底圖時要重描。 */
