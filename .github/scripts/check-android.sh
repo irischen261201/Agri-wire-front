@@ -1,5 +1,5 @@
 #!/bin/bash
-# 在模擬器上檢查：小工具畫面、圖示選單的網址、排程通知真的會跳出來、懸浮工具離開 App 後出現。
+# 在模擬器上檢查：小工具畫面、報價單 PDF、圖示選單的網址、排程通知真的會跳出來、懸浮工具離開 App 後出現。
 set -euo pipefail
 APP=tw.agriwire.quote
 OUT=android/app/build/outputs/apk
@@ -28,6 +28,19 @@ node .github/scripts/enable-reminder.mjs
 sleep 3
 adb exec-out screencap -p > screens/app-on.png
 adb shell dumpsys appwidget | grep -A3 "$APP" | head -20 || true
+
+# 報價單：PDF 要能存到手機，也要能叫出分享選單
+node .github/scripts/make-quotation.mjs save
+adb shell ls /sdcard/Documents/ | tr -d '\r' | grep 報價單
+adb pull /sdcard/Documents/ screens/documents >/dev/null
+[ "$(head -c 5 screens/documents/*.pdf)" = '%PDF-' ]
+adb exec-out screencap -p > screens/quotation.png
+node .github/scripts/make-quotation.mjs share
+sleep 4
+adb exec-out screencap -p > screens/quotation-share.png
+adb shell dumpsys activity activities | grep -iE 'topResumedActivity|ResumedActivity' | grep -iE 'chooser|resolver|intentresolver' || { adb logcat -d | grep -iE 'capacitor|AndroidRuntime' | tail -30; exit 1; }
+adb shell input keyevent KEYCODE_BACK
+sleep 2
 
 # 懸浮工具：App 在前面時不出現，回到桌面後出現，點開是計算機
 window() { adb shell dumpsys window windows | tr -d '\r' | grep -A25 "Window{.* $1}" | grep -oE ' frame=\[[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+\]' | head -1 | grep -oE '[0-9]+' | tr '\n' ' ' || true; }

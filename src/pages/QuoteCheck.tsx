@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react'
+import AppHeader from '../components/AppHeader'
 import FloatingTool from '../components/FloatingTool'
 import InstallApp from '../components/InstallApp'
-import Logo from '../components/Logo'
+import PriceForecast from '../components/PriceForecast'
 import { isNative } from '../data/native'
 import { getReminder, QUOTE_STORE, read, saveReminder, write } from '../data/notices'
+import { emptyDraft, QUOTATION_STORE, type QuotationDraft } from '../data/quotation'
 import { disablePush, enablePush, refreshPush, type PushState } from '../data/push'
 import { aiReadingDate, dataEnd, evaluate, factorsFor, openPeriods, products, reminderIcs, risk, weeksUntil, type ProductId } from '../data/quote'
 
@@ -172,6 +174,15 @@ export default function QuoteCheck() {
   const valid = !Object.values(bad).some(Boolean)
   const set = (k: keyof Fields) => (v: string) => setSaved((s) => ({ ...s, [pid]: { ...fields, [k]: v } }))
 
+  /** 把這個報價帶進報價單；同一個品項和交貨期只更新價格 */
+  const toQuotation = () => {
+    const draft = { ...emptyDraft(), ...read<Partial<QuotationDraft>>(QUOTATION_STORE, {}) }
+    const name = `${product.name}（${period!.label}交貨）`
+    const others = draft.items.filter((i) => i.name !== name && (i.name.trim() || i.price.trim()))
+    write(QUOTATION_STORE, { ...draft, items: [...others, { name, unit: '公斤', price: fields.price }] })
+    location.hash = '#quotation'
+  }
+
   const weeks = period ? weeksUntil(period, now) : 0
   const r = period && valid ? evaluate(q, risk[pid].ratios[weeks]) : null
   const age = Math.floor((now.getTime() - new Date(`${dataEnd}T00:00:00`).getTime()) / 86_400_000)
@@ -179,16 +190,7 @@ export default function QuoteCheck() {
 
   return (
     <div className="min-h-screen">
-      <header className="border-b border-ink/10 bg-white">
-        <div className="mx-auto flex max-w-[1040px] items-center justify-between px-4 py-2">
-          <a href="#top" aria-label="回首頁"><Logo className="w-24" /></a>
-          <nav aria-label="App 選單" className="flex gap-4 text-[14px] text-forest">
-            <a href="#notices" className="py-2 hover:underline">看提醒</a>
-            <a href="#reminder" className="py-2 hover:underline">設定推播</a>
-            <a href="#top" className="py-2 hover:underline">回首頁</a>
-          </nav>
-        </div>
-      </header>
+      <AppHeader page="check" />
 
       <main className="mx-auto max-w-[1040px] px-4 pt-6 pb-16">
         <h1 className="font-serif text-[28px] leading-tight font-bold sm:text-[34px]">這個報價會不會賠？</h1>
@@ -259,6 +261,12 @@ export default function QuoteCheck() {
                   <p className="text-[12px] leading-relaxed text-ink-soft">
                     假設你的進價和臺北一、二市場同比例漲跌。這是過去的情況，不是對未來的保證，也不是建議報價。
                   </p>
+                  {/* 範例數字不能帶進報價單 */}
+                  {saved[pid] && (
+                    <button type="button" onClick={toQuotation} className="self-start rounded-full border-2 border-forest bg-white px-5 py-2.5 text-[15px] font-bold text-forest hover:bg-forest hover:text-white">
+                      用這個價格做報價單
+                    </button>
+                  )}
                 </div>
               </>
             )}
@@ -297,6 +305,7 @@ export default function QuoteCheck() {
                 </li>
               ))}
             </ul>
+            <PriceForecast key={pid} product={product} now={now} />
           </section>
         )}
 

@@ -1,18 +1,5 @@
 // 透過 WebView 的除錯介面，像使用者一樣設定 27 日報價、提前 2 天、19 點推播，並開啟懸浮工具
-const [page] = await (await fetch('http://localhost:9222/json')).json()
-const socket = new WebSocket(page.webSocketDebuggerUrl)
-await new Promise((resolve) => socket.addEventListener('open', resolve))
-let id = 0
-const run = (expression) => new Promise((resolve, reject) => {
-  const me = ++id
-  socket.addEventListener('message', ({ data }) => {
-    const message = JSON.parse(data)
-    if (message.id !== me) return
-    if (message.result?.exceptionDetails) reject(new Error(JSON.stringify(message.result.exceptionDetails)))
-    else resolve(message.result.result.value)
-  })
-  socket.send(JSON.stringify({ id: me, method: 'Runtime.evaluate', params: { expression, awaitPromise: true, returnByValue: true } }))
-})
+import { close, run } from './webview.mjs'
 
 const hash = await run('location.hash')
 if (hash !== '#reminder') throw new Error(`agriwire://reminder 沒有打開設定畫面：${hash}`)
@@ -40,4 +27,4 @@ const floating = await run(`(async () => {
 })()`)
 console.log(floating)
 if (!floating.startsWith('已開啟')) throw new Error('懸浮工具沒有開成功')
-socket.close()
+close()
