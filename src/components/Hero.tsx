@@ -10,8 +10,8 @@ export default function Hero() {
     <section id="top" className="linen relative">
       <div className="relative overflow-hidden pb-28 sm:pb-24">
         <img
-          src="./assets/craft/hero.webp"
-          srcSet="./assets/craft/hero-1536.webp 1536w, ./assets/craft/hero.webp 2560w"
+          src="./assets/craft/hero-fields.webp"
+          srcSet="./assets/craft/hero-fields-1536.webp 1536w, ./assets/craft/hero-fields.webp 2560w"
           sizes="(max-width: 639px) 900px, clamp(1100px, 100vw, 1600px)"
           alt="插畫：遠山下的田壟，戴斗笠的農民走在田間，一旁有大樹和小路"
           width={2560}
