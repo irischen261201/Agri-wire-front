@@ -4,17 +4,19 @@ import Logo from './Logo'
 
 const title = [...'報價前，先看會不會賠']
 
-/** 首屏：滿版水彩田野，貼紙標題（只有「賠」用橘紅）、七項商品依序彈出，下緣壓一塊木框看板。 */
+/** 首屏：滿版田野插畫，貼紙標題（只有「賠」用橘紅）、七項商品依序彈出，下緣壓一塊木框看板。 */
 export default function Hero() {
   return (
     <section id="top" className="linen relative">
       <div className="relative overflow-hidden pb-28 sm:pb-24">
         <img
           src="./assets/craft/hero.webp"
-          alt="水彩插畫：群山腳下的田野、道路與村落"
-          width={1211}
-          height={1299}
-          className="absolute inset-0 h-full w-full scale-[1.18] object-cover object-[50%_38%] sm:object-[50%_54%]"
+          srcSet="./assets/craft/hero-1536.webp 1536w, ./assets/craft/hero.webp 2560w"
+          sizes="(max-width: 639px) 900px, clamp(1100px, 100vw, 1600px)"
+          alt="插畫：遠山下的田壟，戴斗笠的農民走在田間，一旁有大樹和小路"
+          width={2560}
+          height={784}
+          className="absolute bottom-24 left-[62%] h-auto w-[900px] max-w-none -translate-x-[68%] sm:bottom-16 sm:left-1/2 sm:w-full sm:min-w-[1100px] sm:max-w-[1600px] sm:-translate-x-1/2 lg:left-[56%]"
         />
         <img src="./assets/craft/cloud.webp" alt="" className="anim-drift pointer-events-none absolute top-6 left-0 w-40 opacity-80 md:w-56" style={{ animationDuration: '80s' }} />
         {/* 下緣桌面：蔬果站在上面 */}
@@ -35,7 +37,7 @@ export default function Hero() {
             <Ruled className="sm:text-[19px]" lines={['選商品、填你的報價，', '馬上知道進貨漲到多少會賠錢。']} />
           </div>
 
-          <ul className="mt-14 flex w-full items-end justify-center gap-1 sm:mt-20 sm:gap-3 lg:mt-24" aria-label="七項商品">
+          <ul className="mt-24 flex w-full items-end justify-center gap-1 sm:mt-28 sm:gap-3" aria-label="七項商品">
             {crops.map((c, i) => (
               <li key={c.id} className={`crop-pop w-[24%] sm:w-[13%] ${i > 3 ? 'hidden sm:block' : ''}`} style={{ animationDelay: `${0.5 + i * 0.3}s` }}>
                 <div className="crop-sway" style={{ animationDelay: `${-i * 0.7}s`, animationDuration: `${2.4 + (i % 3) * 0.4}s` }}>

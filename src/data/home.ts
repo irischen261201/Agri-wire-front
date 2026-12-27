@@ -13,11 +13,11 @@ export interface Region {
 }
 
 export const regions: Region[] = [
-  { id: 'yilan', name: '宜蘭', detail: '大同（南山）', x: 832, y: 330 },
-  { id: 'nantou', name: '南投', detail: '仁愛（梅峰）', x: 580, y: 655 },
-  { id: 'changhua', name: '彰化', detail: '溪州・埔鹽・芳苑', x: 262, y: 530 },
-  { id: 'yunlin', name: '雲林', detail: '土庫・古坑', x: 164, y: 622 },
-  { id: 'import', name: '進口', detail: '關務署進口月報', x: 140, y: 1270 },
+  { id: 'yilan', name: '宜蘭', detail: '大同（南山）', x: 845, y: 405 },
+  { id: 'nantou', name: '南投', detail: '仁愛（梅峰）', x: 596, y: 690 },
+  { id: 'changhua', name: '彰化', detail: '溪州・埔鹽・芳苑', x: 265, y: 625 },
+  { id: 'yunlin', name: '雲林', detail: '土庫・古坑', x: 212, y: 762 },
+  { id: 'import', name: '進口', detail: '關務署進口月報', x: 140, y: 1330 },
 ]
 
 export interface Crop {
