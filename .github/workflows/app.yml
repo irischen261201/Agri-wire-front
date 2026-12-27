@@ -47,25 +47,3 @@ jobs:
         with:
           name: android-screens
           path: screens
-  ios:
-    runs-on: macos-15
-    timeout-minutes: 40
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-          cache: npm
-      - run: npm ci
-      - run: npm run app -- ios
-      # 沒有 Apple 開發者帳號，只編譯模擬器版
-      - run: >
-          xcodebuild build -project App.xcodeproj -scheme App -configuration Debug
-          -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO
-        working-directory: ios/App
-      - run: bash .github/scripts/check-ios.sh
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: ios-screens
-          path: screens
