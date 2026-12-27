@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { isNative } from '../data/native'
 
 interface InstallPrompt extends Event {
   prompt(): Promise<unknown>
@@ -29,7 +30,7 @@ export default function InstallApp() {
     }
   }, [])
 
-  if (installed) return null
+  if (installed || isNative) return null
 
   return (
     <section className="rounded-2xl border border-ink/10 bg-white p-5">

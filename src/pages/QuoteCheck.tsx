@@ -1,7 +1,11 @@
 import { useEffect, useState } from 'react'
+import AppHeader from '../components/AppHeader'
+import FloatingTool from '../components/FloatingTool'
 import InstallApp from '../components/InstallApp'
-import Logo from '../components/Logo'
+import PriceForecast from '../components/PriceForecast'
+import { isNative } from '../data/native'
 import { getReminder, QUOTE_STORE, read, saveReminder, write } from '../data/notices'
+import { emptyDraft, QUOTATION_STORE, type QuotationDraft } from '../data/quotation'
 import { disablePush, enablePush, refreshPush, type PushState } from '../data/push'
 import { aiReadingDate, dataEnd, evaluate, factorsFor, openPeriods, products, reminderIcs, risk, weeksUntil, type ProductId } from '../data/quote'
 
@@ -71,7 +75,7 @@ function CostRange({ low, high, cost, breakEven }: { low: number; high: number; 
 const pushText: Record<PushState, string> = {
   on: '已開啟。App 關著時，手機或電腦也會在你選的時間通知。',
   install: 'iPhone 要先把這頁加入主畫面，從主畫面打開後再按「開啟通知」。',
-  denied: '還沒允許通知，所以只有打開 App 時才看得到提醒。按「開啟通知」，或到瀏覽器設定裡允許。',
+  denied: `還沒允許通知，所以只有打開 App 時才看得到提醒。按「開啟通知」，或到${isNative ? '手機的 App 設定' : '瀏覽器設定'}裡允許。`,
   unsupported: '這個瀏覽器不支援通知，打開 App 時才看得到提醒。',
   error: '通知沒有開成功，請檢查網路後再試一次。',
 }
@@ -137,7 +141,8 @@ function Reminder() {
         {on && push && push !== 'on' && push !== 'unsupported' && (
           <button type="button" disabled={busy} onClick={() => void turnOn()} className="rounded-full bg-forest px-5 py-3 text-[16px] font-bold text-white hover:bg-ink">開啟通知</button>
         )}
-        <button type="button" onClick={download} className="py-2 text-[14px] font-medium text-forest underline">也加到行事曆</button>
+        {/* App 內建的瀏覽器不能下載檔案 */}
+        {!isNative && <button type="button" onClick={download} className="py-2 text-[14px] font-medium text-forest underline">也加到行事曆</button>}
       </div>
       <p role="status" className="mt-2 text-[13px] text-ink-soft">
         {!on && setting ? '設定改了，按「儲存新設定」才會生效。' : !on ? '有消息才會提醒，沒有消息時不會打擾你。' : busy ? '正在開啟通知…' : push ? pushText[push] : '已設定。'}
@@ -169,6 +174,15 @@ export default function QuoteCheck() {
   const valid = !Object.values(bad).some(Boolean)
   const set = (k: keyof Fields) => (v: string) => setSaved((s) => ({ ...s, [pid]: { ...fields, [k]: v } }))
 
+  /** 把這個報價帶進報價單；同一個品項和交貨期只更新價格 */
+  const toQuotation = () => {
+    const draft = { ...emptyDraft(), ...read<Partial<QuotationDraft>>(QUOTATION_STORE, {}) }
+    const name = `${product.name}（${period!.label}交貨）`
+    const others = draft.items.filter((i) => i.name !== name && (i.name.trim() || i.price.trim()))
+    write(QUOTATION_STORE, { ...draft, items: [...others, { name, unit: '公斤', price: fields.price }] })
+    location.hash = '#quotation'
+  }
+
   const weeks = period ? weeksUntil(period, now) : 0
   const r = period && valid ? evaluate(q, risk[pid].ratios[weeks]) : null
   const age = Math.floor((now.getTime() - new Date(`${dataEnd}T00:00:00`).getTime()) / 86_400_000)
@@ -176,16 +190,7 @@ export default function QuoteCheck() {
 
   return (
     <div className="min-h-screen">
-      <header className="border-b border-ink/10 bg-white">
-        <div className="mx-auto flex max-w-[1040px] items-center justify-between px-4 py-2">
-          <a href="#top" aria-label="回首頁"><Logo className="w-24" /></a>
-          <nav aria-label="App 選單" className="flex gap-4 text-[14px] text-forest">
-            <a href="#notices" className="py-2 hover:underline">看提醒</a>
-            <a href="#reminder" className="py-2 hover:underline">設定推播</a>
-            <a href="#top" className="py-2 hover:underline">回首頁</a>
-          </nav>
-        </div>
-      </header>
+      <AppHeader page="check" />
 
       <main className="mx-auto max-w-[1040px] px-4 pt-6 pb-16">
         <h1 className="font-serif text-[28px] leading-tight font-bold sm:text-[34px]">這個報價會不會賠？</h1>
@@ -256,6 +261,12 @@ export default function QuoteCheck() {
                   <p className="text-[12px] leading-relaxed text-ink-soft">
                     假設你的進價和臺北一、二市場同比例漲跌。這是過去的情況，不是對未來的保證，也不是建議報價。
                   </p>
+                  {/* 範例數字不能帶進報價單 */}
+                  {saved[pid] && (
+                    <button type="button" onClick={toQuotation} className="self-start rounded-full border-2 border-forest bg-white px-5 py-2.5 text-[15px] font-bold text-forest hover:bg-forest hover:text-white">
+                      用這個價格做報價單
+                    </button>
+                  )}
                 </div>
               </>
             )}
@@ -294,11 +305,13 @@ export default function QuoteCheck() {
                 </li>
               ))}
             </ul>
+            <PriceForecast key={pid} product={product} now={now} />
           </section>
         )}
 
         <div className="mt-8 grid items-start gap-5 lg:grid-cols-2">
           <Reminder />
+          <FloatingTool />
           <InstallApp />
         </div>
       </main>

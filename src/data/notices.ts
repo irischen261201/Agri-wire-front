@@ -53,6 +53,9 @@ export function currentNotices(now: Date): Notice[] {
   return all(now).filter((n) => !done.includes(n.id))
 }
 
+export const usedProducts = () => Object.keys(read<Record<string, unknown>>(QUOTE_STORE, {}))
+export const allReadIds = () => read<string[]>(READ_STORE, [])
+
 /** 按過「知道了」的消息，後端不用再推播 */
 export function readIds(now: Date) {
   const done = read<string[]>(READ_STORE, [])

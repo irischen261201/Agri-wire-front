@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">報價檢查</string>
+    <string name="title_activity_main">報價檢查</string>
+    <string name="package_name">tw.agriwire.quote</string>
+    <string name="custom_url_scheme">tw.agriwire.quote</string>
+    <string name="shortcut_quote">報價檢查</string>
+    <string name="shortcut_notices">看提醒</string>
+    <string name="shortcut_reminder">設定推播</string>
+    <string name="widget_description">報價前的提醒，一按就能檢查會不會賠</string>
+    <string name="widget_empty_title">目前沒有新消息</string>
+    <string name="widget_empty_body">打開 App 設定報價日</string>
+    <string name="unit_kg">公斤</string>
+    <string name="unit_catty">台斤</string>
+    <string name="unit_tael">兩</string>
+    <string name="panel_open_app">報價檢查 ›</string>
+    <string name="panel_close">收起</string>
+    <string name="panel_unit_hint">點一下選擇輸入的單位</string>
+    <string name="floating_channel">桌面懸浮工具</string>
+    <string name="floating_running">桌面懸浮工具使用中</string>
+    <string name="floating_off">關閉懸浮工具</string>
+</resources>

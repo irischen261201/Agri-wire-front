@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_launcher_background">#F7F5EC</color>
+    <color name="widget_ink">#2F3E2C</color>
+    <color name="widget_forest">#46683C</color>
+    <color name="colorPrimary">#46683C</color>
+    <color name="colorPrimaryDark">#2F3E2C</color>
+    <color name="colorAccent">#46683C</color>
+</resources>
