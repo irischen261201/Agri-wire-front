@@ -2,7 +2,7 @@
 import { App } from '@capacitor/app'
 import { Capacitor, registerPlugin } from '@capacitor/core'
 import { LocalNotifications } from '@capacitor/local-notifications'
-import { allReadIds, getReminder, read, usedProducts, write } from './notices'
+import { allReadIds, approvedIds, getReminder, read, usedProducts, write } from './notices'
 import { planNotifications, widgetTimeline, type Planned } from './plan'
 
 export const isNative = Capacitor.isNativePlatform()
@@ -25,19 +25,20 @@ async function sync(ask: boolean) {
   const now = new Date()
   const reminder = getReminder()
   const products = usedProducts()
+  const approved = approvedIds()
   const readIds = allReadIds()
 
   const { display } = await (ask ? LocalNotifications.requestPermissions() : LocalNotifications.checkPermissions())
   const granted = display === 'granted'
-  const key = JSON.stringify([reminder, products, readIds, granted, now.toISOString().slice(0, 13)])
+  const key = JSON.stringify([reminder, products, approved, readIds, granted, now.toISOString().slice(0, 13)])
   if (key !== lastKey) {
-    await QuoteWidget.update({ timeline: JSON.stringify(widgetTimeline(reminder, products, readIds, now)) })
+    await QuoteWidget.update({ timeline: JSON.stringify(widgetTimeline(reminder, products, approved, readIds, now)) })
 
     // 上次排的通知中，時間已過的就是發過了
     const previous = read<Planned[]>(PLAN_STORE, [])
     const passed = previous.filter((p) => p.at <= now.getTime()).map((p) => p.id)
     const sent = [...new Set([...read<string[]>(SENT_STORE, []), ...passed])].slice(-100)
-    const plan = granted ? planNotifications(reminder, products, [...readIds, ...sent], now) : []
+    const plan = granted ? planNotifications(reminder, products, approved, [...readIds, ...sent], now) : []
 
     const { notifications: pending } = await LocalNotifications.getPending()
     if (pending.length) await LocalNotifications.cancel({ notifications: pending.map(({ id }) => ({ id })) })

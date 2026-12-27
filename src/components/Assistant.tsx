@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { currentNotices, markRead, onNoticesChange } from '../data/notices'
-import { refreshPush } from '../data/push'
+import { refreshApproved, refreshPush } from '../data/push'
 
 /** 提醒助理：有未讀消息才出現在右下角，讀完或過期就整個隱藏，安裝後的圖示數字也同步。 */
 export default function Assistant({ asked }: { asked: boolean }) {
@@ -9,10 +9,20 @@ export default function Assistant({ asked }: { asked: boolean }) {
 
   useEffect(() => {
     void refreshPush()
-    return onNoticesChange(() => {
+    void refreshApproved()
+    // 開著或切回來時，也要拿到新核准的消息
+    const timer = setInterval(refreshApproved, 3_600_000)
+    const shown = () => { if (!document.hidden) void refreshApproved() }
+    document.addEventListener('visibilitychange', shown)
+    const stop = onNoticesChange(() => {
       setNotices(currentNotices(new Date()))
       void refreshPush()
     })
+    return () => {
+      stop()
+      clearInterval(timer)
+      document.removeEventListener('visibilitychange', shown)
+    }
   }, [])
   useEffect(() => {
     if (!('setAppBadge' in navigator)) return

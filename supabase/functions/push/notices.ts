@@ -33,21 +33,9 @@ export function nextQuoteDay(day: number, today: string) {
   return new Date(quoteDay).toISOString().slice(0, 10)
 }
 
-/** today 是臺北日期 YYYY-MM-DD */
-export function buildNotices(reminder: Pick<ReminderSetting, 'day' | 'lead'> | null, products: string[], today: string): Notice[] {
+/** 由官方資料產生的風險消息，管理者核准後才能給使用者看 */
+export function riskNotices(products: string[], today: string): Notice[] {
   const out: Notice[] = []
-  if (reminder) {
-    const quoteDay = nextQuoteDay(reminder.day, today)
-    const left = Math.round((Date.parse(quoteDay) - Date.parse(today)) / DAY)
-    if (left <= reminder.lead) {
-      out.push({
-        id: `quote-${quoteDay}`,
-        title: left === 0 ? '今天是你的報價日' : `再 ${left} 天就要報價`,
-        body: '報價前，先看會不會賠。',
-      })
-    }
-  }
-
   const items: Record<string, { start: string; pct: number }[]> = seedlings.products
   for (const [id, name] of Object.entries(NAMES)) {
     if (!products.includes(id)) continue
@@ -61,6 +49,23 @@ export function buildNotices(reminder: Pick<ReminderSetting, 'day' | 'lead'> | n
     }
   }
   return out
+}
+
+/** 使用者自己設的報價日提醒不用核准。approved 是核准過的消息編號；today 是臺北日期 YYYY-MM-DD */
+export function buildNotices(reminder: Pick<ReminderSetting, 'day' | 'lead'> | null, products: string[], approved: string[], today: string): Notice[] {
+  const out: Notice[] = []
+  if (reminder) {
+    const quoteDay = nextQuoteDay(reminder.day, today)
+    const left = Math.round((Date.parse(quoteDay) - Date.parse(today)) / DAY)
+    if (left <= reminder.lead) {
+      out.push({
+        id: `quote-${quoteDay}`,
+        title: left === 0 ? '今天是你的報價日' : `再 ${left} 天就要報價`,
+        body: '報價前，先看會不會賠。',
+      })
+    }
+  }
+  return [...out, ...riskNotices(products, today).filter((n) => approved.includes(n.id))]
 }
 
 export const taipeiHour = (now: Date) => (now.getUTCHours() + 8) % 24
