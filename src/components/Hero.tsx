@@ -1,56 +1,65 @@
-import { links } from '../data/home'
+import { crops, links } from '../data/home'
+import { LabelLink, Ruled } from './Craft'
 import Logo from './Logo'
 
-/**
- * 首屏：滿版水彩插畫＋左側直式標誌卡（版面參考：插畫橫幅左上疊一張直式白卡）。
- * 右上角是小型工具連結。
- */
+const title: [string, string][] = [
+  ['報', '#a5452f'], ['價', '#46683c'], ['前', '#5f8233'], ['，', '#46683c'],
+  ['先', '#b35c22'], ['看', '#3f7391'], ['會', '#46683c'], ['不', '#5f8233'], ['會', '#b35c22'], ['賠', '#a5452f'],
+]
+
+/** 首屏：滿版水彩田野，彩色貼紙標題、七項商品依序彈出，下緣壓一塊木框看板。 */
 export default function Hero() {
   return (
-    <section id="top" className="relative overflow-hidden">
-      {/* 工具連結 */}
-      <div className="absolute top-0 right-0 z-20 hidden rounded-bl-xl bg-white/85 px-4 text-[13px] text-ink-soft md:flex">
-        <a href={links.faq} className="px-3 py-2.5 hover:text-ink">常見問題</a>
-        <span className="py-2.5 text-ink/20" aria-hidden="true">|</span>
-        <a href={links.sources} className="px-3 py-2.5 hover:text-ink">資料來源</a>
-        <span className="py-2.5 text-ink/20" aria-hidden="true">|</span>
-        <a href={links.contact} className="px-3 py-2.5 hover:text-ink">聯絡我們</a>
-      </div>
-
-      {/* 插畫 */}
-      <div className="relative overflow-hidden pt-16 sm:h-[480px] sm:pt-0 lg:h-[640px]">
-        {/* 主視覺（A2 直式插畫）：手機保留暈開外形、靠右讓出標誌卡；桌機滿版裁切 */}
+    <section id="top" className="linen relative">
+      <div className="relative overflow-hidden pb-28 sm:pb-24">
         <img
           src="./assets/hero/hero-mobile.webp"
           alt="水彩插畫：群山腳下的田野、道路與村落"
           width={1211}
           height={1299}
-          className="relative ml-auto block w-[88%] sm:absolute sm:inset-0 sm:h-full sm:w-full sm:scale-110 sm:object-cover sm:object-[50%_38%]"
+          className="absolute inset-0 h-full w-full scale-[1.18] object-cover object-[50%_38%] sm:object-[50%_54%]"
         />
-        <img src="./assets/web/cloud.webp" alt="" aria-hidden="true" className="anim-drift pointer-events-none absolute top-10 left-0 w-40 opacity-80 md:w-56" style={{ animationDuration: '80s' }} />
-        <img src="./assets/web/cloud.webp" alt="" aria-hidden="true" className="anim-drift pointer-events-none absolute top-48 left-0 hidden w-40 opacity-60 md:block" style={{ animationDuration: '110s', animationDelay: '-55s' }} />
-        {/* 底部漸淡到紙色 */}
-        <div className="absolute inset-x-0 bottom-0 hidden h-28 bg-gradient-to-b from-transparent to-paper sm:block" aria-hidden="true" />
+        <img src="./assets/web/cloud.webp" alt="" className="anim-drift pointer-events-none absolute top-6 left-0 w-40 opacity-80 md:w-56" style={{ animationDuration: '80s' }} />
+        {/* 下緣桌面：蔬果站在上面 */}
+        <div className="linen absolute inset-x-0 bottom-0 h-40 sm:h-36" aria-hidden="true"><div className="shelf absolute inset-x-0 -top-2 h-5" /></div>
+
+        <div className="relative mx-auto flex max-w-[1120px] flex-col items-center px-4 pt-10 sm:pt-14">
+          <h1 className="sticker-text text-center text-[42px] leading-[1.25] tracking-[0.04em] sm:text-[60px] lg:text-[76px]" aria-label="報價前，先看會不會賠">
+            <span aria-hidden="true">
+              {title.map(([c, color], i) => (
+                <span key={i} style={{ color }}>
+                  {c}
+                  {i === 3 && <br className="sm:hidden" />}
+                </span>
+              ))}
+            </span>
+          </h1>
+          <div className="mt-5 rounded-xl bg-[#fffefa]/92 px-6 pt-2 pb-3 text-center">
+            <Ruled className="sm:text-[19px]" lines={['選商品、填你的報價，', '馬上知道進貨漲到多少會賠錢。']} />
+          </div>
+
+          <ul className="mt-14 flex w-full items-end justify-center gap-1 sm:mt-20 sm:gap-3 lg:mt-24" aria-label="七項商品">
+            {crops.map((c, i) => (
+              <li key={c.id} className={`crop-pop w-[24%] sm:w-[13%] ${i > 3 ? 'hidden sm:block' : ''}`} style={{ animationDelay: `${0.5 + i * 0.3}s` }}>
+                <div className="crop-sway" style={{ animationDelay: `${-i * 0.7}s`, animationDuration: `${2.4 + (i % 3) * 0.4}s` }}>
+                  <img src={`./assets/craft/sticker-crop-${c.id}.webp`} alt={c.name} width={268} height={268} className="h-auto w-full" />
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
 
-      {/* 直式標誌卡 */}
-      <div className="absolute top-0 left-4 z-10 flex w-[132px] flex-col items-center gap-4 rounded-b-2xl bg-white/95 px-3 pt-4 pb-5 shadow-[0_10px_30px_-16px_rgba(48,69,56,0.5)] sm:left-8 sm:w-[156px] lg:left-[max(2rem,calc((100vw-1120px)/2))]">
-        <p className="text-center text-[11px] leading-snug text-ink-soft">
-          農業經濟情報
-          <br />
-          官方資料・標明出處
-        </p>
-        <a href="#top" className="block w-full">
-          <Logo className="w-full" />
-        </a>
-        <p
-          className="hidden font-serif text-[17px] leading-[1.9] font-bold tracking-[0.12em] text-forest sm:block"
-          style={{ writingMode: 'vertical-rl' }}
-        >
-          超越價格，
-          <br />
-          看懂農業經濟
-        </p>
+      <div className="relative z-10 mx-auto -mt-20 max-w-[900px] px-4 pb-20 sm:-mt-16">
+        <div className="board board-drop flex flex-col items-center gap-5 px-8 py-8 sm:flex-row sm:gap-8 sm:px-10">
+          <Logo className="w-44 shrink-0 sm:w-48" />
+          <p className="flex-1 text-center text-[20px] leading-relaxed text-forest sm:pl-4 sm:text-left">
+            超越價格，
+            <br />
+            看懂農業經濟
+          </p>
+          <LabelLink href={links.quote} big>檢查我的報價</LabelLink>
+        </div>
       </div>
     </section>
   )
