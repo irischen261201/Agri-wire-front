@@ -16,7 +16,7 @@ npm run build    # 型別檢查＋打包到 dist/
   - AI 判讀是事先寫好的文字（`src/data/quote.ts`），不是即時呼叫；更新資料時要一起重寫並更新 `aiReadingDate`。
   - 可安裝成 App（`public/manifest.webmanifest`、`public/sw.js`，需要 HTTPS）。長按圖示的選單在 manifest 的 `shortcuts`（Android、電腦支援，iPhone 不支援，改用頁面上方選單）。右下角提醒助理有未讀消息才出現，規則在 `supabase/functions/push/notices.ts`。
   - 推播：`supabase/functions/push`（訂閱與發送）、`supabase/migrations`（資料表與每小時一次的排程，只發給選了該鐘點的訂閱）。消息規則 `notices.ts` 由網頁和後端共用；更新資料或規則後，要重新部署這個 function。VAPID 金鑰由 function 第一次執行時自動產生，存在資料庫，不在 repo 裡。
-  - LINE 提醒尚未接上。
+  - 提醒只用 App 推播、桌面小工具和懸浮工具，不做 LINE 推播（2026-12-28 決定）。報價單的「複製 LINE 文字」只是複製，不會自動發送。
 - 配色取自 `public/assets/source/brand-board-v2.png`，寫在 `src/index.css` 的 `@theme`。
 - 首頁文字與商品資料集中在 `src/data/home.ts`。
 

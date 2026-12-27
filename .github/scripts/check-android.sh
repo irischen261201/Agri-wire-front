@@ -26,6 +26,11 @@ PID=$(adb shell pidof $APP | tr -d '\r')
 adb forward tcp:9222 localabstract:webview_devtools_remote_$PID
 node .github/scripts/enable-reminder.mjs
 sleep 3
+# 「放到桌面」會跳出系統的確認畫面，看過就關掉
+adb exec-out screencap -p > screens/widget-pin.png
+adb shell dumpsys activity activities | grep -i 'ResumedActivity' | grep -i 'AddItem' || { adb shell dumpsys activity activities | grep -i 'ResumedActivity'; exit 1; }
+adb shell input keyevent KEYCODE_BACK
+sleep 2
 adb exec-out screencap -p > screens/app-on.png
 adb shell dumpsys appwidget | grep -A3 "$APP" | head -20 || true
 

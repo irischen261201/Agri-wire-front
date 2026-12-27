@@ -7,7 +7,12 @@ import { planNotifications, widgetTimeline, type Planned } from './plan'
 
 export const isNative = Capacitor.isNativePlatform()
 
-const QuoteWidget = registerPlugin<{ update(options: { timeline: string }): Promise<void> }>('QuoteWidget')
+/** status 和 pin 只有 Android 有 */
+export const QuoteWidget = registerPlugin<{
+  update(options: { timeline: string }): Promise<void>
+  status(): Promise<{ supported: boolean; placed: boolean }>
+  pin(): Promise<void>
+}>('QuoteWidget')
 const PLAN_STORE = 'agri-wire-plan'
 const SENT_STORE = 'agri-wire-sent'
 const CHANNEL = 'quote'
