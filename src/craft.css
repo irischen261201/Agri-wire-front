@@ -1,0 +1,114 @@
+/* 首頁的手作風樣式：亞麻布底、方格紙、車縫線、緞帶、木框。全部用 CSS 畫，沒有外部圖片。 */
+
+@layer components {
+:root {
+  --linen: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='h'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .55' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 3 -1.45'/%3E%3C/filter%3E%3Cfilter id='v'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55 .012' numOctaves='2' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 3 -1.45'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23h)' opacity='.4'/%3E%3Crect width='320' height='320' filter='url(%23v)' opacity='.4'/%3E%3C/svg%3E");
+}
+
+.craft { font-family: 'Huninn', 'Noto Sans TC', system-ui, sans-serif; font-synthesis: none; overflow-x: clip; }
+.craft p { text-wrap: balance; }
+
+/* 底紋 */
+.linen { background: var(--linen) #f6ecd6; }
+.linen-forest { background: var(--linen) var(--color-forest); background-blend-mode: soft-light; }
+.linen-field { background: var(--linen) #b9d160; background-blend-mode: soft-light; }
+.grid-paper {
+  background:
+    linear-gradient(#e9efe0 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, #e9efe0 1px, transparent 1px) 0 0 / 24px 24px,
+    #fffefa;
+}
+
+/* 選單列：綠布＋車縫線 */
+.stitch-bar { position: relative; box-shadow: 0 3px 0 rgb(48 69 56 / 0.14); }
+.stitch-bar::after { content: ''; position: absolute; inset: auto 0 4px; border-bottom: 2px dashed rgb(255 255 255 / 0.6); pointer-events: none; }
+.stitch-item { border-left: 2px dashed rgb(255 255 255 / 0.45); }
+.stitch-item img { transition: transform 0.3s; }
+.stitch-item:hover img { transform: rotate(-10deg) scale(1.12); }
+
+/* 貼紙：白色外框 */
+.sticker { filter: drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 3px 3px rgb(48 69 56 / 0.25)); }
+
+/* 木框看板 */
+.board { position: relative; isolation: isolate; }
+.board::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; border: 9px solid #c9a56b; border-radius: 26px;
+  background: var(--linen) #fffdf6; box-shadow: 0 5px 0 #a98650, inset 0 0 0 2px #e4cb9c; filter: url(#rough-edge);
+}
+
+/* 緞帶標題 */
+.ribbon { position: relative; isolation: isolate; width: min(600px, 100% - 76px); height: 60px; margin-inline: auto; scroll-margin-top: 110px; }
+.ribbon h2 {
+  height: 100%; display: flex; align-items: center; justify-content: center; overflow: hidden; white-space: nowrap;
+  background: var(--linen) var(--color-forest); background-blend-mode: soft-light; color: #fff; font-size: 26px; letter-spacing: 0.1em;
+  outline: 2px dashed rgb(255 255 255 / 0.6); outline-offset: -7px;
+}
+.ribbon::before, .ribbon::after { content: ''; position: absolute; z-index: -1; top: 14px; width: 58px; height: 100%; background: #37532f; }
+.ribbon::before { left: -34px; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 32% 50%); }
+.ribbon::after { right: -34px; clip-path: polygon(0 0, 100% 0, 68% 50%, 100% 100%, 0 100%); }
+
+/* 對話框 */
+.bubble { position: relative; width: fit-content; border: 2px dotted var(--color-forest); border-radius: 16px; background: #fffefa; padding: 6px 18px; font-size: 17px; color: var(--color-forest); transform-origin: 80% 120%; }
+.bubble::after { content: ''; position: absolute; right: 26px; bottom: -9px; width: 14px; height: 14px; border: 2px dotted var(--color-forest); border-width: 0 2px 2px 0; background: #fffefa; transform: skewX(24deg) rotate(45deg); }
+
+/* 圓徽章 */
+.stamp { display: grid; place-items: center; flex-shrink: 0; border-radius: 50%; background: var(--linen) var(--color-forest); background-blend-mode: soft-light; color: #fff; box-shadow: 3px 3px 0 #dfe8c8; filter: url(#rough-edge); }
+
+/* 插畫底：緩慢變形的布塊 */
+.blob { background-image: var(--linen); border-radius: 48% 52% 46% 54% / 44% 48% 52% 56%; animation: blob 9s ease-in-out infinite alternate; }
+@keyframes blob {
+  33% { border-radius: 54% 46% 52% 48% / 50% 43% 57% 50%; }
+  66% { border-radius: 45% 55% 49% 51% / 55% 52% 48% 45%; }
+  to { border-radius: 52% 48% 56% 44% / 46% 56% 44% 54%; }
+}
+
+/* 橫線紙文字 */
+.ruled { font-size: 17px; line-height: 34px; color: var(--color-ink); }
+.ruled span { display: block; background: radial-gradient(circle, var(--color-field) 1px, transparent 1.4px) 0 100% / 6px 34px repeat; background-position: 0 15px; }
+
+/* 標籤按鈕：上緣小三角＋錯位底色 */
+.label-link { position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 8px 26px; background: var(--color-forest); color: #fff; font-size: 17px; text-align: center; box-shadow: 4px 4px 0 var(--color-sprout); transition: transform 0.15s, box-shadow 0.15s, background-color 0.15s; }
+.label-link::before { content: ''; position: absolute; top: -7px; left: calc(50% - 7px); border: solid transparent; border-width: 0 7px 8px; border-bottom-color: var(--color-forest); transition: border-color 0.15s; }
+.label-link:hover { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--color-sprout); background: var(--color-ink); }
+.label-link:hover::before { border-bottom-color: var(--color-ink); }
+.label-link-big { min-height: 58px; padding-inline: 38px; font-size: 21px; }
+
+/* 點線框＋左上標籤 */
+.note { position: relative; border: 2px dotted var(--color-field); background: rgb(255 254 250 / 0.75); padding: 44px 22px 22px; }
+.note > h3 { position: absolute; top: -16px; left: -6px; padding: 5px 24px; background: var(--color-forest); color: #fff; font-size: 18px; box-shadow: 4px 4px 0 var(--color-sprout); }
+
+/* 釘在牆上的紙卡 */
+.pinned { position: relative; background: #fffefa; box-shadow: 2px 4px 10px rgb(48 69 56 / 0.16); transition: transform 0.25s; }
+.pinned::before { content: ''; position: absolute; top: -9px; left: calc(50% - 32px); width: 64px; height: 20px; background: rgb(235 208 120 / 0.75); transform: rotate(-3deg); }
+.pinned:nth-child(odd) { transform: rotate(-1.4deg); }
+.pinned:nth-child(even) { transform: rotate(1.2deg); }
+.pinned:hover { transform: rotate(0) translateY(-4px); }
+
+/* 黃底車縫卡 */
+.patch { border-radius: 18px; background: var(--linen) #f7dc62; outline: 2px dashed var(--color-forest); outline-offset: -8px; }
+
+/* 首屏蔬果：彈出後輕輕搖晃 */
+.crop-pop { animation: crop-pop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) both; }
+.crop-sway { transform-origin: 50% 95%; animation: crop-sway 2.6s ease-in-out infinite alternate; }
+@keyframes crop-pop { from { opacity: 0; transform: translateY(24px) scale(0.6); } }
+@keyframes crop-sway { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+
+/* 進場動畫 */
+@media (prefers-reduced-motion: no-preference) {
+  .ribbon { transition: width 0.9s cubic-bezier(0.77, 0, 0.18, 1); }
+  .ribbon:not([data-in]) { width: 110px; }
+  .ribbon h2 { transition: color 0.4s 0.5s; }
+  .ribbon:not([data-in]) h2 { color: transparent; }
+  .bubble { transition: transform 0.45s cubic-bezier(0.3, 1.6, 0.5, 1), opacity 0.2s; }
+  .bubble:not([data-in]) { transform: scale(0.3); opacity: 0; }
+  .ruled span { transition: clip-path 0.9s cubic-bezier(0.77, 0, 0.18, 1); clip-path: inset(0); }
+  .ruled:not([data-in]) span { clip-path: inset(0 100% 0 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .blob, .crop-pop, .crop-sway { animation: none; }
+}
+@media (max-width: 639px) {
+  .ribbon { height: 52px; }
+  .ribbon h2 { font-size: 21px; letter-spacing: 0.06em; }
+}
+}
