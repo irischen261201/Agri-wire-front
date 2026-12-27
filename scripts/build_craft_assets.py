@@ -177,7 +177,7 @@ def stamp():
 
 def stickers():
     for f in sorted((ROOT / 'illust').glob('*.webp')):
-        if not f.name.startswith(('crop-', 'step-', 'trader')):
+        if not f.name.startswith(('crop-', 'step-')):
             continue
         im = Image.open(f).convert('RGBA')
         up = 1 if f.name.startswith('crop-') else 2

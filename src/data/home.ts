@@ -7,17 +7,17 @@ export interface Region {
   id: RegionId
   name: string
   detail: string
-  /** 在地圖 viewBox(0 0 200 300) 裡的位置 */
+  /** 名牌在地圖上的位置，座標見 taiwanMap.ts */
   x: number
   y: number
 }
 
 export const regions: Region[] = [
-  { id: 'yilan', name: '宜蘭', detail: '大同（南山）', x: 133, y: 78 },
-  { id: 'nantou', name: '南投', detail: '仁愛（梅峰）', x: 112, y: 112 },
-  { id: 'changhua', name: '彰化', detail: '溪州・埔鹽・芳苑', x: 44, y: 120 },
-  { id: 'yunlin', name: '雲林', detail: '土庫・古坑', x: 46, y: 146 },
-  { id: 'import', name: '進口', detail: '關務署進口月報', x: 14, y: 232 },
+  { id: 'yilan', name: '宜蘭', detail: '大同（南山）', x: 832, y: 330 },
+  { id: 'nantou', name: '南投', detail: '仁愛（梅峰）', x: 580, y: 655 },
+  { id: 'changhua', name: '彰化', detail: '溪州・埔鹽・芳苑', x: 262, y: 530 },
+  { id: 'yunlin', name: '雲林', detail: '土庫・古坑', x: 164, y: 622 },
+  { id: 'import', name: '進口', detail: '關務署進口月報', x: 140, y: 1270 },
 ]
 
 export type Tone = 'green' | 'yellow' | 'orange' | 'blue'

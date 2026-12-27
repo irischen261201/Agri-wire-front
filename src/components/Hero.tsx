@@ -51,7 +51,7 @@ export default function Hero() {
       </div>
 
       <div className="relative z-10 mx-auto -mt-20 max-w-[900px] px-4 pb-20 sm:-mt-16">
-        <div className="board flex flex-col items-center gap-5 px-8 py-8 sm:flex-row sm:gap-8 sm:px-10">
+        <div className="board board-drop flex flex-col items-center gap-5 px-8 py-8 sm:flex-row sm:gap-8 sm:px-10">
           <Logo className="w-44 shrink-0 sm:w-48" />
           <p className="flex-1 text-center text-[20px] leading-relaxed text-forest sm:pl-4 sm:text-left">
             超越價格，
