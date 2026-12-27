@@ -27,4 +27,12 @@ const floating = await run(`(async () => {
 })()`)
 console.log(floating)
 if (!floating.startsWith('已開啟')) throw new Error('懸浮工具沒有開成功')
+const widget = await run(`(async () => {
+  const button = document.querySelector('#widget button')
+  button?.click()
+  await new Promise((r) => setTimeout(r, 1500))
+  return button ? document.querySelector('#widget [role=status]').textContent : '沒有按鈕'
+})()`)
+console.log(widget)
+if (!widget.startsWith('請在')) throw new Error('沒有叫出加入小工具的確認')
 close()

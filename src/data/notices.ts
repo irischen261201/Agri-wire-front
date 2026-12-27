@@ -3,6 +3,7 @@ import { buildNotices, DEFAULT_HOUR, taipeiToday, type Notice, type ReminderSett
 export const QUOTE_STORE = 'agri-wire-quote'
 const REMINDER_STORE = 'agri-wire-reminder'
 const READ_STORE = 'agri-wire-read'
+const APPROVED_STORE = 'agri-wire-approved'
 const CHANGED = 'agri-wire-changed'
 
 // 瀏覽器不讓存資料時，先記在記憶體，關掉頁面就消失
@@ -44,8 +45,14 @@ export function onNoticesChange(run: () => void) {
   }
 }
 
+/** 管理者核准過、可以給使用者看的風險消息；沒連過網路時是空的 */
+export const approvedIds = () => read<string[]>(APPROVED_STORE, [])
+export function saveApproved(ids: string[]) {
+  if (JSON.stringify(ids) !== JSON.stringify(approvedIds())) write(APPROVED_STORE, ids)
+}
+
 const all = (now: Date) =>
-  buildNotices(getReminder(), Object.keys(read<Record<string, unknown>>(QUOTE_STORE, {})), taipeiToday(now))
+  buildNotices(getReminder(), usedProducts(), approvedIds(), taipeiToday(now))
 
 /** 還沒讀、也還沒過期的消息；空陣列就代表小圖示要隱藏。 */
 export function currentNotices(now: Date): Notice[] {

@@ -3,6 +3,7 @@ import AppHeader from '../components/AppHeader'
 import FloatingTool from '../components/FloatingTool'
 import InstallApp from '../components/InstallApp'
 import PriceForecast from '../components/PriceForecast'
+import WidgetCard from '../components/WidgetCard'
 import { isNative } from '../data/native'
 import { getReminder, QUOTE_STORE, read, saveReminder, write } from '../data/notices'
 import { emptyDraft, QUOTATION_STORE, type QuotationDraft } from '../data/quotation'
@@ -311,6 +312,7 @@ export default function QuoteCheck() {
 
         <div className="mt-8 grid items-start gap-5 lg:grid-cols-2">
           <Reminder />
+          <WidgetCard />
           <FloatingTool />
           <InstallApp />
         </div>

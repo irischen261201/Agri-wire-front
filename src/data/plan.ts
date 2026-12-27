@@ -12,7 +12,7 @@ export interface Planned extends Notice {
 }
 
 /** done 是讀過或已經通知過的消息，同一則只排一次 */
-export function planNotifications(reminder: ReminderSetting | null, products: string[], done: string[], now: Date): Planned[] {
+export function planNotifications(reminder: ReminderSetting | null, products: string[], approved: string[], done: string[], now: Date): Planned[] {
   if (!reminder) return []
   const today = taipeiToday(now)
   const seen = new Set(done)
@@ -21,7 +21,7 @@ export function planNotifications(reminder: ReminderSetting | null, products: st
     const date = addDays(today, i)
     const at = Date.parse(`${date}T${String(reminder.hour).padStart(2, '0')}:00:00+08:00`)
     if (at <= now.getTime()) continue
-    for (const notice of buildNotices(reminder, products, date)) {
+    for (const notice of buildNotices(reminder, products, approved, date)) {
       if (seen.has(notice.id)) continue
       seen.add(notice.id)
       out.push({ ...notice, at })
@@ -38,12 +38,12 @@ export interface WidgetState {
   count: number
 }
 
-export function widgetTimeline(reminder: ReminderSetting | null, products: string[], read: string[], now: Date): WidgetState[] {
+export function widgetTimeline(reminder: ReminderSetting | null, products: string[], approved: string[], read: string[], now: Date): WidgetState[] {
   const today = taipeiToday(now)
   const out: WidgetState[] = []
   for (let i = 0; i <= DAYS; i++) {
     const from = addDays(today, i)
-    const notices = buildNotices(reminder, products, from).filter((n) => !read.includes(n.id))
+    const notices = buildNotices(reminder, products, approved, from).filter((n) => !read.includes(n.id))
     let state = { title: '目前沒有新消息', body: '設定報價日，時間到會提醒你', count: 0 }
     if (notices.length) state = { title: notices[0].title, body: notices[0].body, count: notices.length }
     else if (reminder) {

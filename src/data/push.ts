@@ -1,7 +1,7 @@
 import { isNative, syncNative } from './native'
-import { getReminder, QUOTE_STORE, read, readIds } from './notices'
+import { getReminder, QUOTE_STORE, read, readIds, saveApproved } from './notices'
 
-const API = 'https://bganqyvvmbccayqrviur.supabase.co/functions/v1/push'
+export const PUSH_API = 'https://bganqyvvmbccayqrviur.supabase.co/functions/v1/push'
 
 /** on：App 關著也會通知；其餘是還不能通知的原因 */
 export type PushState = 'on' | 'install' | 'denied' | 'unsupported' | 'error'
@@ -10,7 +10,7 @@ const isIos = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platfor
 const supported = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window
 
 const request = async (method: string, body?: unknown) => {
-  const response = await fetch(API, {
+  const response = await fetch(PUSH_API, {
     method,
     headers: body ? { 'Content-Type': 'application/json' } : undefined,
     body: body ? JSON.stringify(body) : undefined,
@@ -76,6 +76,9 @@ export const disablePush = () => inTurn(async () => {
     console.error(error)
   }
 })
+
+/** 取得核准過的風險消息；連不上就沿用上次的 */
+export const refreshApproved = () => request('GET').then(({ approved }) => saveApproved(approved)).catch(console.error)
 
 /** 開啟 App 或設定改變時呼叫。已允許通知才同步，不會主動跳出詢問。 */
 export async function refreshPush(): Promise<PushState | null> {

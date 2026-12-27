@@ -1,5 +1,8 @@
 package tw.agriwire.quote;
 
+import android.appwidget.AppWidgetManager;
+import android.content.ComponentName;
+import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
@@ -18,5 +21,27 @@ public class QuoteWidgetPlugin extends Plugin {
         }
         QuoteWidget.save(getContext(), timeline);
         call.resolve();
+    }
+
+    /** supported：手機桌面能不能由 App 直接放小工具；placed：已經放了沒 */
+    @PluginMethod
+    public void status(PluginCall call) {
+        AppWidgetManager manager = AppWidgetManager.getInstance(getContext());
+        call.resolve(
+            new JSObject()
+                .put("supported", manager.isRequestPinAppWidgetSupported())
+                .put("placed", manager.getAppWidgetIds(widget()).length > 0)
+        );
+    }
+
+    /** 由系統跳出「加到主畫面」的確認 */
+    @PluginMethod
+    public void pin(PluginCall call) {
+        if (AppWidgetManager.getInstance(getContext()).requestPinAppWidget(widget(), null, null)) call.resolve();
+        else call.reject("launcher does not support pinning");
+    }
+
+    private ComponentName widget() {
+        return new ComponentName(getContext(), QuoteWidget.class);
     }
 }

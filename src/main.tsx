@@ -4,6 +4,7 @@ import './index.css'
 import App from './App'
 import Assistant from './components/Assistant'
 import { isNative, onNativeOpen } from './data/native'
+import AdminPage from './pages/AdminPage'
 import QuotationPage from './pages/QuotationPage'
 import QuoteCheck from './pages/QuoteCheck'
 
@@ -30,9 +31,9 @@ function Root() {
 
   return (
     <>
-      {quotation ? <QuotationPage /> : quote ? <QuoteCheck /> : <App />}
+      {hash === '#admin' ? <AdminPage /> : quotation ? <QuotationPage /> : quote ? <QuoteCheck /> : <App />}
       {/* 填報價單時收起，免得擋住欄位 */}
-      {!quotation && <Assistant asked={hash === '#notices'} />}
+      {!quotation && hash !== '#admin' && <Assistant asked={hash === '#notices'} />}
     </>
   )
 }

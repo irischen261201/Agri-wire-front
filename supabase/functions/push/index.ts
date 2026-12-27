@@ -1,12 +1,13 @@
 // GET 取得公鑰；POST 訂閱或更新；DELETE 取消；帶 x-cron-secret 的 POST 是每小時的定時發送。
+// /push/admin 是推播核准，只給 push_admins 裡的帳號使用（見 admin.ts）。
 // 開放給未登入的瀏覽器使用，所以關閉 verify_jwt，由這裡自行檢查內容。
 import { createClient } from 'npm:@supabase/supabase-js@2'
 import webpush from 'npm:web-push@3.6.7'
+import { approvedIds, handleAdmin, PRODUCTS } from './admin.ts'
 import { buildNotices, DEFAULT_HOUR, taipeiHour, taipeiToday, type Notice } from './notices.ts'
 
 const SITE = 'https://irischen261201.github.io/Agri-wire-front/'
 const MAX_SUBSCRIPTIONS = 5000
-const PRODUCTS = ['CABBAGE', 'CHN_CABBAGE', 'CAULIFLOWER', 'SCALLION']
 // 只送往瀏覽器廠商的推播主機，避免被拿來對任意網址發請求
 const PUSH_HOSTS = /^(fcm\.googleapis\.com|updates\.push\.services\.mozilla\.com|([a-z0-9-]+\.)+push\.apple\.com|([a-z0-9-]+\.)+notify\.windows\.com)$/
 
@@ -15,7 +16,7 @@ const db = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SE
 const cors = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Methods': 'GET, POST, DELETE',
-  'Access-Control-Allow-Headers': 'content-type',
+  'Access-Control-Allow-Headers': 'content-type, authorization',
 }
 const reply = (body: unknown, status = 200) => Response.json(body, { status, headers: cors })
 
@@ -65,6 +66,7 @@ async function sendDue() {
   const now = new Date()
   const today = taipeiToday(now)
   const hour = taipeiHour(now)
+  const approved = await approvedIds(db)
   let delivered = 0
   let failed = 0
   let after = ''
@@ -75,7 +77,7 @@ async function sendDue() {
     after = data[data.length - 1].endpoint
     await Promise.all((data as Row[]).map(async (row) => {
       const done: string[] = []
-      for (const notice of buildNotices({ day: row.quote_day, lead: row.lead_days }, row.products, today)) {
+      for (const notice of buildNotices({ day: row.quote_day, lead: row.lead_days }, row.products, approved, today)) {
         if (row.sent.includes(notice.id)) continue
         if (await send(row, notice)) {
           done.push(notice.id)
@@ -144,8 +146,12 @@ async function subscribe(body: Record<string, any>) {
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors })
   try {
+    if (new URL(req.url).pathname.endsWith('/admin')) {
+      const { body, status } = await handleAdmin(db, req)
+      return reply(body, status)
+    }
     const config = await loadConfig()
-    if (req.method === 'GET') return reply({ publicKey: config.vapid_public })
+    if (req.method === 'GET') return reply({ publicKey: config.vapid_public, approved: await approvedIds(db) })
 
     const secret = req.headers.get('x-cron-secret')
     if (secret !== null) return secret === config.cron_secret ? reply(await sendDue()) : reply({ error: 'forbidden' }, 403)
