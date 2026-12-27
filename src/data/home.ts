@@ -45,27 +45,67 @@ export const crops: Crop[] = [
   { id: 'cherry', name: '櫻桃', origin: '進口', regions: ['import'], track: '進口月報、國別、行情', tone: 'blue', image: './assets/illust/crop-cherry.webp' },
 ]
 
-export interface Reason {
-  no: string
+export interface Feature {
+  id: string
+  /** 木牌上緣小標、圓徽章的字、小標、大標 */
+  tab: string
+  stamp: string
+  sub: string
   title: string
-  label: string
-  image: string
+  /** 每行一條點線；label 會用標籤標出來 */
+  lines: { label?: string; text: string }[]
+  cards: { href: string; image: string; sub: string; title: string }[]
+  note: { tag: string; text: string; image: string }
+  scene: string
+  sceneAlt: string
+  background: string
 }
 
-/** 「看得懂的理由」五張卡。 */
-export const reasons: Reason[] = [
-  { no: '01', title: '看上游', label: '供苗株數與採收期', image: './assets/illust/reason-01-seedling.webp' },
-  { no: '02', title: '看產地', label: '產區測站的雨量與風', image: './assets/illust/reason-02-station.webp' },
-  { no: '03', title: '看事件', label: '颱風前後的量價變化', image: './assets/illust/reason-03-typhoon.webp' },
-  { no: '04', title: '看進口', label: '關務署進口月報與國別', image: './assets/illust/reason-04-ship.webp' },
-  { no: '05', title: '看出處', label: '每個數字都標來源', image: './assets/illust/reason-05-magnifier.webp' },
-]
-
-/** 報價試算三步驟。系統只算風險，不給建議價（SRS 非目標）。 */
-export const quoteSteps = [
-  { step: '步驟 1', name: '選商品', bubble: '要報哪一項？', lines: ['選商品與供貨期，', '系統帶出過去的行情。'], wash: '#e5f1cb', sticker: './assets/craft/sticker-step-1-calendar.webp' },
-  { step: '步驟 2', name: '填報價', bubble: '你打算報多少？', lines: ['輸入你的報價', '與進貨成本。'], wash: '#f5e29a', sticker: './assets/craft/sticker-step-2-quote.webp' },
-  { step: '步驟 3', name: '看毛利', bubble: '撐不撐得住？', lines: ['歷史情境下的毛利，', '一次看清楚。'], wash: '#c3e4e4', sticker: './assets/craft/sticker-step-3-margin.webp' },
+/** 功能介紹：情境插畫＋吊掛木牌＋說明＋兩張入口卡＋一句話。系統只算風險，不給建議價（SRS 非目標）。 */
+export const features: Feature[] = [
+  {
+    id: 'quote',
+    tab: '報價前先看一眼！',
+    stamp: '算',
+    sub: '會不會賠',
+    title: '報價試算怎麼用',
+    lines: [
+      { label: '步驟 1', text: '選商品和交貨時間。' },
+      { label: '步驟 2', text: '填報價和今天的進貨成本。' },
+      { label: '步驟 3', text: '看進貨漲到多少會開始賠錢，' },
+      { text: '再看進價高低時各賺賠多少。' },
+    ],
+    cards: [
+      { href: '#quote-check', image: './assets/illust/step-2-quote.webp', sub: '填幾個數字就好', title: '檢查我的報價' },
+      { href: '#reminder', image: './assets/illust/step-1-calendar.webp', sub: '每月不漏看', title: '報價前提醒我' },
+    ],
+    note: { tag: '先說清楚', text: '報價由你自己填，系統只算風險，不提供建議價。', image: './assets/craft/sticker-step-3-margin.webp' },
+    scene: './assets/craft/scene-desk.webp',
+    sceneAlt: '行口工作桌插畫：蔬菜、磅秤、報價單和計算機',
+    background: '#cfeee3',
+  },
+  {
+    id: 'why',
+    tab: '數字從哪裡來？',
+    stamp: '看',
+    sub: '官方資料',
+    title: '看得懂的理由',
+    lines: [
+      { label: '看上游', text: '供苗株數與採收期' },
+      { label: '看產地', text: '產區測站的雨量與風' },
+      { label: '看事件', text: '颱風前後的量價變化' },
+      { label: '看進口', text: '關務署進口月報與國別' },
+      { label: '看出處', text: '每個數字都標來源' },
+    ],
+    cards: [
+      { href: '#map', image: './assets/illust/crop-cabbage.webp', sub: '點地圖就知道', title: '七項商品產地' },
+      { href: '#news', image: './assets/illust/reason-03-typhoon.webp', sub: '預警與月報', title: '最新情報' },
+    ],
+    note: { tag: '我們做的事', text: '把散在各處的官方產銷資料，整理成提前一個月報價時用得上的情報。', image: './assets/craft/sticker-magnifier.webp' },
+    scene: './assets/craft/scene-lab.webp',
+    sceneAlt: '觀察桌插畫：氣象測站、菜苗、放大鏡，牆上掛著颱風和貨輪的畫',
+    background: '#f9efc3',
+  },
 ]
 
 export interface NewsItem {

@@ -177,7 +177,7 @@ def stamp():
 
 def stickers():
     for f in sorted((ROOT / 'illust').glob('*.webp')):
-        if not f.name.startswith(('crop-', 'step-')):
+        if not f.name.startswith(('crop-', 'step-3', 'reason-05')):
             continue
         im = Image.open(f).convert('RGBA')
         up = 1 if f.name.startswith('crop-') else 2
@@ -192,7 +192,7 @@ def stickers():
         out = shadow(a, 0, 3 * up, 3 * up, 0.32)
         out.alpha_composite(layer((255, 255, 252), a))
         out.alpha_composite(big)
-        save(out, f'sticker-{f.name}', 88)
+        save(out, f'sticker-{f.name.removeprefix("reason-05-")}', 88)
 
 
 if __name__ == '__main__':

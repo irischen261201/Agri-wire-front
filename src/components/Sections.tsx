@@ -1,67 +1,9 @@
-import { links, newsCategories, quoteSteps, reasons, sideBanners } from '../data/home'
-import { Bubble, LabelLink, Ribbon, Ruled } from './Craft'
+import { links, newsCategories, sideBanners } from '../data/home'
+import { Ribbon } from './Craft'
 import CropBadge from './CropBadge'
 import Logo from './Logo'
 
 const wrap = 'mx-auto max-w-[1120px] px-4 sm:px-6'
-
-/** 報價試算三步驟：緞帶標題壓在方格紙上緣，三欄各有對話框、圓徽章、布塊插畫與橫線紙說明。 */
-export function QuoteSteps() {
-  return (
-    <section className="grid-paper pb-20">
-      <div className={wrap}>
-        <div className="relative -top-7"><Ribbon id="quote">報價試算怎麼用</Ribbon></div>
-        <ol className="mt-8 grid gap-14 md:grid-cols-3 md:gap-8">
-          {quoteSteps.map((s, i) => (
-            <li key={s.step} className="mx-auto flex w-full max-w-[320px] flex-col items-center">
-              <Bubble late={i * 0.4}>{s.bubble}</Bubble>
-              <div className="mt-4 flex items-center gap-3 text-forest">
-                <span className="stamp text-[38px]" aria-hidden="true">{i + 1}</span>
-                <span className="flex flex-col leading-tight">
-                  <span className="text-[16px]">{s.step}</span>
-                  <span className="text-[25px]">{s.name}</span>
-                </span>
-              </div>
-              <div className="blob mt-6 flex aspect-[1/0.95] w-full max-w-[280px] items-center justify-center" style={{ backgroundColor: s.wash, animationDelay: `${-i * 3}s` }}>
-                <img src={s.sticker} alt="" width={536} height={376} loading="lazy" className="w-[84%]" />
-              </div>
-              <Ruled className="mt-6 w-full max-w-[250px]" late={i * 0.2} lines={s.lines} />
-            </li>
-          ))}
-        </ol>
-        <div className="mt-14 flex flex-col items-center gap-4 text-center">
-          <LabelLink href={links.quote} big>現在試試看</LabelLink>
-          <p className="text-[16px] text-ink-soft">報價由你自己填，系統只算風險，不提供建議價。</p>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-/** 看得懂的理由：亞麻布牆上釘五張紙卡。 */
-export function Reasons() {
-  return (
-    <section className="linen py-20">
-      <div className={wrap}>
-        <Ribbon id="why">看得懂的理由</Ribbon>
-        <p className="mt-10 text-center text-[20px] leading-[1.8] text-forest sm:text-[23px]">
-          蔬果小道把散在各處的官方產銷資料，
-          <br className="hidden sm:block" />
-          整理成提前一個月報價時用得上的情報。
-        </p>
-        <ul className="mt-12 flex flex-wrap justify-center gap-x-5 gap-y-9">
-          {reasons.map((r) => (
-            <li key={r.no} className="pinned flex w-[calc(50%-10px)] flex-col items-center px-3 pt-7 pb-5 text-center sm:w-[196px]">
-              <img src={r.image} alt="" width={320} height={240} loading="lazy" className="h-24 w-full object-contain" />
-              <h3 className="mt-3 text-[23px] text-forest">{r.title}</h3>
-              <p className="mt-1 text-[16px] leading-snug text-ink-soft">{r.label}</p>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  )
-}
 
 /** 最新情報＋我們可以幫忙：右邊兩張點線框，左邊農民站在下一段的綠地上採收。 */
 export function BottomPair() {
