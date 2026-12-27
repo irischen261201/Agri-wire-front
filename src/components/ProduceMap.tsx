@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { slash, useApi, type FeedCard } from '../data/api'
 import { crops, regions, type RegionId } from '../data/home'
 import { countyShapes, mapSize } from '../data/taiwanMap'
 import CropBadge from './CropBadge'
@@ -7,6 +8,11 @@ import { Ribbon, after } from './Craft'
 export default function ProduceMap() {
   const [region, setRegion] = useState<RegionId | null>(null)
   const [hoverCrop, setHoverCrop] = useState<string | null>(null)
+
+  // 每項商品最新的一則情報；沒有情報或讀不到時，卡片只留儀表板的連結
+  const { reply } = useApi<FeedCard[]>('/intelligence/feed')
+  const latest = (slug: string) =>
+    reply?.data.filter((n) => n.product === slug).reduce<FeedCard | null>((a, b) => (a && a.observed >= b.observed ? a : b), null)
 
   const litRegions = new Set<RegionId>(
     hoverCrop ? crops.find((c) => c.id === hoverCrop)?.regions ?? [] : region ? [region] : [],
@@ -65,11 +71,12 @@ export default function ProduceMap() {
           {/* 商品卡 */}
           <ul className="grid gap-4 sm:grid-cols-2">
             {crops.map((c, i) => {
+              const news = latest(c.id)
               const dim = region !== null && !c.regions.includes(region)
               return (
                 <li key={c.id} data-reveal>
                   <a
-                    href={`/login?next=/dashboard/${c.id}`}
+                    href={`#product/${c.id}`}
                     onMouseEnter={() => setHoverCrop(c.id)}
                     onMouseLeave={() => setHoverCrop(null)}
                     onFocus={() => setHoverCrop(c.id)}
@@ -90,8 +97,8 @@ export default function ProduceMap() {
                       {c.track}
                     </p>
                     {c.note && <p className="text-[14px] text-ink-soft">※ {c.note}</p>}
-                    <p className="mt-auto flex items-center justify-between border-t border-dashed border-ink/15 pt-3 text-[15px] text-ink-soft">
-                      <span>[日期]・[最新一則情報標題]</span>
+                    <p className="mt-auto flex items-center justify-between gap-3 border-t border-dashed border-ink/15 pt-3 text-[15px] text-ink-soft">
+                      <span>{news ? `${slash(news.observed)}・${news.title}` : `看${c.name}儀表板`}</span>
                       <span className="text-forest transition group-hover:translate-x-1" aria-hidden="true">→</span>
                     </p>
                   </a>
