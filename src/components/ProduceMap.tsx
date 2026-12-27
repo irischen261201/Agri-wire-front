@@ -23,7 +23,7 @@ export default function ProduceMap() {
           <div className="relative mx-auto w-full max-w-md board p-7 lg:sticky lg:top-28">
             <svg viewBox={`0 0 ${mapSize.width} ${mapSize.height}`} className="relative w-full" role="img" aria-label="臺灣地圖，標出宜蘭、南投、彰化、雲林四個產區，以及進口商品">
               <image href="./assets/craft/taiwan.webp" {...mapSize} />
-              <image href="./assets/illust/reason-04-ship.webp" x="10" y="1040" width="260" height="195" />
+              <image href="./assets/craft/tone-reason-04-ship.webp" x="10" y="1040" width="260" height="195" />
               {regions.map((r) => {
                 const lit = litRegions.has(r.id)
                 const width = r.name.length * 46 + 44
@@ -79,7 +79,7 @@ export default function ProduceMap() {
                     }`}
                   >
                     <div className="flex items-center gap-3">
-                      <CropBadge name={c.name} tone={c.tone} image={c.image} size={64} />
+                      <CropBadge name={c.name} image={c.image} size={64} />
                       <div className="flex flex-col">
                         <span className="text-[21px] text-forest">{c.name}</span>
                         <span className="text-[15px] text-ink-soft [word-break:keep-all]">{c.origin}</span>

@@ -6,7 +6,7 @@
 import numpy as np
 from PIL import Image
 
-from build_craft_assets import OUT, ROOT, S, felt, layer, noise, save, shadow, shape, wood
+from build_craft_assets import ROOT, S, layer, noise, save, shadow, shape, wood
 
 W, H = 420 * S, 540 * S
 
@@ -92,10 +92,10 @@ def chart(im, x, y):
         line(im, [(x + 8, y + 5 + i * 23), (x + 111, y + 3 + i * 23)], (206, 220, 204), 1.25, 210 + i)
         line(im, [(x + 6 + i * 18, y + 10), (x + 8 + i * 18, y + 136)], (206, 220, 204), 1.25, 220 + i)
     pts = [(x + 16, y + 110), (x + 38, y + 84), (x + 58, y + 95), (x + 80, y + 52), (x + 102, y + 34)]
-    line(im, pts, (103, 178, 206), 1.8, 230)
+    line(im, pts, (110, 154, 92), 1.8, 230)
     for i, (px, py) in enumerate(pts):
-        dot(im, px, py, 3.3, (70, 150, 184), 231 + i)
-    put(im, poly([(x + 44, y - 7), (x + 78, y - 9), (x + 79, y + 4), (x + 45, y + 6)], 240), (240, 216, 134), 0.1)
+        dot(im, px, py, 3.3, (63, 125, 58), 231 + i)
+    put(im, poly([(x + 44, y - 7), (x + 78, y - 9), (x + 79, y + 4), (x + 45, y + 6)], 240), (214, 196, 150), 0.1)
 
 
 def note(im, x, y, rgb, seed):
@@ -106,34 +106,34 @@ def note(im, x, y, rgb, seed):
 
 def scale(im, x, y):
     """桌上磅秤，y 是底邊。"""
-    blue = tint((92, 156, 178), 250)
-    put(im, poly([(x + 8, y - 54), (x + 72, y - 54), (x + 80, y), (x, y)], 251), blue)
-    put(im, box(x + 32, y - 64, x + 48, y - 50, 252), blue * 0.8)
+    body = tint((118, 142, 112), 250)
+    put(im, poly([(x + 8, y - 54), (x + 72, y - 54), (x + 80, y), (x, y)], 251), body)
+    put(im, box(x + 32, y - 64, x + 48, y - 50, 252), body * 0.8)
     put(im, box(x - 7, y - 71, x + 87, y - 63, 253, r=4), tint((214, 218, 212), 254, grit=0.3))
     dot(im, x + 40, y - 27, 21, (246, 246, 238), 255)
     for i in range(9):
         t = np.pi * (0.85 + i * 1.3 / 8)
         c, s = np.cos(t), np.sin(t)
         line(im, [(x + 40 + 15 * c, y - 27 + 15 * s), (x + 40 + 18 * c, y - 27 + 18 * s)], (90, 96, 90), 1.1, 256 + i)
-    line(im, [(x + 40, y - 27), (x + 50, y - 38)], (190, 74, 48), 2, 270)
-    dot(im, x + 40, y - 27, 2.8, (190, 74, 48), 271)
+    line(im, [(x + 40, y - 27), (x + 50, y - 38)], (196, 83, 44), 2, 270)
+    dot(im, x + 40, y - 27, 2.8, (196, 83, 44), 271)
 
 
 def desk():
     """行口的工作桌。"""
     im = Image.new('RGBA', (W, H))
     chart(im, 34, 66)
-    note(im, 168, 158, (255, 250, 214), 280)
+    note(im, 168, 158, (248, 240, 220), 280)
     note(im, 198, 178, (255, 254, 246), 290)
     for y, names in ((112, ('cabbage', 'napa')), (204, ('orange', 'cherry'))):
         shelf(im, 248, 398, y, 300 + y)
         for i, n in enumerate(names):
             pic(im, f'illust/crop-{n}.webp', 258 + i * 68, y + 2, 60)
-    floor(im, 40, 390, 516, (110, 176, 152))
+    floor(im, 40, 390, 516, (150, 178, 128))
     table(im, 352, 320, 516)
     pic(im, 'web/harvest.webp', 42, 356, 142)
     scale(im, 192, 352)
-    pic(im, 'illust/step-2-quote.webp', 286, 355, 94)
+    pic(im, 'craft/tone-step-2-quote.webp', 286, 355, 94)
     pic(im, 'illust/crop-cauliflower.webp', 142, 462, 62)
     pic(im, 'illust/crop-scallion.webp', 206, 462, 66)
     crate(im, 132, 448, 284, 514, 340)
@@ -143,17 +143,17 @@ def desk():
 def lab():
     """看上游、產地、事件、進口、出處的觀察桌。"""
     im = Image.new('RGBA', (W, H))
-    frame(im, 30, 52, 196, 178, 400, (238, 247, 248))
-    pic(im, 'illust/reason-03-typhoon.webp', 48, 162, 130, 0)
+    frame(im, 30, 52, 196, 178, 400)
+    pic(im, 'craft/tone-reason-03-typhoon.webp', 48, 162, 130, 0)
     frame(im, 226, 84, 392, 206, 410)
-    pic(im, 'illust/reason-04-ship.webp', 246, 190, 126, 0)
-    note(im, 112, 200, (255, 250, 214), 420)
+    pic(im, 'craft/tone-reason-04-ship.webp', 246, 190, 126, 0)
+    note(im, 112, 200, (248, 240, 220), 420)
     note(im, 144, 216, (255, 254, 246), 430)
-    floor(im, 40, 390, 516, (198, 178, 108))
+    floor(im, 40, 390, 516, (200, 180, 140))
     table(im, 352, 440, 516)
-    pic(im, 'illust/reason-02-station.webp', 44, 355, 150)
+    pic(im, 'craft/tone-reason-02-station.webp', 44, 355, 150)
     pic(im, 'illust/reason-01-seedling.webp', 186, 356, 104)
-    pic(im, 'illust/reason-05-magnifier.webp', 294, 355, 86)
+    pic(im, 'craft/tone-reason-05-magnifier.webp', 294, 355, 86)
     pic(im, 'illust/crop-apple.webp', 146, 464, 62)
     pic(im, 'illust/crop-orange.webp', 208, 464, 64)
     crate(im, 132, 448, 284, 514, 460)

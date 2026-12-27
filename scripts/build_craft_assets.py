@@ -11,8 +11,8 @@ from PIL import Image, ImageDraw, ImageFilter
 ROOT = Path(__file__).resolve().parent.parent / 'public/assets'
 OUT = ROOT / 'craft'
 S = 2  # 2 倍解析度
-GREEN = (86, 140, 59)
-WOOD = (203, 167, 112)
+GREEN = (63, 125, 58)
+WOOD = (185, 139, 82)
 
 
 def noise(w, h, sx, sy, seed, angle=0.0):
@@ -113,7 +113,7 @@ def ribbon():
         st[..., 3] = (st[..., 3] * tail).astype('uint8')
         im.alpha_composite(Image.fromarray(st))
     fold = shape(W, H, lambda d: d.polygon([(40 * S, 61 * S), (x1, 61 * S), (x1, y1)], fill=255), blur=1.4, wobble=0)
-    im.alpha_composite(layer(felt(W, H, (52, 90, 35), 60), fold))
+    im.alpha_composite(layer(felt(W, H, (38, 80, 36), 60), fold))
     save(im, 'ribbon-tail.webp')
 
 
@@ -170,15 +170,14 @@ def board():
 def stamp():
     n = 84 * S
     a = shape(n, n, lambda d: d.ellipse([4 * S, 4 * S, 76 * S, 76 * S], fill=255), 3, 95, 0.18)
-    im = layer((206, 221, 171), np.roll(a, (3 * S, 3 * S), (0, 1)))
+    im = layer((200, 216, 178), np.roll(a, (3 * S, 3 * S), (0, 1)))
     im.alpha_composite(layer(felt(n, n, seed=96), a))
     save(im, 'stamp.webp')
 
 
 def stickers():
-    for f in sorted((ROOT / 'illust').glob('*.webp')):
-        if not f.name.startswith(('crop-', 'step-3', 'reason-05')):
-            continue
+    toned = [OUT / 'tone-step-3-margin.webp', OUT / 'tone-reason-05-magnifier.webp']
+    for f in [*sorted((ROOT / 'illust').glob('crop-*.webp')), *toned]:
         im = Image.open(f).convert('RGBA')
         up = 1 if f.name.startswith('crop-') else 2
         pad, r = 14 * up, 5.5 * up
@@ -192,7 +191,7 @@ def stickers():
         out = shadow(a, 0, 3 * up, 3 * up, 0.32)
         out.alpha_composite(layer((255, 255, 252), a))
         out.alpha_composite(big)
-        save(out, f'sticker-{f.name.removeprefix("reason-05-")}', 88)
+        save(out, f'sticker-{f.name.removeprefix("tone-").removeprefix("reason-05-")}', 88)
 
 
 if __name__ == '__main__':

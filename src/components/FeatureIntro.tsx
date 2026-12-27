@@ -2,8 +2,9 @@ import type { Feature } from '../data/home'
 
 /** 功能介紹區：一側是情境插畫，另一側是吊掛木牌、橫線紙說明、兩張入口卡和一句話。 */
 export default function FeatureIntro({ feature: f, flip = false }: { feature: Feature; flip?: boolean }) {
+  const ground = flip ? 'linen' : 'linen-leaf'
   return (
-    <section id={f.id} className="feature lg:scroll-mt-4" style={{ backgroundColor: f.background }}>
+    <section id={f.id} className={`${ground} lg:scroll-mt-4`}>
       <div className={`mx-auto grid max-w-[1120px] items-end gap-x-12 px-4 pb-16 sm:px-6 lg:pb-20 ${flip ? 'lg:grid-cols-[8fr_5fr]' : 'lg:grid-cols-[5fr_8fr]'}`}>
         <div className={`flex min-w-0 flex-col ${flip ? '' : 'lg:order-last'}`}>
           <div data-reveal className="sign">
@@ -30,12 +31,12 @@ export default function FeatureIntro({ feature: f, flip = false }: { feature: Fe
             {f.cards.map((c) => (
               <li key={c.title}>
                 <a href={c.href} className="entry-card">
-                  <span className="entry-card-pic" style={{ backgroundColor: f.background }}><img src={c.image} alt="" loading="lazy" /></span>
+                  <span className={`entry-card-pic ${ground}`}><img src={c.image} alt="" loading="lazy" /></span>
                   <span className="flex flex-1 flex-col leading-snug">
                     <span className="text-[15px]">{c.sub}</span>
                     <span className="text-[21px]">{c.title}</span>
                   </span>
-                  <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="#bad151" /><path d="m10.5 7.5 6 5.5-6 5.5" fill="none" stroke="#3d6529" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                  <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="#3f7d3a" /><path d="m10.5 7.5 6 5.5-6 5.5" fill="none" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
                 </a>
               </li>
             ))}

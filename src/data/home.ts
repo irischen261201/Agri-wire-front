@@ -20,8 +20,6 @@ export const regions: Region[] = [
   { id: 'import', name: '進口', detail: '關務署進口月報', x: 140, y: 1270 },
 ]
 
-export type Tone = 'green' | 'yellow' | 'orange' | 'blue'
-
 export interface Crop {
   id: string
   name: string
@@ -30,19 +28,18 @@ export interface Crop {
   regions: RegionId[]
   track: string
   note?: string
-  tone: Tone
   /** 單品插畫（A11–A17） */
   image: string
 }
 
 export const crops: Crop[] = [
-  { id: 'cabbage', name: '甘藍', origin: '宜蘭大同・南投仁愛・雲林', regions: ['yilan', 'nantou', 'yunlin'], track: '供苗、行情、採收期', tone: 'green', image: './assets/illust/crop-cabbage.webp' },
-  { id: 'napa', name: '大白菜', origin: '彰化溪州', regions: ['changhua'], track: '供苗、行情、進口月報', tone: 'green', image: './assets/illust/crop-napa.webp' },
-  { id: 'cauliflower', name: '花椰菜', origin: '彰化埔鹽', regions: ['changhua'], track: '供苗、行情', note: '指白花椰菜，不含青花菜', tone: 'yellow', image: './assets/illust/crop-cauliflower.webp' },
-  { id: 'scallion', name: '青蔥', origin: '彰化芳苑・埔鹽', regions: ['changhua'], track: '颱風事件、行情、休市', tone: 'green', image: './assets/illust/crop-scallion.webp' },
-  { id: 'orange', name: '柳橙', origin: '雲林古坑', regions: ['yunlin', 'import'], track: '行情、進口貿易', note: '年度產量面積於第二階段加入', tone: 'orange', image: './assets/illust/crop-orange.webp' },
-  { id: 'apple', name: '蘋果', origin: '進口為主', regions: ['import'], track: '進口月報、國別、行情', tone: 'orange', image: './assets/illust/crop-apple.webp' },
-  { id: 'cherry', name: '櫻桃', origin: '進口', regions: ['import'], track: '進口月報、國別、行情', tone: 'blue', image: './assets/illust/crop-cherry.webp' },
+  { id: 'cabbage', name: '甘藍', origin: '宜蘭大同・南投仁愛・雲林', regions: ['yilan', 'nantou', 'yunlin'], track: '供苗、行情、採收期', image: './assets/illust/crop-cabbage.webp' },
+  { id: 'napa', name: '大白菜', origin: '彰化溪州', regions: ['changhua'], track: '供苗、行情、進口月報', image: './assets/illust/crop-napa.webp' },
+  { id: 'cauliflower', name: '花椰菜', origin: '彰化埔鹽', regions: ['changhua'], track: '供苗、行情', note: '指白花椰菜，不含青花菜', image: './assets/illust/crop-cauliflower.webp' },
+  { id: 'scallion', name: '青蔥', origin: '彰化芳苑・埔鹽', regions: ['changhua'], track: '颱風事件、行情、休市', image: './assets/illust/crop-scallion.webp' },
+  { id: 'orange', name: '柳橙', origin: '雲林古坑', regions: ['yunlin', 'import'], track: '行情、進口貿易', note: '年度產量面積於第二階段加入', image: './assets/illust/crop-orange.webp' },
+  { id: 'apple', name: '蘋果', origin: '進口為主', regions: ['import'], track: '進口月報、國別、行情', image: './assets/illust/crop-apple.webp' },
+  { id: 'cherry', name: '櫻桃', origin: '進口', regions: ['import'], track: '進口月報、國別、行情', image: './assets/illust/crop-cherry.webp' },
 ]
 
 export interface Feature {
@@ -58,7 +55,6 @@ export interface Feature {
   note: { tag: string; text: string; image: string }
   scene: string
   sceneAlt: string
-  background: string
 }
 
 /** 功能介紹：情境插畫＋吊掛木牌＋說明＋兩張入口卡＋一句話。系統只算風險，不給建議價（SRS 非目標）。 */
@@ -76,13 +72,12 @@ export const features: Feature[] = [
       { text: '再看進價高低時各賺賠多少。' },
     ],
     cards: [
-      { href: '#quote-check', image: './assets/illust/step-2-quote.webp', sub: '填幾個數字就好', title: '檢查我的報價' },
-      { href: '#reminder', image: './assets/illust/step-1-calendar.webp', sub: '每月不漏看', title: '報價前提醒我' },
+      { href: '#quote-check', image: './assets/craft/tone-step-2-quote.webp', sub: '填幾個數字就好', title: '檢查我的報價' },
+      { href: '#reminder', image: './assets/craft/tone-step-1-calendar.webp', sub: '每月不漏看', title: '報價前提醒我' },
     ],
     note: { tag: '先說清楚', text: '報價由你自己填，系統只算風險，不提供建議價。', image: './assets/craft/sticker-step-3-margin.webp' },
     scene: './assets/craft/scene-desk.webp',
     sceneAlt: '行口工作桌插畫：蔬菜、磅秤、報價單和計算機',
-    background: '#cfeee3',
   },
   {
     id: 'why',
@@ -99,12 +94,11 @@ export const features: Feature[] = [
     ],
     cards: [
       { href: '#map', image: './assets/illust/crop-cabbage.webp', sub: '點地圖就知道', title: '七項商品產地' },
-      { href: '#news', image: './assets/illust/reason-03-typhoon.webp', sub: '預警與月報', title: '最新情報' },
+      { href: '#news', image: './assets/craft/tone-reason-03-typhoon.webp', sub: '預警與月報', title: '最新情報' },
     ],
     note: { tag: '我們做的事', text: '把散在各處的官方產銷資料，整理成提前一個月報價時用得上的情報。', image: './assets/craft/sticker-magnifier.webp' },
     scene: './assets/craft/scene-lab.webp',
     sceneAlt: '觀察桌插畫：氣象測站、菜苗、放大鏡，牆上掛著颱風和貨輪的畫',
-    background: '#f9efc3',
   },
 ]
 
@@ -115,7 +109,6 @@ export interface NewsItem {
 
 export interface NewsCategory {
   name: string
-  tone: Tone
   featured: string
   items: NewsItem[]
 }
@@ -124,7 +117,6 @@ export interface NewsCategory {
 export const newsCategories: NewsCategory[] = [
   {
     name: '行情預警',
-    tone: 'orange',
     featured: '[示意] 甘藍到貨量連續一週高於近三年同期',
     items: [
       { date: '[日期]', title: '[示意] 青蔥休市前後到貨變化' },
@@ -133,7 +125,6 @@ export const newsCategories: NewsCategory[] = [
   },
   {
     name: '供苗與 30 日展望',
-    tone: 'green',
     featured: '[示意] 本月甘藍供苗株數與去年同期比較',
     items: [
       { date: '[日期]', title: '[示意] 花椰菜供苗月報更新' },
@@ -142,7 +133,6 @@ export const newsCategories: NewsCategory[] = [
   },
   {
     name: '颱風事件',
-    tone: 'blue',
     featured: '[示意] 過去颱風事件後青蔥量價回顧',
     items: [
       { date: '[日期]', title: '[示意] 產區測站雨量與陣風紀錄' },
@@ -151,7 +141,6 @@ export const newsCategories: NewsCategory[] = [
   },
   {
     name: '進口貿易',
-    tone: 'yellow',
     featured: '[示意] 蘋果進口量按國別月報',
     items: [
       { date: '[日期]', title: '[示意] 櫻桃進口季節開始' },
@@ -171,10 +160,10 @@ export const links = {
   faq: '#faq',
 }
 
-/** 頁面下方黃色卡裡的延伸連結。 */
+/** 頁面下方車縫卡裡的延伸連結。 */
 export const sideBanners = [
   { title: '加入 LINE 官方帳號', sub: '核准後的預警才會推播', image: './assets/web/leaf-green.webp', href: '#line' },
-  { title: '資料來源與更新狀態', sub: '農業部・氣象署・關務署', image: './assets/illust/reason-05-magnifier.webp', href: '#sources' },
-  { title: '颱風事件回顧', sub: '只收已核准、有陸警的事件', image: './assets/illust/reason-03-typhoon.webp', href: '#news' },
-  { title: '進口貿易月報', sub: '大白菜・柳橙・蘋果・櫻桃', image: './assets/illust/reason-04-ship.webp', href: '#news' },
+  { title: '資料來源與更新狀態', sub: '農業部・氣象署・關務署', image: './assets/craft/tone-reason-05-magnifier.webp', href: '#sources' },
+  { title: '颱風事件回顧', sub: '只收已核准、有陸警的事件', image: './assets/craft/tone-reason-03-typhoon.webp', href: '#news' },
+  { title: '進口貿易月報', sub: '大白菜・柳橙・蘋果・櫻桃', image: './assets/craft/tone-reason-04-ship.webp', href: '#news' },
 ]

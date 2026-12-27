@@ -3,10 +3,10 @@ import { links } from '../data/home'
 import Logo from './Logo'
 
 const nav = [
-  { href: '#quote', label: '報價試算', sub: '怎麼用', icon: './assets/illust/step-2-quote.webp' },
-  { href: '#why', label: '看得懂', sub: '的理由', icon: './assets/illust/reason-05-magnifier.webp' },
+  { href: '#quote', label: '報價試算', sub: '怎麼用', icon: './assets/craft/tone-step-2-quote.webp' },
+  { href: '#why', label: '看得懂', sub: '的理由', icon: './assets/craft/tone-reason-05-magnifier.webp' },
   { href: '#map', label: '七項商品', sub: '產地', icon: './assets/illust/crop-cabbage.webp' },
-  { href: '#news', label: '最新情報', sub: '預警與月報', icon: './assets/illust/reason-03-typhoon.webp' },
+  { href: '#news', label: '最新情報', sub: '預警與月報', icon: './assets/craft/tone-reason-03-typhoon.webp' },
 ]
 
 /** 綠布車縫選單列：虛線分隔，每項右側放小插畫。 */

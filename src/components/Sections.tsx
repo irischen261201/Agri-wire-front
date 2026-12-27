@@ -17,7 +17,7 @@ export function BottomPair() {
             <ul className="mt-2 flex flex-col">
               {newsCategories.map((k) => (
                 <li key={k.name} className="dotted-row flex items-center gap-4 py-3">
-                  <CropBadge name={k.name} tone={k.tone} size={48} />
+                  <CropBadge name={k.name} size={48} />
                   <div>
                     <p className="text-[15px] text-forest">{k.name}</p>
                     <a href={links.allNews} className="text-[17px] text-ink hover:underline">{k.featured}</a>
@@ -53,17 +53,17 @@ export function BottomPair() {
   )
 }
 
-/** 延伸連結：亮綠布底上的黃色車縫卡（原本右側欄的橫幅）。 */
+/** 延伸連結：淺綠布底上的米白車縫卡（原本右側欄的橫幅）。 */
 export function MoreLinks() {
   return (
-    <section className="linen-field pt-28 pb-20">
+    <section className="linen-leaf pt-28 pb-20">
       <div className={wrap}>
         <div className="patch px-5 pb-10 sm:px-10">
           <div className="relative -top-6"><Ribbon>還可以看這些</Ribbon></div>
           <ul className="mt-4 grid gap-5 sm:grid-cols-2">
             {sideBanners.map((b) => (
               <li key={b.title}>
-                <a href={b.href} className="flex h-full items-center gap-4 border-4 border-white bg-[#eef4df] px-4 py-3 shadow-[4px_4px_0_#d9b93f] transition hover:translate-x-[3px] hover:translate-y-[3px] hover:shadow-[1px_1px_0_#d9b93f]">
+                <a href={b.href} className="flex h-full items-center gap-4 bg-[#fffefa] px-4 py-3 shadow-[4px_4px_0_rgb(48_90_60/0.16)] transition hover:translate-x-[3px] hover:translate-y-[3px] hover:shadow-[1px_1px_0_rgb(48_90_60/0.16)]">
                   <img src={b.image} alt="" className="h-14 w-16 shrink-0 object-contain" />
                   <span className="flex flex-col">
                     <span className="text-[19px] text-forest">{b.title}</span>
