@@ -1,5 +1,11 @@
 import type { ForecastWeek } from './quote'
 
+/** 批發行情的方向；看不出來就是 unknown */
+export type Trend = 'up' | 'down' | 'unknown'
+
+/** 差不到 5% 就當成沒有方向 */
+export const trendOf = (change: number): Trend => (Math.abs(change) < 0.05 ? 'unknown' : change > 0 ? 'up' : 'down')
+
 /** 白話說明的一列：先講結論，fact 是佐證的數字 */
 export interface Plain {
   label: string
@@ -21,7 +27,7 @@ export function outlook(name: string, last: { weekEnd: string; price: number }, 
   const up = change > 0
   const [month, date] = [+last.weekEnd.slice(5, 7), +last.weekEnd.slice(8)]
   const now = `${month} 月${date < 11 ? '初' : date < 21 ? '中' : '底'}`
-  const flat = size < 0.05
+  const flat = trendOf(change) === 'unknown'
   const peak = weeks.reduce((a, b) => (b.high > a.high ? b : a))
   const errors = weeks.map((w) => w.error)
   const [least, most] = [Math.min(...errors), Math.max(...errors)]

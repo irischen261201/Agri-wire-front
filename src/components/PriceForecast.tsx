@@ -1,6 +1,7 @@
 import { dataEnd, upcoming, type ForecastWeek } from '../data/quote'
-import { outlook } from '../data/outlook'
+import { outlook, trendOf } from '../data/outlook'
 import { PlainList } from './Parts'
+import { SignalTag } from './Signal'
 import ForecastChart from './ForecastChart'
 
 const day = (iso: string) => iso.slice(5).replace('-', '/').replace(/^0/, '')
@@ -31,6 +32,7 @@ export default function PriceForecast({ name, history, forecast, now, source = '
     <details open className="mt-4 rounded-2xl border border-ink/10 bg-white">
       <summary className="cursor-pointer px-5 py-4 text-[16px] font-bold">
         未來 {weeks.length} 週價格趨勢與預測範圍<span className="ml-2 text-[13px] font-normal text-ink-soft">僅供參考</span>
+        <span className="ml-2"><SignalTag trend={trendOf(weeks[weeks.length - 1].price / last.price - 1)} label={{ up: '推估往上', down: '推估往下', unknown: '推估差不多' }[trendOf(weeks[weeks.length - 1].price / last.price - 1)]} /></span>
       </summary>
       <div className="px-5 pb-5">
         <PlainList items={outlook(name, last, weeks)} />

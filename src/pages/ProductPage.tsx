@@ -1,9 +1,10 @@
 import { useState } from 'react'
 import Chart from '../components/Chart'
 import { Card, Loading, NeedLogin, Page, Source, Tabs } from '../components/Parts'
+import { SignalLight } from '../components/Signal'
 import PriceForecast from '../components/PriceForecast'
 import { int, slash, slugList, slugs, useApi, type Slug, type WeekPrice } from '../data/api'
-import type { ForecastWeek } from '../data/quote'
+import { signalOf, type ForecastWeek } from '../data/quote'
 
 // 三色在白底上通過色盲與對比檢查，順序不要換
 const COLORS = ['#3a6b2a', '#d07a3e', '#3f7fbf']
@@ -384,6 +385,10 @@ export default function ProductPage({ slug }: { slug: Slug }) {
             </a>
           ))}
         </nav>
+        <section aria-label="AI 判讀" className="mt-4 rounded-2xl border-2 border-field bg-white p-4">
+          <SignalLight {...signalOf(slug)} />
+          <p className="mt-2 text-[12px] text-ink-soft">AI 判讀，尚未經人工審核。紅色上升線偏漲，綠色下降線偏跌，灰色看不出方向。<a href="#quote-check" className="text-forest underline">到報價檢查看完整判讀</a></p>
+        </section>
         <Tabs label="看哪一種資料" items={[...tabs]} value={tab} onChange={setTab} />
         <div className="mt-4"><View key={slug} slug={slug} /></div>
       </Page>
