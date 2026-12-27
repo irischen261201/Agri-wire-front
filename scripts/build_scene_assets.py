@@ -1,8 +1,11 @@
-"""畫首頁功能介紹區的木牌零件與兩張情境插畫，輸出到 public/assets/craft/。
+"""畫首頁功能介紹區的木牌零件與兩張情境插畫，輸出到 public/assets/craft/，
+物件位置與出現順序寫到 src/data/scenes.json。
 
 道具（桌子、層板、木箱、磅秤、紙張）由程式畫，蔬果與儀器用 public/assets/ 的自有插畫。
 用法：python scripts/build_scene_assets.py
 """
+import json
+
 import numpy as np
 from PIL import Image
 
@@ -119,45 +122,65 @@ def scale(im, x, y):
     dot(im, x + 40, y - 27, 2.8, (196, 83, 44), 271)
 
 
+class Scene:
+    """一張情境插畫：每個物件各存一張圖，網頁才能依序讓它們出現。加入的先後就是上下層順序。"""
+
+    def __init__(self, name):
+        self.name, self.parts = name, []
+
+    def add(self, part, motion, order, draw):
+        """motion：rise 牆上的東西、drop 放到桌上或架上的東西、fade 影子。order：第幾個出現。"""
+        im = Image.new('RGBA', (W, H))
+        draw(im)
+        x0, y0, x1, y1 = im.getchannel('A').point(lambda v: 255 if v > 2 else 0).getbbox()
+        file = f'scene-{self.name}-{part}.webp'
+        save(im.crop((x0, y0, x1, y1)), file, 84)
+        pct = lambda v, full: round(v * 100 / full, 3)
+        self.parts.append({'src': f'./assets/craft/{file}', 'motion': motion, 'order': order, 'w': x1 - x0, 'h': y1 - y0,
+                           'left': pct(x0, W), 'top': pct(y0, H), 'width': pct(x1 - x0, W)})
+
+
 def desk():
     """行口的工作桌。"""
-    im = Image.new('RGBA', (W, H))
-    chart(im, 34, 66)
-    note(im, 168, 158, (248, 240, 220), 280)
-    note(im, 198, 178, (255, 254, 246), 290)
-    for y, names in ((112, ('cabbage', 'napa')), (204, ('orange', 'cherry'))):
-        shelf(im, 248, 398, y, 300 + y)
+    s = Scene('desk')
+    s.add('chart', 'rise', 0, lambda im: chart(im, 34, 66))
+    s.add('note-1', 'rise', 1, lambda im: note(im, 168, 158, (248, 240, 220), 280))
+    s.add('note-2', 'rise', 2, lambda im: note(im, 198, 178, (255, 254, 246), 290))
+    for k, (y, names) in enumerate(((112, ('cabbage', 'napa')), (204, ('orange', 'cherry')))):
+        s.add(f'shelf-{k + 1}', 'rise', 3 + k, lambda im: shelf(im, 248, 398, y, 300 + y))
         for i, n in enumerate(names):
-            pic(im, f'illust/crop-{n}.webp', 258 + i * 68, y + 2, 60)
-    floor(im, 40, 390, 516, (150, 178, 128))
-    table(im, 352, 320, 516)
-    pic(im, 'web/harvest.webp', 42, 356, 142)
-    scale(im, 192, 352)
-    pic(im, 'craft/tone-step-2-quote.webp', 286, 355, 94)
-    pic(im, 'illust/crop-cauliflower.webp', 142, 462, 62)
-    pic(im, 'illust/crop-scallion.webp', 206, 462, 66)
-    crate(im, 132, 448, 284, 514, 340)
-    save(im, 'scene-desk.webp', 84)
+            s.add(n, 'drop', 5 + 2 * k + i, lambda im: pic(im, f'illust/crop-{n}.webp', 258 + i * 68, y + 2, 60))
+    s.add('floor', 'fade', 9, lambda im: floor(im, 40, 390, 516, (150, 178, 128)))
+    s.add('table', 'drop', 9, lambda im: table(im, 352, 320, 516))
+    s.add('harvest', 'drop', 13, lambda im: pic(im, 'web/harvest.webp', 42, 356, 142))
+    s.add('scale', 'drop', 14, lambda im: scale(im, 192, 352))
+    s.add('quote', 'drop', 15, lambda im: pic(im, 'craft/tone-step-2-quote.webp', 286, 355, 94))
+    s.add('cauliflower', 'drop', 11, lambda im: pic(im, 'illust/crop-cauliflower.webp', 142, 462, 62))
+    s.add('scallion', 'drop', 12, lambda im: pic(im, 'illust/crop-scallion.webp', 206, 462, 66))
+    s.add('crate', 'drop', 10, lambda im: crate(im, 132, 448, 284, 514, 340))
+    return s
 
 
 def lab():
     """看上游、產地、事件、進口、出處的觀察桌。"""
-    im = Image.new('RGBA', (W, H))
-    frame(im, 30, 52, 196, 178, 400)
-    pic(im, 'craft/tone-reason-03-typhoon.webp', 48, 162, 130, 0)
-    frame(im, 226, 84, 392, 206, 410)
-    pic(im, 'craft/tone-reason-04-ship.webp', 246, 190, 126, 0)
-    note(im, 112, 200, (248, 240, 220), 420)
-    note(im, 144, 216, (255, 254, 246), 430)
-    floor(im, 40, 390, 516, (200, 180, 140))
-    table(im, 352, 440, 516)
-    pic(im, 'craft/tone-reason-02-station.webp', 44, 355, 150)
-    pic(im, 'illust/reason-01-seedling.webp', 186, 356, 104)
-    pic(im, 'craft/tone-reason-05-magnifier.webp', 294, 355, 86)
-    pic(im, 'illust/crop-apple.webp', 146, 464, 62)
-    pic(im, 'illust/crop-orange.webp', 208, 464, 64)
-    crate(im, 132, 448, 284, 514, 460)
-    save(im, 'scene-lab.webp', 84)
+    def framed(im, box4, seed, path, x, y, width):
+        frame(im, *box4, seed)
+        pic(im, path, x, y, width, 0)
+
+    s = Scene('lab')
+    s.add('typhoon', 'rise', 0, lambda im: framed(im, (30, 52, 196, 178), 400, 'craft/tone-reason-03-typhoon.webp', 48, 162, 130))
+    s.add('ship', 'rise', 1, lambda im: framed(im, (226, 84, 392, 206), 410, 'craft/tone-reason-04-ship.webp', 246, 190, 126))
+    s.add('note-1', 'rise', 2, lambda im: note(im, 112, 200, (248, 240, 220), 420))
+    s.add('note-2', 'rise', 3, lambda im: note(im, 144, 216, (255, 254, 246), 430))
+    s.add('floor', 'fade', 4, lambda im: floor(im, 40, 390, 516, (200, 180, 140)))
+    s.add('table', 'drop', 4, lambda im: table(im, 352, 440, 516))
+    s.add('station', 'drop', 8, lambda im: pic(im, 'craft/tone-reason-02-station.webp', 44, 355, 150))
+    s.add('seedling', 'drop', 9, lambda im: pic(im, 'illust/reason-01-seedling.webp', 186, 356, 104))
+    s.add('magnifier', 'drop', 10, lambda im: pic(im, 'craft/tone-reason-05-magnifier.webp', 294, 355, 86))
+    s.add('apple', 'drop', 6, lambda im: pic(im, 'illust/crop-apple.webp', 146, 464, 62))
+    s.add('orange', 'drop', 7, lambda im: pic(im, 'illust/crop-orange.webp', 208, 464, 64))
+    s.add('crate', 'drop', 5, lambda im: crate(im, 132, 448, 284, 514, 460))
+    return s
 
 
 def sign():
@@ -181,5 +204,8 @@ if __name__ == '__main__':
     from concurrent.futures import ProcessPoolExecutor
 
     with ProcessPoolExecutor(3) as pool:
-        for done in [pool.submit(job) for job in (desk, lab, sign)]:
-            done.result()
+        scenes, tab = [pool.submit(job) for job in (desk, lab)], pool.submit(sign)
+        tab.result()
+        data = {r.name: r.parts for r in (f.result() for f in scenes)}
+    out = ROOT.parent.parent / 'src/data/scenes.json'
+    out.write_text(json.dumps(data, indent=1) + '\n')

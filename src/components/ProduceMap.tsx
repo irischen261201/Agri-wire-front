@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { crops, regions, type RegionId } from '../data/home'
 import { countyShapes, mapSize } from '../data/taiwanMap'
 import CropBadge from './CropBadge'
-import { Ribbon } from './Craft'
+import { Ribbon, after } from './Craft'
 
 export default function ProduceMap() {
   const [region, setRegion] = useState<RegionId | null>(null)
@@ -64,10 +64,10 @@ export default function ProduceMap() {
 
           {/* 商品卡 */}
           <ul className="grid gap-4 sm:grid-cols-2">
-            {crops.map((c) => {
+            {crops.map((c, i) => {
               const dim = region !== null && !c.regions.includes(region)
               return (
-                <li key={c.id}>
+                <li key={c.id} data-reveal>
                   <a
                     href={`/login?next=/dashboard/${c.id}`}
                     onMouseEnter={() => setHoverCrop(c.id)}
@@ -79,8 +79,8 @@ export default function ProduceMap() {
                     }`}
                   >
                     <div className="flex items-center gap-3">
-                      <CropBadge name={c.name} image={c.image} size={64} />
-                      <div className="flex flex-col">
+                      <span className="drop flex" style={after((i % 2) * 0.1)}><CropBadge name={c.name} image={c.image} size={64} /></span>
+                      <div className="wipe flex flex-col" style={after(0.2 + (i % 2) * 0.1)}>
                         <span className="text-[21px] text-forest">{c.name}</span>
                         <span className="text-[15px] text-ink-soft [word-break:keep-all]">{c.origin}</span>
                       </div>

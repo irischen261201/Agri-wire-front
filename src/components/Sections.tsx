@@ -1,5 +1,5 @@
 import { links, newsCategories, sideBanners } from '../data/home'
-import { Ribbon } from './Craft'
+import { Ribbon, after } from './Craft'
 import CropBadge from './CropBadge'
 import Logo from './Logo'
 
@@ -11,14 +11,14 @@ export function BottomPair() {
     <section className="linen pt-20">
       <div className={`${wrap} grid gap-x-12 gap-y-14 lg:grid-cols-2`}>
         <div className="flex flex-col gap-14 lg:order-2 lg:pb-20">
-          <div id="news" className="note scroll-mt-32">
-            <h3>最新情報</h3>
+          <div id="news" data-reveal className="note scroll-mt-32">
+            <h3 className="wipe">最新情報</h3>
             <p className="text-[15px] text-ink-soft">版面示意：情報卡 API 上線後顯示真實內容與來源</p>
             <ul className="mt-2 flex flex-col">
-              {newsCategories.map((k) => (
+              {newsCategories.map((k, i) => (
                 <li key={k.name} className="dotted-row flex items-center gap-4 py-3">
                   <CropBadge name={k.name} size={48} />
-                  <div>
+                  <div className="wipe" style={after(0.4 + i * 0.1)}>
                     <p className="text-[15px] text-forest">{k.name}</p>
                     <a href={links.allNews} className="text-[17px] text-ink hover:underline">{k.featured}</a>
                   </div>
@@ -27,9 +27,9 @@ export function BottomPair() {
             </ul>
           </div>
 
-          <div id="contact" className="note scroll-mt-32">
-            <h3>我們可以幫忙</h3>
-            <p className="text-[21px] leading-[1.8] text-forest">
+          <div id="contact" data-reveal className="note scroll-mt-32">
+            <h3 className="wipe">我們可以幫忙</h3>
+            <p style={after(0.4)} className="wipe wipe-slow text-[21px] leading-[1.8] text-forest">
               我們提供官方可信任消息，
               <br />
               你喊價！你報價！
@@ -43,8 +43,8 @@ export function BottomPair() {
           </div>
         </div>
 
-        <div className="relative z-10 mx-auto -mb-9 w-full max-w-[340px] self-end sm:max-w-[420px] lg:max-w-none">
-          <img src="./assets/craft/farmer.webp" alt="農民在田裡採收彩椒的插畫" width={800} height={885} loading="lazy" className="h-auto w-full" />
+        <div data-reveal className="relative z-10 mx-auto -mb-9 w-full max-w-[340px] self-end sm:max-w-[420px] lg:max-w-none">
+          <img src="./assets/craft/farmer.webp" alt="農民在田裡採收彩椒的插畫" width={800} height={885} loading="lazy" className="rise h-auto w-full" style={after(0.5)} />
           <img src="./assets/web/grass.webp" alt="" loading="lazy" className="absolute -bottom-7 -left-[6%] w-[58%] max-w-none" />
           <img src="./assets/web/grass.webp" alt="" loading="lazy" className="absolute -right-[6%] -bottom-7 w-[58%] max-w-none -scale-x-100" />
         </div>
@@ -60,12 +60,12 @@ export function MoreLinks() {
       <div className={wrap}>
         <div className="patch px-5 pb-10 sm:px-10">
           <div className="relative -top-6"><Ribbon>還可以看這些</Ribbon></div>
-          <ul className="mt-4 grid gap-5 sm:grid-cols-2">
-            {sideBanners.map((b) => (
+          <ul data-reveal className="mt-4 grid gap-5 sm:grid-cols-2">
+            {sideBanners.map((b, i) => (
               <li key={b.title}>
                 <a href={b.href} className="flex h-full items-center gap-4 bg-[#fffefa] px-4 py-3 shadow-[4px_4px_0_rgb(48_90_60/0.16)] transition hover:translate-x-[3px] hover:translate-y-[3px] hover:shadow-[1px_1px_0_rgb(48_90_60/0.16)]">
                   <img src={b.image} alt="" className="h-14 w-16 shrink-0 object-contain" />
-                  <span className="flex flex-col">
+                  <span className="wipe flex flex-col" style={after(0.2 + i * 0.1)}>
                     <span className="text-[19px] text-forest">{b.title}</span>
                     <span className="text-[15px] text-ink-soft">{b.sub}</span>
                   </span>

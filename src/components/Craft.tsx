@@ -2,23 +2,30 @@ import { useEffect, type CSSProperties, type ReactNode } from 'react'
 
 /** 手作風元件：緞帶標題、標籤按鈕。樣式在 src/craft.css。 */
 
-/** 捲到畫面內時加上 data-in，讓帶 data-reveal 的元素播放一次進場動畫。 */
+/**
+ * 捲到畫面內時加上 data-in，讓帶 data-reveal 的元素播放一次進場動畫。
+ * data-reveal="0.4" 表示露出四成才開始；裡面的圖片都讀到才播，免得空著出現。
+ */
 export function useReveal() {
   useEffect(() => {
     const seen = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
-          if (!e.isIntersecting) continue
-          e.target.setAttribute('data-in', '')
-          seen.unobserve(e.target)
+          const el = e.target as HTMLElement
+          if (!e.isIntersecting || e.intersectionRatio < Number(el.dataset.reveal)) continue
+          seen.unobserve(el)
+          Promise.allSettled([...el.querySelectorAll('img')].map((img) => img.decode())).then(() => el.setAttribute('data-in', ''))
         }
       },
-      { rootMargin: '0px 0px -12% 0px' },
+      { rootMargin: '0px 0px -12% 0px', threshold: [0, 0.4] },
     )
     document.querySelectorAll('[data-reveal]').forEach((el) => seen.observe(el))
     return () => seen.disconnect()
   }, [])
 }
+
+/** 進場動畫的延遲秒數，搭配 rise、drop、fade、wipe（見 craft.css）。 */
+export const after = (seconds: number) => ({ '--d': `${seconds.toFixed(1)}s` }) as CSSProperties
 
 const asset = (name: string) => `url("${new URL(`./assets/craft/${name}`, document.baseURI).href}")`
 
