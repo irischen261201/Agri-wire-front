@@ -128,5 +128,6 @@ export const sideBanners = [
 export const newsImages: Partial<Record<string, string>> = {
   行情變化: './assets/illust/news-price.webp',
   供苗展望: './assets/illust/news-seedling.webp',
+  颱風消息: './assets/illust/news-typhoon.webp',
   進口月報: './assets/illust/news-import.webp',
 }
