@@ -17,7 +17,7 @@ export default function Header() {
     <header className="felt stitch-bar sticky top-0 z-40 text-white">
       <div className="mx-auto flex h-[68px] max-w-[1120px] items-stretch px-4 lg:h-[96px]">
         <a href="#top" className="flex items-center pr-5" aria-label="回到首頁頂端">
-          <Logo inverse className="mb-2 w-[92px] lg:w-[122px]" />
+          <Logo inverse className="mb-1.5 w-[104px] lg:w-[150px]" />
         </a>
 
         <nav aria-label="主選單" className="hidden flex-1 items-stretch lg:flex">
