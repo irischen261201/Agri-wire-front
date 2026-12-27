@@ -39,17 +39,19 @@ function News() {
   )
 }
 
-/** 最新情報＋我們可以幫忙：右邊兩張點線框，左邊農民站在下一段的綠地上採收。 */
+/** 最新情報＋我們可以幫忙：右邊是情報；左邊上方是聯絡框，農民在它下方，站在下一段的綠地上採收。 */
 export function BottomPair() {
   return (
     <section className="linen pt-20">
       <div className={`${wrap} grid gap-x-12 gap-y-14 lg:grid-cols-2`}>
-        <div className="flex flex-col gap-14 lg:order-2 lg:pb-20">
+        <div className="lg:order-2 lg:pb-20">
           <div id="news" data-reveal className="note scroll-mt-32">
             <h3 className="wipe">最新情報</h3>
             <News />
           </div>
+        </div>
 
+        <div className="flex flex-col gap-14">
           <div id="contact" data-reveal className="note scroll-mt-32">
             <h3 className="wipe">我們可以幫忙</h3>
             <p style={after(0.4)} className="wipe wipe-slow text-[21px] leading-[1.8] text-forest">
@@ -64,12 +66,12 @@ export function BottomPair() {
             </ul>
             <p className="mt-2 text-[16px] text-ink-soft">想試用、想加入 UAT，或對資料有疑問，都歡迎來信。</p>
           </div>
-        </div>
 
-        <div data-reveal className="relative z-10 mx-auto -mb-9 w-full max-w-[340px] self-end sm:max-w-[420px] lg:max-w-none">
-          <img src="./assets/craft/farmer.webp" alt="農民在田裡採收彩椒的插畫" width={800} height={885} loading="lazy" className="rise h-auto w-full" style={after(0.5)} />
-          <img src="./assets/web/grass.webp" alt="" loading="lazy" className="absolute -bottom-7 -left-[6%] w-[58%] max-w-none" />
-          <img src="./assets/web/grass.webp" alt="" loading="lazy" className="absolute -right-[6%] -bottom-7 w-[58%] max-w-none -scale-x-100" />
+          <div data-reveal className="relative z-10 mx-auto mt-auto -mb-9 w-full max-w-[340px] sm:max-w-[420px] lg:max-w-none">
+            <img src="./assets/craft/farmer.webp" alt="農民在田裡採收彩椒的插畫" width={800} height={885} loading="lazy" className="rise h-auto w-full" style={after(0.5)} />
+            <img src="./assets/web/grass.webp" alt="" loading="lazy" className="absolute -bottom-7 -left-[6%] w-[58%] max-w-none" />
+            <img src="./assets/web/grass.webp" alt="" loading="lazy" className="absolute -right-[6%] -bottom-7 w-[58%] max-w-none -scale-x-100" />
+          </div>
         </div>
       </div>
     </section>
