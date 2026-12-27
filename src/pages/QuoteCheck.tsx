@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import AppHeader from '../components/AppHeader'
 import FloatingTool from '../components/FloatingTool'
 import InstallApp from '../components/InstallApp'
+import { PlainList } from '../components/Parts'
 import PriceForecast from '../components/PriceForecast'
 import WidgetCard from '../components/WidgetCard'
 import { isNative } from '../data/native'
@@ -280,14 +281,7 @@ export default function QuoteCheck() {
             <h2 className="font-serif text-[22px] font-bold">{product.name}交貨前要注意什麼</h2>
             <div className="mt-3 rounded-2xl border-2 border-field bg-white p-5">
               <p className="text-[13px] font-bold text-forest">AI 判讀</p>
-              <ul className="mt-2 flex flex-col gap-2">
-                {product.aiReading.map((a) => (
-                  <li key={a.label} className="grid grid-cols-[4.5rem_minmax(0,1fr)] text-[16px] leading-relaxed">
-                    <b>{a.label}</b>
-                    <span>{a.text}</span>
-                  </li>
-                ))}
-              </ul>
+              <PlainList items={product.aiReading} />
               <p className="mt-2 text-[12px] text-ink-soft">
                 Claude 於 {slash(product.readingDate)} 依下列官方資料撰寫，尚未經人工審核。上面的賠賺試算不使用這段文字。
               </p>
@@ -301,8 +295,9 @@ export default function QuoteCheck() {
                       <b className="text-[16px]">{f.title}</b>
                       <span className={`rounded-full px-2 py-0.5 text-[12px] font-medium ${effects[f.effect].cls}`}>{effects[f.effect].label}</span>
                     </p>
-                    <p className="mt-1 text-[15px]">{f.fact}</p>
-                    <p className="mt-0.5 text-[13px] text-ink-soft">{f.note}。來源：{f.source}</p>
+                    <p className="mt-1 text-[16px]">{f.plain}</p>
+                    <p className="mt-0.5 text-[14px] text-ink-soft">{f.fact}。{f.note}。</p>
+                    <p className="mt-0.5 text-[12px] text-ink-soft">來源：{f.source}</p>
                   </div>
                 </li>
               ))}

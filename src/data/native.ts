@@ -3,6 +3,7 @@ import { App } from '@capacitor/app'
 import { Capacitor, registerPlugin } from '@capacitor/core'
 import { LocalNotifications } from '@capacitor/local-notifications'
 import { allReadIds, approvedIds, getReminder, read, usedProducts, write } from './notices'
+import { finishGoogle } from './session'
 import { planNotifications, widgetTimeline, type Planned } from './plan'
 
 export const isNative = Capacitor.isNativePlatform()
@@ -83,6 +84,10 @@ export function syncNative(ask = false) {
 /** 從小工具、圖示選單（agriwire://notices）或通知打開時，換到指定畫面 */
 export function onNativeOpen(go: (hash: string) => void) {
   const open = (url?: string) => {
+    if (url?.startsWith('agriwire://login')) {
+      void finishGoogle(url).then((hash) => { if (hash) go(hash) })
+      return
+    }
     const page = url?.replace(/^agriwire:\/\//, '').replace(/\/$/, '')
     if (page && PAGES.includes(page)) go(`#${page}`)
   }
