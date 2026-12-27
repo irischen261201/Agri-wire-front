@@ -1,6 +1,6 @@
 {
   "appId": "tw.agriwire.quote",
-  "appName": "報價檢查",
+  "appName": "蔬菜小道",
   "webDir": "dist",
   "plugins": {
     "LocalNotifications": {

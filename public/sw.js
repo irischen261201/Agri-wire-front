@@ -42,10 +42,10 @@ self.addEventListener('push', (event) => {
   }
   event.waitUntil(
     self.registration
-      .showNotification(message.title ?? '報價前檢查', {
+      .showNotification(message.title ?? '蔬菜小道', {
         body: message.body ?? '有新的風險消息',
         tag: message.id,
-        icon: './icons/icon-192.png',
+        icon: './icons/logo-192.png',
       })
       .then(syncBadge),
   )

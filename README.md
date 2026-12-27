@@ -1,4 +1,4 @@
-# 蔬果小道 Agri-Wire 前端
+# 蔬菜小道 Agri-Wire 前端
 
 技術棧：React + TypeScript、Vite、Tailwind CSS v4（依 SRS）。
 
@@ -11,6 +11,7 @@ npm run build    # 型別檢查＋打包到 dist/
 ## 目前內容
 
 - 首頁（對外介紹頁）：2026-12-27 改版為手作風單欄版面（版面與動態參考日本豆苗介紹頁，程式、插畫與文字都是自己的）。綠布車縫選單列、水彩首屏與木框看板、兩段功能介紹（物件依序出現的情境插畫＋吊掛木牌＋入口卡，內容在 `src/data/home.ts` 的 `features`）、七項商品產地（產區互動）、最新情報與聯絡、延伸連結。樣式在 `src/craft.css`，布料、緞帶、木框與貼紙圖由 `scripts/build_tone_assets.py`（插畫調色）、`scripts/build_craft_assets.py`、`scripts/build_scene_assets.py` 依序產生到 `public/assets/craft/`（`hero-fields.webp`、`taiwan-map.webp`、`farmer.webp` 例外，由使用者提供的插畫壓縮而來；換圖時要換檔名，否則看過的人會先看到快取裡的舊圖；地圖的縣市範圍在 `src/data/taiwanMap.ts`），共用元件在 `src/components/Craft.tsx`，只用於首頁。字體為 Google Fonts 的 Huninn（粉圓）。
+- App 名稱是「蔬菜小道」，圖示、網頁圖示與啟動畫面取自 Logo 的圖案，由 `python scripts/build_app_icons.py`（需要 numpy、Pillow、scipy）從 `public/assets/brand/logo-original.png` 產生。
 - 報價風險檢查（`#quote-check`）：選商品、交貨時間、填報價，直接看會不會賠；下方列官方資料的風險因素與 AI 判讀，並可下載每月報價前的行事曆提醒。
   - 數字在 `src/data/risk.json`，由 `python scripts/build_risk_data.py <ETL repo 路徑>`（需要 pandas）產生。
   - AI 判讀是事先寫好的文字（`src/data/quote.ts`），不是即時呼叫；更新資料時要一起重寫並更新 `aiReadingDate`。

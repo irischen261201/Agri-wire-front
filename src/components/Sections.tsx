@@ -123,7 +123,7 @@ export function Footer() {
             ))}
           </nav>
           <p className="text-[15px] leading-relaxed">資料來源：農業部、農糧署、交通部中央氣象署、財政部關務署、臺北市政府等政府開放資料。</p>
-          <p className="text-[14px]">© 蔬果小道 Agri-Wire</p>
+          <p className="text-[14px]">© 蔬菜小道 Agri-Wire</p>
         </div>
         <Logo inverse className="w-40 shrink-0" />
       </div>
