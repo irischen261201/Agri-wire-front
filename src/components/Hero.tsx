@@ -39,7 +39,7 @@ export default function Hero() {
             {crops.map((c, i) => (
               <li key={c.id} className={`crop-pop w-[24%] sm:w-[13%] ${i > 3 ? 'hidden sm:block' : ''}`} style={{ animationDelay: `${0.5 + i * 0.3}s` }}>
                 <div className="crop-sway" style={{ animationDelay: `${-i * 0.7}s`, animationDuration: `${2.4 + (i % 3) * 0.4}s` }}>
-                  <img src={`./assets/craft/sticker-crop-${c.id}.webp`} alt={c.name} width={268} height={268} className="h-auto w-full" />
+                  <img src={c.sticker} alt={c.name} width={268} height={268} className="h-auto w-full" />
                 </div>
               </li>
             ))}
