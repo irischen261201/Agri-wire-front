@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { links } from '../data/home'
+import { useSession } from '../data/session'
 import Logo from './Logo'
 
 const nav = [
@@ -12,6 +13,7 @@ const nav = [
 /** 綠布車縫選單列：虛線分隔，每項右側放小插畫。 */
 export default function Header() {
   const [open, setOpen] = useState(false)
+  const session = useSession()
 
   return (
     <header className="felt stitch-bar sticky top-0 z-40 text-white">
@@ -33,7 +35,7 @@ export default function Header() {
         </nav>
 
         <div className="stitch-item ml-auto flex items-center gap-2 pl-4 lg:ml-0 lg:pl-5">
-          <a href={links.login} className="inline-flex min-h-11 items-center px-1 text-[16px] underline-offset-4 hover:underline">登入平台</a>
+          <a href={session ? links.dashboard : links.login} className="inline-flex min-h-11 items-center px-1 text-[16px] underline-offset-4 hover:underline">{session ? '商品儀表板' : '登入平台'}</a>
           <button
             type="button"
             className="inline-flex h-11 w-11 items-center justify-center rounded-full hover:bg-white/15 lg:hidden"

@@ -125,8 +125,8 @@ const local = (iso: string) => new Date(`${iso}T00:00:00`)
 export const openPeriods = (now: Date) => periods.filter((p) => local(p.end).getTime() + DAY > now.getTime())
 
 /** 從本週起的 4 週參考價；資料太舊時會不足 4 週或沒有 */
-export const forecastWeeks = (pid: ProductId, now: Date) =>
-  risk[pid].forecast.filter((w) => local(w.weekEnd).getTime() + DAY > now.getTime()).slice(0, 4)
+export const upcoming = (weeks: ForecastWeek[], now: Date) =>
+  weeks.filter((w) => local(w.weekEnd).getTime() + DAY > now.getTime()).slice(0, 4)
 
 /** 從今天到交貨期中間約幾週（1–12） */
 export function weeksUntil(p: Period, now: Date) {

@@ -4,16 +4,34 @@ import './index.css'
 import App from './App'
 import Assistant from './components/Assistant'
 import { isNative, onNativeOpen } from './data/native'
+import { slugList, type Slug } from './data/api'
 import AdminPage from './pages/AdminPage'
+import DashboardPage from './pages/DashboardPage'
+import FaqPage from './pages/FaqPage'
+import ProductPage from './pages/ProductPage'
 import QuotationPage from './pages/QuotationPage'
 import QuoteCheck from './pages/QuoteCheck'
+import WorkbenchPage from './pages/WorkbenchPage'
 
 /** 用 hash 分頁，靜態主機不需要另外設定轉址。後兩個給圖示長按選單使用。 */
 const QUOTE_PAGES = ['#quote-check', '#notices', '#reminder']
 
+/** 其他獨立的頁面；都不是就顯示首頁或報價檢查 */
+function pageOf(hash: string) {
+  if (hash === '#quotation') return <QuotationPage />
+  if (hash === '#login' || hash === '#dashboard') return <DashboardPage page={hash === '#login' ? 'login' : 'dashboard'} />
+  if (hash === '#workbench') return <WorkbenchPage />
+  if (hash === '#admin') return <AdminPage />
+  if (hash === '#faq') return <FaqPage />
+  const slug = hash.startsWith('#product/') && hash.slice(9)
+  if (slug && slugList.includes(slug as Slug)) return <ProductPage key={slug} slug={slug as Slug} />
+  return null
+}
+
 function Root() {
   const [hash, setHash] = useState(location.hash)
-  const quotation = hash === '#quotation'
+  const page = pageOf(hash)
+  const alone = page !== null
   const quote = QUOTE_PAGES.includes(hash)
 
   useEffect(() => {
@@ -26,14 +44,14 @@ function Root() {
   useEffect(() => {
     const target = hash.length > 1 ? document.getElementById(hash.slice(1)) : null
     if (target) target.scrollIntoView()
-    else if (quote || quotation) scrollTo(0, 0)
-  }, [quote, quotation, hash])
+    else if (quote || alone) scrollTo(0, 0)
+  }, [quote, alone, hash])
 
   return (
     <>
-      {hash === '#admin' ? <AdminPage /> : quotation ? <QuotationPage /> : quote ? <QuoteCheck /> : <App />}
-      {/* 填報價單時收起，免得擋住欄位 */}
-      {!quotation && hash !== '#admin' && <Assistant asked={hash === '#notices'} />}
+      {page ?? (quote ? <QuoteCheck /> : <App />)}
+      {/* 小圖示會擋住表單和圖表，只放在首頁和報價檢查 */}
+      {!page && <Assistant asked={hash === '#notices'} />}
     </>
   )
 }

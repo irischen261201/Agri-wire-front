@@ -1,4 +1,4 @@
-import { dataEnd, forecastWeeks, risk, type Product } from '../data/quote'
+import { dataEnd, upcoming, type ForecastWeek } from '../data/quote'
 import ForecastChart from './ForecastChart'
 
 const day = (iso: string) => iso.slice(5).replace('-', '/').replace(/^0/, '')
@@ -9,11 +9,17 @@ const weekStart = (iso: string) => {
 }
 
 /** 價格預測只是參考，放在風險因素後面，不影響上面的賠賺試算。 */
-export default function PriceForecast({ product, now }: { product: Product; now: Date }) {
-  const weeks = forecastWeeks(product.id, now)
+export default function PriceForecast({ name, history, forecast, now, source = '' }: {
+  name: string
+  history: [string, number | null][]
+  forecast: ForecastWeek[]
+  now: Date
+  /** 國產或進口，要特別說明時才填 */
+  source?: string
+}) {
+  const weeks = upcoming(forecast, now)
   if (!weeks.length) return null
 
-  const { history, forecast } = risk[product.id]
   // 從最後一筆行情畫到最後一個要顯示的週，中間不斷線
   const ahead = forecast.slice(0, forecast.indexOf(weeks[weeks.length - 1]) + 1)
   const errors = weeks.map((w) => w.error)
@@ -26,11 +32,11 @@ export default function PriceForecast({ product, now }: { product: Product; now:
       </summary>
       <div className="px-5 pb-5">
         <p className="rounded-lg bg-sun/35 px-3 py-2 text-[14px]">
-          誤差很大：拿過去的資料測試，平均會差 {least === most ? least : `${least}% 到 ${most}`}%。請不要直接拿來報價。
+          {most > 30 ? '誤差很大：' : ''}拿過去的資料測試，平均會差 {least === most ? least : `${least}% 到 ${most}`}%。{most > 30 ? '請不要直接拿來報價。' : '只供參考，不是建議報價。'}
         </p>
-        <ForecastChart name={product.name} history={history} forecast={ahead} now={now} />
+        <ForecastChart name={name} history={history} forecast={ahead} now={now} />
         <table className="mt-4 w-full text-[15px]">
-          <caption className="sr-only">{product.name}每週批發均價預測，單位元/公斤</caption>
+          <caption className="sr-only">{name}每週批發均價預測，單位元/公斤</caption>
           <thead>
             <tr className="text-left text-[13px] text-ink-soft">
               <th className="py-1 font-medium">哪一週</th>
@@ -51,7 +57,7 @@ export default function PriceForecast({ product, now }: { product: Product; now:
           </tbody>
         </table>
         <p className="mt-3 text-[12px] leading-relaxed text-ink-soft">
-          臺北一、二市場的每週批發均價，不是你的進價。從 {dataEnd.replaceAll('-', '/')} 的最新行情出發，逐週靠向前兩年同一時期的價格。可能範圍依過去的誤差估計，10 次約有 8 次落在裡面。沒有考慮天氣、供苗和休市。
+          臺北一、二市場的每週批發均價{source}，不是你的進價。從 {dataEnd.replaceAll('-', '/')} 的最新行情出發，逐週靠向前兩年同一時期的價格。可能範圍依過去的誤差估計，10 次約有 8 次落在裡面。沒有考慮天氣、供苗和休市。
         </p>
       </div>
     </details>

@@ -47,3 +47,11 @@ npm run build    # 型別檢查＋打包到 dist/
 - `public/assets/web/` 是首頁用的壓縮版插畫（由原始 PNG 縮圖轉 WebP），原始檔保留不動。
 
 素材說明見 [README-assets.md](README-assets.md)。
+
+## 登入、儀表板和 API
+
+- 頁面：`#login`、`#dashboard`、`#product/<商品>`、`#workbench`（關注、歷史重演）、`#admin`（推播核准、颱風核准、資料狀態）、`#faq`。
+- 登入用 Supabase Auth（`src/data/session.ts`）。帳號在 Supabase 後台建立；管理者要再加進 `public.push_admins`。
+- API 是 Edge Function `supabase/functions/api`，路徑 `/functions/v1/api/v1/…`，路由都在 `handler.ts`。官方資料不用登入；`/me`、`/decision` 只回傳本人的資料；`/system`、`/admin` 只給管理者。
+- 資料表在 `agri` schema，不會被 Supabase 的自動 API 開放。資料固定到 2026-11-30，由 `load.ts` 從 ETL repo 的固定版本載入。
+- 測試 API 要有 PostgreSQL：`DATABASE_URL=… ETL_DATA=<ETL repo>/etl/data npm test`。會清空那個資料庫的 `agri` 和 `auth`，不要指到正式環境。沒設定時會略過。

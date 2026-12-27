@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
+import { useState, type KeyboardEvent, type PointerEvent } from 'react'
 import type { ForecastWeek } from '../data/quote'
+import { ticksTo, useWidth } from './Chart'
 
 const DAY = 86_400_000
 const time = (iso: string) => new Date(`${iso}T00:00:00`).getTime()
@@ -20,35 +21,28 @@ interface Point {
   high?: number
 }
 
-/** 刻度取 1、2、5 的倍數，約 4 格 */
-function ticksTo(max: number) {
-  const raw = max / 4
-  const unit = 10 ** Math.floor(Math.log10(raw))
-  const step = [1, 2, 5, 10].map((n) => n * unit).find((n) => n >= raw)!
-  return Array.from({ length: Math.ceil(max / step) + 1 }, (_, i) => i * step)
-}
-
 const path = (points: [number, number][]) => points.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join('')
 
 /** 像股價走勢圖：左邊是實際週均價，右邊是往外張開的預測範圍。 */
 export default function ForecastChart({ name, history, forecast, now }: {
   name: string
-  history: [string, number][]
+  /** 沒有交易的週是 null */
+  history: [string, number | null][]
   forecast: ForecastWeek[]
   now: Date
 }) {
-  const box = useRef<HTMLDivElement>(null)
-  const [width, setWidth] = useState(0)
+  const { box, width } = useWidth()
   const [weeks, setWeeks] = useState(26)
   const [picked, setPicked] = useState<number | null>(null)
 
-  useEffect(() => {
-    const watcher = new ResizeObserver(([e]) => setWidth(e.contentRect.width))
-    watcher.observe(box.current!)
-    return () => watcher.disconnect()
-  }, [])
-
-  const actual: Point[] = history.slice(-weeks).map(([d, price]) => ({ t: time(d), price }))
+  const actual: Point[] = history.slice(-weeks).flatMap(([d, price]) => (price === null ? [] : [{ t: time(d), price }]))
+  // 中間隔了沒有交易的週就斷開，不連過去
+  const runs: Point[][] = []
+  for (const p of actual) {
+    const run = runs[runs.length - 1]
+    if (run && p.t - run[run.length - 1].t < 10 * DAY) run.push(p)
+    else runs.push([p])
+  }
   const ahead: Point[] = forecast.map((w) => ({ t: time(w.weekEnd), price: w.price, low: w.low, high: w.high }))
   const points = [...actual, ...ahead]
   const last = actual[actual.length - 1]
@@ -127,7 +121,9 @@ export default function ForecastChart({ name, history, forecast, now }: {
 
             <path d={band} className="fill-field/40" />
             <path d={path(fan.map((p) => [x(p.t), y(p.price)]))} className="fill-none stroke-forest" strokeWidth="2" strokeDasharray="5 4" />
-            <path d={path(actual.map((p) => [x(p.t), y(p.price)]))} className="fill-none stroke-forest" strokeWidth="2" strokeLinejoin="round" />
+            {runs.map((run) => (
+              <path key={run[0].t} d={path(run.map((p) => [x(p.t), y(p.price)]))} className="fill-none stroke-forest" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
+            ))}
 
             {today > last.t && today < t1 && (
               <g>

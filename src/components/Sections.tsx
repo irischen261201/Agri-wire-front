@@ -1,9 +1,43 @@
-import { links, newsCategories, sideBanners } from '../data/home'
+import { slash, slugs, useApi, type FeedCard } from '../data/api'
+import { links, sideBanners } from '../data/home'
 import { Ribbon } from './Craft'
 import CropBadge from './CropBadge'
 import Logo from './Logo'
 
 const wrap = 'mx-auto max-w-[1120px] px-4 sm:px-6'
+
+/** 每一類放第一則，全部的情報在儀表板 */
+function News() {
+  const { reply, error, reload } = useApi<FeedCard[]>('/intelligence/feed')
+  if (error) {
+    return (
+      <p role="alert" className="text-[16px]">
+        {error.message}
+        <button type="button" onClick={reload} className="ml-2 py-2 text-forest underline">再試一次</button>
+      </p>
+    )
+  }
+  if (!reply) return <p role="status" className="min-h-[340px] text-[16px] text-ink-soft">讀取中…</p>
+  const firsts = reply.data.filter((n, i, all) => all.findIndex((m) => m.category === n.category) === i)
+  return (
+    <>
+      <p className="text-[15px] text-ink-soft">官方資料截止 {slash(reply.meta.data_end!)}</p>
+      <ul className="mt-2 flex flex-col">
+        {firsts.map((n) => (
+          <li key={n.id} className="dotted-row flex items-center gap-4 py-3">
+            <CropBadge name={n.category} size={48} image={n.product ? slugs[n.product].image : undefined} />
+            <div>
+              <p className="text-[15px] text-forest">{n.category}</p>
+              <a href={n.product ? `#product/${n.product}` : links.dashboard} className="text-[17px] text-ink hover:underline">{n.title}</a>
+              <p className="text-[13px] text-ink-soft">來源：{n.source}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <a href={links.dashboard} className="mt-2 inline-block py-2 text-[17px] text-forest underline">看全部情報</a>
+    </>
+  )
+}
 
 /** 最新情報＋我們可以幫忙：右邊兩張點線框，左邊農民站在下一段的綠地上採收。 */
 export function BottomPair() {
@@ -13,18 +47,7 @@ export function BottomPair() {
         <div className="flex flex-col gap-14 lg:order-2 lg:pb-20">
           <div id="news" className="note scroll-mt-32">
             <h3>最新情報</h3>
-            <p className="text-[15px] text-ink-soft">版面示意：情報卡 API 上線後顯示真實內容與來源</p>
-            <ul className="mt-2 flex flex-col">
-              {newsCategories.map((k) => (
-                <li key={k.name} className="dotted-row flex items-center gap-4 py-3">
-                  <CropBadge name={k.name} size={48} />
-                  <div>
-                    <p className="text-[15px] text-forest">{k.name}</p>
-                    <a href={links.allNews} className="text-[17px] text-ink hover:underline">{k.featured}</a>
-                  </div>
-                </li>
-              ))}
-            </ul>
+            <News />
           </div>
 
           <div id="contact" className="note scroll-mt-32">
