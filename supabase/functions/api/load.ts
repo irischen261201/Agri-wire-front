@@ -5,8 +5,9 @@ const COMMIT = 'd14d7cb5361277061759dc06ca6a9ffb4aeb6c85'
 const BASE = `https://raw.githubusercontent.com/irischen261201/Agri-wire/${COMMIT}/etl/data/`
 
 interface Table {
-  /** 觀測日欄位，給資料狀態頁算最新一筆 */
+  /** 觀測日欄位或算式，給資料狀態頁算最新一筆 */
   observed?: string
+  /** ETL repo 裡的路徑；`./` 開頭的放在這個 repo，和程式同一個版本 */
   path: string
   source: string
   mode: 'verified_live' | 'manual_verified'
@@ -29,6 +30,8 @@ export const TABLES: Record<string, Table> = {
   typhoon_warning_snapshots: { path: 'silver/typhoon_warning_snapshots.csv', source: '中央氣象署颱風警報', mode: 'verified_live', observed: 'effective', fetched: '2026-12-17T17:40:45+08:00' },
   weather_daily: { path: 'silver/weather_daily.csv', source: '中央氣象署 CODiS', mode: 'manual_verified', observed: 'obs_date', fetched: '2026-12-17T16:13:17+08:00' },
   monthly_imports: { path: 'silver/monthly_imports.csv', source: '財政部關務署進口統計', mode: 'manual_verified', observed: 'trade_month', fetched: '2026-12-17T18:07:58+08:00' },
+  crop_survey: { path: './crop_survey.csv', source: '農業部農情調查', mode: 'verified_live', observed: 'make_date(year, 12, 31)', fetched: '2026-12-28T04:13:37+08:00' },
+  fruit_production: { path: './fruit_production.csv', source: '農業部臺灣地區果品生產概況', mode: 'verified_live', observed: 'make_date(year, 12, 31)', fetched: '2026-12-28T04:13:37+08:00' },
 }
 
 /** CSV 轉成物件；空欄位是 null。欄位可以用雙引號包住逗號與換行。 */
@@ -57,7 +60,7 @@ const BATCH = 5000
 
 /** 載入一張表，回傳筆數。同一筆會更新，不會重複；颱風事件的核准結果不會被蓋掉。 */
 export async function load(sql: Sql, name: string, read = async (path: string) => {
-  const response = await fetch(BASE + path)
+  const response = await fetch(path.startsWith('./') ? new URL(`../../data/${path}`, import.meta.url) : BASE + path)
   if (!response.ok) throw new Error(`etl ${path} ${response.status}`)
   return response.text()
 }): Promise<number> {

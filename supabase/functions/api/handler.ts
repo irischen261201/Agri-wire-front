@@ -163,6 +163,46 @@ async function seedlings(sql: Sql, url: URL) {
   }
 }
 
+/** 年度產量、面積和產地。官方一年公布一次，目前收 2024、2025 年 */
+async function annual(sql: Sql, url: URL) {
+  const p = productOf(url.searchParams.get('product'))
+  const orange = p.id === 'ORANGE'
+  const [seasons, places, trees] = await Promise.all([
+    sql`select year, season, sum(planted_ha) as planted_ha, sum(harvested_ha) as harvested_ha, sum(production_kg) as kg
+        from agri.crop_survey where product_id = ${p.id} group by 1, 2 order by 1, array_position(array['全年', '裡作', '一期作', '二期作'], season)`,
+    sql`select year, county, township, production_kg as kg, harvested_ha from agri.crop_survey where product_id = ${p.id} and season = '全年' order by production_kg desc, county, township`,
+    sql`select year, sum(planted_trees) as planted, sum(harvested_trees) as harvested from agri.fruit_production where product_id = ${p.id} group by 1`,
+  ])
+  const info = { ...meta(...(orange ? ['crop_survey', 'fruit_production'] : ['crop_survey'])), data_end: undefined }
+  if (!seasons.length) return { data: null, meta: { ...info, note: `官方的農情調查沒有${p.name}，臺北一、二市場賣的${p.name}都是進口的。` } }
+
+  const amount = (r: Row) => ({ planted_ha: Number(r.planted_ha), harvested_ha: Number(r.harvested_ha), kg: Number(r.kg), kg_per_ha: Number(r.harvested_ha) ? Number(r.kg) / Number(r.harvested_ha) : null })
+  const years = seasons.filter((r) => r.season === '全年').map((r) => {
+    const t = trees.find((x) => x.year === r.year)
+    return { year: r.year as number, ...amount(r), planted_trees: t ? Number(t.planted) : null, kg_per_tree: t ? Number(r.kg) / Number(t.harvested) : null }
+  })
+  const last = years[years.length - 1]
+  /** 最近一年依產量排序，附上前一年的產量；前一年沒有就是 null */
+  const rank = (key: (r: Row) => string) => {
+    const sum = (year: number) => {
+      const out = new Map<string, number>()
+      for (const r of places) if (r.year === year) out.set(key(r), (out.get(key(r)) ?? 0) + Number(r.kg))
+      return out
+    }
+    const before = sum(last.year - 1)
+    return [...sum(last.year)].sort((a, b) => b[1] - a[1]).map(([name, kg]) => ({ name, kg, share: kg / last.kg, before_kg: before.get(name) ?? null }))
+  }
+  return {
+    data: {
+      years,
+      seasons: seasons.filter((r) => r.season !== '全年').map((r) => ({ year: r.year as number, season: r.season as string, ...amount(r) })),
+      counties: rank((r) => r.county),
+      townships: rank((r) => r.county + r.township).slice(0, 10),
+    },
+    meta: { ...info, note: '全臺產量，不是臺北一、二市場的到貨量。' },
+  }
+}
+
 const EVENT = (sql: Sql, id: string | null = null) => sql`
   select typhoon_id as id, name_zh as name, name_en, path_class, event_type, d0_date::text as d0, land_warning_issued_at, land_warning_lifted_at, sea_warning_issued_at, sea_warning_lifted_at,
     in_event_analysis, analysis_note, detail_url, transcribed_by, review_status, reviewed_at
@@ -338,6 +378,7 @@ export async function handle(ctx: Context, req: Request): Promise<{ status: numb
     if (route === 'GET /market/forecast') return open(await prediction(sql, url))
     if (route === 'GET /market/closures') return open({ data: (await sql`select closure_date::text as date, array_agg(market_code order by market_code) as markets from agri.market_closures group by 1 order by 1`), meta: meta('market_closures') })
     if (route === 'GET /production/seedlings') return open(await seedlings(sql, url))
+    if (route === 'GET /structure/annual') return open(await annual(sql, url))
     // 核准結果會變，不快取
     if (route === 'GET /risk/typhoons') return ok({ data: await EVENT(sql), meta: meta('typhoon_events') })
     if (route === 'GET /trade/imports') return open(await imports(sql, url))
