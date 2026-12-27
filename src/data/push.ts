@@ -1,3 +1,4 @@
+import { isNative, syncNative } from './native'
 import { getReminder, QUOTE_STORE, read, readIds } from './notices'
 
 const API = 'https://bganqyvvmbccayqrviur.supabase.co/functions/v1/push'
@@ -50,6 +51,7 @@ async function sync(): Promise<PushState | null> {
 
 /** 要在按鈕的點擊事件裡呼叫，瀏覽器才會跳出「允許通知」。 */
 export async function enablePush(): Promise<PushState | null> {
+  if (isNative) return syncNative(true)
   if (!supported()) return isIos ? 'install' : 'unsupported'
   try {
     if ((await Notification.requestPermission()) !== 'granted') return 'denied'
@@ -61,6 +63,7 @@ export async function enablePush(): Promise<PushState | null> {
 }
 
 export const disablePush = () => inTurn(async () => {
+  if (isNative) return void (await syncNative())
   if (!supported()) return
   lastSent = ''
   try {
@@ -76,6 +79,8 @@ export const disablePush = () => inTurn(async () => {
 
 /** 開啟 App 或設定改變時呼叫。已允許通知才同步，不會主動跳出詢問。 */
 export async function refreshPush(): Promise<PushState | null> {
+  // 手機 App 沒設提醒時，也要更新桌面小工具
+  if (isNative) return syncNative()
   if (!getReminder()) return null
   if (!supported()) return isIos ? 'install' : 'unsupported'
   if (Notification.permission !== 'granted') return 'denied'

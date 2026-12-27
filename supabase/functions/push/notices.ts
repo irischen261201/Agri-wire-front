@@ -25,18 +25,23 @@ const label = (iso: string) => {
   return `${+iso.slice(5, 7)} 月${day < 11 ? '上' : day < 21 ? '中' : '下'}旬`
 }
 
+/** 今天或之後最近的報價日 */
+export function nextQuoteDay(day: number, today: string) {
+  const [year, month] = today.split('-').map(Number)
+  let quoteDay = Date.UTC(year, month - 1, day)
+  if (quoteDay < Date.parse(today)) quoteDay = Date.UTC(year, month, day)
+  return new Date(quoteDay).toISOString().slice(0, 10)
+}
+
 /** today 是臺北日期 YYYY-MM-DD */
 export function buildNotices(reminder: Pick<ReminderSetting, 'day' | 'lead'> | null, products: string[], today: string): Notice[] {
   const out: Notice[] = []
   if (reminder) {
-    const now = Date.parse(today)
-    const [year, month] = today.split('-').map(Number)
-    let quoteDay = Date.UTC(year, month - 1, reminder.day)
-    if (quoteDay < now) quoteDay = Date.UTC(year, month, reminder.day)
-    const left = Math.round((quoteDay - now) / DAY)
+    const quoteDay = nextQuoteDay(reminder.day, today)
+    const left = Math.round((Date.parse(quoteDay) - Date.parse(today)) / DAY)
     if (left <= reminder.lead) {
       out.push({
-        id: `quote-${new Date(quoteDay).toISOString().slice(0, 10)}`,
+        id: `quote-${quoteDay}`,
         title: left === 0 ? '今天是你的報價日' : `再 ${left} 天就要報價`,
         body: '報價前，先看會不會賠。',
       })
