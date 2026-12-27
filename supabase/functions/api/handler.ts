@@ -263,8 +263,10 @@ async function imports(sql: Sql, url: URL) {
   }
 }
 
-const monthLabel = (m: string) => `${+m.slice(0, 4)} 年 ${+m.slice(5, 7)} 月`
 const md = (iso: string) => `${+iso.slice(5, 7)}/${+iso.slice(8, 10)}`
+/** 標題先用白話講，數字放內文 */
+const plainPrice = (pct: number) => (Math.abs(pct) < 5 ? '和 4 週前差不多' : `比 4 週前${pct > 0 ? '貴' : '便宜'}${Math.abs(pct) < 15 ? '一些' : '不少'}`)
+const plainAmount = (pct: number, than: string) => (Math.abs(pct) < 5 ? `和${than}差不多` : `比${than}${pct > 0 ? '多' : '少'}`)
 const change = (pct: number) => (pct > 0 ? `高 ${pct}%` : pct < 0 ? `低 ${-pct}%` : '差不多')
 const tenDays = (iso: string) => `${+iso.slice(5, 7)} 月${+iso.slice(8) < 11 ? '上' : +iso.slice(8) < 21 ? '中' : '下'}旬`
 
@@ -286,7 +288,7 @@ async function feed(sql: Sql) {
     cards.push({ id: `${category}-${slug ?? 'all'}-${observed}`, category, title, body, product: slug, source: TABLES[table].source, data_mode: TABLES[table].mode, observed })
 
   for (const p of products.filter((x) => x.change_pct !== null).sort((a, b) => Math.abs(b.change_pct!) - Math.abs(a.change_pct!)).slice(0, 3)) {
-    add('行情變化', `${p.name}一週均價 ${p.price!.toFixed(1)} 元，比 4 週前${change(p.change_pct!)}`, `臺北一、二市場加權均價，${p.series === 'import' ? '進口貨' : '國產'}，截至 ${md(p.last_week)} 當週。`, 'market_prices', p.last_week, p.slug)
+    add('行情變化', `${p.name}${plainPrice(p.change_pct!)}`, `最近一週每公斤 ${p.price!.toFixed(1)} 元，比 4 週前${change(p.change_pct!)}。這是臺北一、二市場${p.series === 'import' ? '進口貨' : '國產貨'}的批發均價，截至 ${md(p.last_week)} 當週。`, 'market_prices', p.last_week, p.slug)
   }
   for (const id of ['CABBAGE', 'CHN_CABBAGE', 'CAULIFLOWER']) {
     const rows = seeds.filter((s) => s.product_id === id && Number(s.comparison_pct) !== 0)
@@ -294,12 +296,12 @@ async function feed(sql: Sql) {
     // 差最多的那一旬
     const top = rows.reduce((a, b) => (Math.abs(Number(b.comparison_pct)) > Math.abs(Number(a.comparison_pct)) ? b : a))
     const pct = Number(top.comparison_pct)
-    add('供苗展望', `${tenDays(top.harvest_start)}採收的${PRODUCTS[slugOf(id)].name}供苗比近三年${pct > 0 ? `多 ${pct}` : `少 ${-pct}`}%`, '供苗不等於收穫量，只能當作貨多貨少的參考。', 'seedling_reports', top.period_end, slugOf(id))
+    add('供苗展望', `${tenDays(top.harvest_start)}的${PRODUCTS[slugOf(id)].name}可能${plainAmount(pct, '往年')}`, `這時採收的菜苗比近三年平均${pct > 0 ? `多 ${pct}` : `少 ${-pct}`}%。菜苗多寡不等於收穫量，只能當參考。`, 'seedling_reports', top.period_end, slugOf(id))
   }
   if (warning) add('颱風消息', `${warning.typhoon_name}：${warning.headline}`, '這是資料截止前最近一次的颱風警報。', 'typhoon_warning_snapshots', day(new Date(Date.parse(warning.effective) + 8 * 3_600_000))!, null)
   for (const t of trade.slice(0, 3)) {
     const pct = Math.round((Number(t.kg) / Number(t.last_year) - 1) * 100)
-    add('進口月報', `${PRODUCTS[slugOf(t.product_id)].name}進口 ${Math.round(Number(t.kg) / 1000).toLocaleString('en-US')} 公噸，比去年同月${pct > 0 ? `多 ${pct}%` : pct < 0 ? `少 ${-pct}%` : '差不多'}`, `${monthLabel(t.month)}關務署進口淨重。`, 'monthly_imports', t.month, slugOf(t.product_id))
+    add('進口月報', `${+t.month.slice(5)} 月進口的${PRODUCTS[slugOf(t.product_id)].name}${plainAmount(pct, '去年')}`, `進口 ${Math.round(Number(t.kg) / 1000).toLocaleString('en-US')} 公噸，比去年同月${pct > 0 ? `多 ${pct}%` : pct < 0 ? `少 ${-pct}%` : '差不多'}。`, 'monthly_imports', t.month, slugOf(t.product_id))
   }
   if (closures.length) add('休市', `11 月臺北一、二市場休市 ${closures.length} 天`, closures.map((c) => md(c.date)).join('、'), 'market_closures', DATA_END, null)
   return { data: cards, meta: { data_end: DATA_END } }

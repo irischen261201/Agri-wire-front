@@ -29,6 +29,7 @@ function News() {
             <div className="wipe" style={after(0.4 + i * 0.1)}>
               <p className="text-[15px] text-forest">{n.category}</p>
               <a href={n.product ? `#product/${n.product}` : links.dashboard} className="text-[17px] text-ink hover:underline">{n.title}</a>
+              <p className="text-[14px] text-ink-soft">{n.body}</p>
               <p className="text-[13px] text-ink-soft">來源：{n.source}</p>
             </div>
           </li>

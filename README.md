@@ -53,7 +53,8 @@ npm run build    # 型別檢查＋打包到 dist/
 ## 登入、儀表板和 API
 
 - 頁面：`#login`、`#dashboard`、`#product/<商品>`、`#workbench`（關注、歷史重演）、`#admin`（推播核准、颱風核准、資料狀態）、`#faq`。
-- 登入用 Supabase Auth（`src/data/session.ts`）。帳號在 Supabase 後台建立；管理者要再加進 `public.push_admins`。
+- 登入用 Supabase Auth（`src/data/session.ts`）。可以用 Google 帳號註冊或登入，也可以用後台建立的電子郵件帳號；管理者要再加進 `public.push_admins`。
+- Google 登入要先在 Supabase 後台開啟 Google，並把網站網址和 `agriwire://login` 加進 Redirect URLs；沒開啟時，登入頁不會顯示 Google 按鈕。
 - API 是 Edge Function `supabase/functions/api`，路徑 `/functions/v1/api/v1/…`，路由都在 `handler.ts`。官方資料不用登入；`/me`、`/decision` 只回傳本人的資料；`/system`、`/admin` 只給管理者。
 - 資料表在 `agri` schema，不會被 Supabase 的自動 API 開放。資料固定到 2026-11-30，由 `load.ts` 從 ETL repo 的固定版本載入。
 - 年度產量（農情調查、果品生產概況）放在 `supabase/data/`，由 `scripts/build_production_data.py` 從官方回應整理；農業部網站只接受臺灣的網路。

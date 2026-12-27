@@ -5,6 +5,7 @@ import App from './App'
 import Assistant from './components/Assistant'
 import { isNative, onNativeOpen } from './data/native'
 import { slugList, type Slug } from './data/api'
+import { finishGoogle } from './data/session'
 import AdminPage from './pages/AdminPage'
 import DashboardPage from './pages/DashboardPage'
 import FaqPage from './pages/FaqPage'
@@ -67,6 +68,10 @@ if (!isNative && import.meta.env.PROD && 'serviceWorker' in navigator) {
     /* 不支援或被擋時，網頁照常使用 */
   })
 }
+
+// 從 Google 登入回來時，先換好登入憑證再顯示畫面，並把網址清乾淨
+const back = isNative ? null : await finishGoogle(location.href)
+if (back) history.replaceState(null, '', location.pathname + back)
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
