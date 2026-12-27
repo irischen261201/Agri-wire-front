@@ -37,16 +37,20 @@ sleep 3
 adb exec-out screencap -p > screens/bubble.png
 read -r X1 Y1 X2 Y2 <<< "$(window agriwire-bubble)"
 [ -n "${Y2:-}" ] || { adb shell dumpsys window windows | grep -i "Window{" ; adb logcat -d | grep -E 'FloatingService|AndroidRuntime' | tail -30; exit 1; }
-adb shell input swipe $(((X1 + X2) / 2)) $(((Y1 + Y2) / 2)) 200 900 400
+adb shell input swipe $(((X1 + X2) / 2)) $(((Y1 + Y2) / 2)) $(((X2 - X1) / 2)) $((Y1 + 60)) 400
 sleep 1
 read -r X1 Y1 X2 Y2 <<< "$(window agriwire-bubble)"
 [ "$X1" = 0 ] || { echo "拖動後沒有靠邊：$X1"; exit 1; }
 adb shell input tap $(((X1 + X2) / 2)) $(((Y1 + Y2) / 2))
 sleep 2
 adb exec-out screencap -p > screens/bubble-panel.png
-[ -n "$(window agriwire-panel)" ] || { echo '點圖示沒有打開計算機'; exit 1; }
+read -r X1 Y1 X2 Y2 <<< "$(window agriwire-panel)"
+[ -n "${Y2:-}" ] || { echo '點圖示沒有打開計算機'; exit 1; }
+# 點面板外面會收起來
+adb shell input tap $((X1 / 2)) $(((Y1 + Y2) / 2))
+sleep 1
+[ -z "$(window agriwire-panel)" ] || { echo '點外面沒有收起計算機'; exit 1; }
 # 從最近使用的 App 滑掉之後，圖示要還在
-adb shell input tap 20 200
 TASK=$(adb shell am stack list | tr -d '\r' | grep -B9 "$APP/" | grep -oE 'RootTask id=[0-9]+' | tail -1 | grep -oE '[0-9]+')
 adb shell am stack remove "$TASK"
 sleep 3
