@@ -1,3 +1,5 @@
+import type { Slug } from './api'
+
 // 首頁內容。商品、產區依專案 12/15 決定與 113 年農情統計核對的測站產區。
 // 最新情報由後端的情報卡提供，見 components/Sections.tsx。
 
@@ -23,7 +25,7 @@ export const regions: Region[] = [
 ]
 
 export interface Crop {
-  id: string
+  id: Slug
   name: string
   /** 產區文字 */
   origin: string
@@ -38,10 +40,10 @@ export interface Crop {
 
 export const crops: Crop[] = [
   { id: 'cabbage', name: '甘藍', origin: '宜蘭大同・南投仁愛・雲林', regions: ['yilan', 'nantou', 'yunlin'], track: '供苗、行情、採收期', image: './assets/illust/crop-cabbage.webp', sticker: './assets/craft/sticker-crop-cabbage.webp' },
-  { id: 'napa', name: '大白菜', origin: '彰化溪州', regions: ['changhua'], track: '供苗、行情、進口月報', image: './assets/illust/crop-napa.webp', sticker: './assets/craft/sticker-crop-napa.webp' },
+  { id: 'chinese_cabbage', name: '大白菜', origin: '彰化溪州', regions: ['changhua'], track: '供苗、行情、進口月報', image: './assets/illust/crop-napa.webp', sticker: './assets/craft/sticker-crop-napa.webp' },
   { id: 'cauliflower', name: '花椰菜', origin: '彰化埔鹽', regions: ['changhua'], track: '供苗、行情', note: '指白花椰菜，不含青花菜', image: './assets/illust/crop-cauliflower.webp', sticker: './assets/craft/sticker-crop-cauliflower.webp' },
   { id: 'scallion', name: '青蔥', origin: '彰化芳苑・埔鹽・宜蘭三星', regions: ['changhua', 'yilan'], track: '颱風事件、行情、休市', image: './assets/illust/crop-scallion.webp', sticker: './assets/craft/sticker-crop-scallion.webp' },
-  { id: 'orange', name: '柳橙', origin: '雲林古坑', regions: ['yunlin', 'import'], track: '行情、年度產量、進口貿易', image: './assets/illust/crop-orange.webp', sticker: './assets/craft/sticker-crop-orange.webp' },
+  { id: 'sweet_orange', name: '柳橙', origin: '雲林古坑', regions: ['yunlin', 'import'], track: '行情、年度產量、進口貿易', image: './assets/illust/crop-orange.webp', sticker: './assets/craft/sticker-crop-orange.webp' },
   { id: 'apple', name: '蘋果', origin: '進口為主', regions: ['import'], track: '進口月報、國別、行情', image: './assets/illust/crop-apple.webp', sticker: './assets/craft/sticker-crop-apple.webp' },
   { id: 'cherry', name: '櫻桃', origin: '進口', regions: ['import'], track: '進口月報、國別、行情', image: './assets/illust/crop-cherry.webp', sticker: './assets/craft/sticker-crop-cherry.webp' },
 ]
