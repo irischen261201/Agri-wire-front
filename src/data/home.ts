@@ -7,17 +7,17 @@ export interface Region {
   id: RegionId
   name: string
   detail: string
-  /** 在地圖 viewBox(0 0 200 300) 裡的位置 */
+  /** 名牌在地圖上的位置，座標見 taiwanMap.ts */
   x: number
   y: number
 }
 
 export const regions: Region[] = [
-  { id: 'yilan', name: '宜蘭', detail: '大同（南山）', x: 133, y: 78 },
-  { id: 'nantou', name: '南投', detail: '仁愛（梅峰）', x: 112, y: 112 },
-  { id: 'changhua', name: '彰化', detail: '溪州・埔鹽・芳苑', x: 44, y: 120 },
-  { id: 'yunlin', name: '雲林', detail: '土庫・古坑', x: 46, y: 146 },
-  { id: 'import', name: '進口', detail: '關務署進口月報', x: 14, y: 232 },
+  { id: 'yilan', name: '宜蘭', detail: '大同（南山）', x: 832, y: 330 },
+  { id: 'nantou', name: '南投', detail: '仁愛（梅峰）', x: 580, y: 655 },
+  { id: 'changhua', name: '彰化', detail: '溪州・埔鹽・芳苑', x: 262, y: 530 },
+  { id: 'yunlin', name: '雲林', detail: '土庫・古坑', x: 164, y: 622 },
+  { id: 'import', name: '進口', detail: '關務署進口月報', x: 140, y: 1270 },
 ]
 
 export type Tone = 'green' | 'yellow' | 'orange' | 'blue'
@@ -52,7 +52,7 @@ export interface Reason {
   image: string
 }
 
-/** 「看得懂的理由」五張卡（版面參考：中央徽章＋五張理由卡）。 */
+/** 「看得懂的理由」五張卡。 */
 export const reasons: Reason[] = [
   { no: '01', title: '看上游', label: '供苗株數與採收期', image: './assets/illust/reason-01-seedling.webp' },
   { no: '02', title: '看產地', label: '產區測站的雨量與風', image: './assets/illust/reason-02-station.webp' },
@@ -63,9 +63,9 @@ export const reasons: Reason[] = [
 
 /** 報價試算三步驟。系統只算風險，不給建議價（SRS 非目標）。 */
 export const quoteSteps = [
-  { step: '步驟 1', title: '選商品與供貨期', image: './assets/illust/step-1-calendar.webp' },
-  { step: '步驟 2', title: '輸入你的報價與進貨成本', image: './assets/illust/step-2-quote.webp' },
-  { step: '步驟 3', title: '看歷史情境下的毛利', image: './assets/illust/step-3-margin.webp' },
+  { step: '步驟 1', name: '選商品', bubble: '要報哪一項？', lines: ['選商品與供貨期，', '系統帶出過去的行情。'], wash: '#e5f1cb', sticker: './assets/craft/sticker-step-1-calendar.webp' },
+  { step: '步驟 2', name: '填報價', bubble: '你打算報多少？', lines: ['輸入你的報價', '與進貨成本。'], wash: '#f5e29a', sticker: './assets/craft/sticker-step-2-quote.webp' },
+  { step: '步驟 3', name: '看毛利', bubble: '撐不撐得住？', lines: ['歷史情境下的毛利，', '一次看清楚。'], wash: '#c3e4e4', sticker: './assets/craft/sticker-step-3-margin.webp' },
 ]
 
 export interface NewsItem {
@@ -131,7 +131,7 @@ export const links = {
   faq: '#faq',
 }
 
-/** 側欄橫幅（版面參考右側那排）。 */
+/** 頁面下方黃色卡裡的延伸連結。 */
 export const sideBanners = [
   { title: '加入 LINE 官方帳號', sub: '核准後的預警才會推播', image: './assets/web/leaf-green.webp', href: '#line' },
   { title: '資料來源與更新狀態', sub: '農業部・氣象署・關務署', image: './assets/illust/reason-05-magnifier.webp', href: '#sources' },
