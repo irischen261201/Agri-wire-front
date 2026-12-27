@@ -51,7 +51,7 @@ export default function Header() {
 
       {open && (
         <nav id="mobile-nav" aria-label="主選單" className="felt absolute inset-x-0 top-full px-5 pt-4 pb-5 shadow-lg lg:hidden">
-          {[...nav, { href: links.line, label: '加入 LINE', sub: '收預警', icon: './assets/web/leaf-green.webp' }].map((n) => (
+          {[...nav, { href: links.reminder, label: '設定推播', sub: '報價前提醒', icon: './assets/craft/tone-step-1-calendar.webp' }].map((n) => (
             <a key={n.label} href={n.href} onClick={() => setOpen(false)} className="flex items-center gap-3 border-b-2 border-dashed border-white/40 py-3 text-[18px]">
               <img src={n.icon} alt="" className="h-9 w-10 object-contain" />
               {n.label}

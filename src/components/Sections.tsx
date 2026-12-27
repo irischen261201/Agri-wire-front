@@ -35,7 +35,7 @@ export function BottomPair() {
               你喊價！你報價！
             </p>
             <ul className="mt-2 flex flex-wrap gap-x-7 text-[17px] text-forest">
-              <li><a href={links.line} className="inline-block py-2 hover:underline">加入 LINE 收預警</a></li>
+              <li><a href={links.reminder} className="inline-block py-2 hover:underline">設定推播</a></li>
               <li><a href={links.faq} className="inline-block py-2 hover:underline">常見問題</a></li>
               <li><a href={links.sources} className="inline-block py-2 hover:underline">資料來源與授權</a></li>
             </ul>
@@ -86,7 +86,7 @@ const footerNav = [
   { href: '#map', label: '七項商品產地' },
   { href: '#news', label: '最新情報' },
   { href: links.contact, label: '聯絡我們' },
-  { href: links.line, label: 'LINE 官方帳號' },
+  { href: links.reminder, label: '設定推播' },
 ]
 
 export function Footer() {

@@ -42,7 +42,7 @@ npm run build    # 型別檢查＋打包到 dist/
 ## 待接
 
 - 「最新情報」與商品卡的最新一則情報目前是示意資料，等情報卡 API（/api/v1）上線後改為讀取。
-- 「登入平台」連到 `/login`、「加入 LINE」連到 `#line`，正式網址確定後改 `src/data/home.ts` 的 `links`。
+- 「登入平台」連到 `/login`，正式網址確定後改 `src/data/home.ts` 的 `links`。
 - `public/assets/web/` 是首頁用的壓縮版插畫（由原始 PNG 縮圖轉 WebP），原始檔保留不動。
 
 素材說明見 [README-assets.md](README-assets.md)。

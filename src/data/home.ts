@@ -151,9 +151,9 @@ export const newsCategories: NewsCategory[] = [
 
 export const links = {
   quote: '#quote-check',
-  // TODO：登入頁與 LINE 官方帳號網址確定後替換
+  // TODO：登入頁網址確定後替換
   login: '/login',
-  line: '#line',
+  reminder: '#reminder',
   allNews: '#news',
   sources: '#sources',
   contact: '#contact',
@@ -162,7 +162,7 @@ export const links = {
 
 /** 頁面下方車縫卡裡的延伸連結。 */
 export const sideBanners = [
-  { title: '加入 LINE 官方帳號', sub: '核准後的預警才會推播', image: './assets/web/leaf-green.webp', href: '#line' },
+  { title: '設定推播', sub: '有消息才會提醒，不會打擾你', image: './assets/craft/tone-step-1-calendar.webp', href: '#reminder' },
   { title: '資料來源與更新狀態', sub: '農業部・氣象署・關務署', image: './assets/craft/tone-reason-05-magnifier.webp', href: '#sources' },
   { title: '颱風事件回顧', sub: '只收已核准、有陸警的事件', image: './assets/craft/tone-reason-03-typhoon.webp', href: '#news' },
   { title: '進口貿易月報', sub: '大白菜・柳橙・蘋果・櫻桃', image: './assets/craft/tone-reason-04-ship.webp', href: '#news' },
