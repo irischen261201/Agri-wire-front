@@ -123,3 +123,11 @@ export const sideBanners = [
   { title: '颱風事件回顧', sub: '只收已核准、有陸警的事件', image: './assets/craft/tone-reason-03-typhoon.webp', href: '#news' },
   { title: '進口貿易月報', sub: '大白菜・柳橙・蘋果・櫻桃', image: './assets/craft/tone-reason-04-ship.webp', href: '#news' },
 ]
+
+/** 最新情報各類的小插畫，鍵是 API 的 category；沒有列的類別顯示商品圖或首字 */
+export const newsImages: Partial<Record<string, string>> = {
+  行情變化: './assets/illust/news-price.webp',
+  供苗展望: './assets/illust/news-seedling.webp',
+  颱風消息: './assets/illust/news-typhoon.webp',
+  進口月報: './assets/illust/news-import.webp',
+}
