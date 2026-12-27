@@ -4,6 +4,7 @@ import FloatingTool from '../components/FloatingTool'
 import InstallApp from '../components/InstallApp'
 import { PlainList } from '../components/Parts'
 import PriceForecast from '../components/PriceForecast'
+import { SignalLight, signals, SignalTag } from '../components/Signal'
 import WidgetCard from '../components/WidgetCard'
 import { isNative } from '../data/native'
 import { getReminder, QUOTE_STORE, read, saveReminder, write } from '../data/notices'
@@ -25,11 +26,7 @@ const levels = {
   mid: { title: '有可能賠', box: 'bg-sun text-ink' },
   low: { title: '大多撐得住', box: 'bg-forest text-white' },
 }
-const effects = {
-  up: { label: '進價可能漲', cls: 'bg-tomato/20 text-ink' },
-  down: { label: '進價可能跌', cls: 'bg-sprout/60 text-ink' },
-  unknown: { label: '漲跌趨勢不明', cls: 'bg-ink/8 text-ink-soft' },
-}
+const effects = { up: '進價可能漲', down: '進價可能跌', unknown: '漲跌趨勢不明' }
 
 function Field({ label, unit: u, value, onChange, bad }: { label: string; unit: string; value: string; onChange: (v: string) => void; bad: boolean }) {
   return (
@@ -202,7 +199,8 @@ export default function QuoteCheck() {
           <section aria-label="填報價" className="flex flex-col gap-4">
             <div className="grid grid-cols-4 gap-2" role="group" aria-label="選商品">
               {products.map((p) => (
-                <button key={p.id} type="button" aria-pressed={p.id === pid} onClick={() => setPid(p.id)} className={`flex flex-col items-center px-1 py-2 text-[14px] ${pick(p.id === pid)}`}>
+                <button key={p.id} type="button" aria-pressed={p.id === pid} onClick={() => setPid(p.id)} className={`relative flex flex-col items-center px-1 py-2 text-[14px] ${pick(p.id === pid)}`}>
+                  <span role="img" aria-label={`AI 判讀${signals[p.signal.trend].label}`} className={`absolute top-1 right-1 flex h-5 w-5 items-center justify-center rounded-full text-[10px] ring-2 ring-white ${signals[p.signal.trend].solid}`}>{signals[p.signal.trend].mark}</span>
                   <img src={p.image} alt="" className="h-11 w-14 object-contain" />
                   {p.name}
                 </button>
@@ -280,7 +278,9 @@ export default function QuoteCheck() {
           <section className="mt-10">
             <h2 className="font-serif text-[22px] font-bold">{product.name}交貨前要注意什麼</h2>
             <div className="mt-3 rounded-2xl border-2 border-field bg-white p-5">
-              <p className="text-[13px] font-bold text-forest">AI 判讀</p>
+              <p className="mb-2 text-[13px] font-bold text-forest">AI 判讀</p>
+              <SignalLight {...product.signal} />
+              <p className="mt-2 mb-4 border-b border-ink/10 pb-3 text-[13px] text-ink-soft">紅色▲是行情偏漲，綠色▼是偏跌，和股市一樣；灰色是看不出方向。行情漲，你的進價也會跟著變貴。</p>
               <PlainList items={product.aiReading} />
               <p className="mt-2 text-[12px] text-ink-soft">
                 Claude 於 {slash(product.readingDate)} 依下列官方資料撰寫，尚未經人工審核。上面的賠賺試算不使用這段文字。
@@ -293,7 +293,7 @@ export default function QuoteCheck() {
                   <div className="min-w-0">
                     <p className="flex flex-wrap items-center gap-2">
                       <b className="text-[16px]">{f.title}</b>
-                      <span className={`rounded-full px-2 py-0.5 text-[12px] font-medium ${effects[f.effect].cls}`}>{effects[f.effect].label}</span>
+                      <SignalTag trend={f.effect} label={effects[f.effect]} />
                     </p>
                     <p className="mt-1 text-[16px]">{f.plain}</p>
                     <p className="mt-0.5 text-[14px] text-ink-soft">{f.fact}。{f.note}。</p>

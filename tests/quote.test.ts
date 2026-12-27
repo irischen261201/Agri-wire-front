@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
-import { outlook } from '../src/data/outlook.ts'
+import { outlook, trendOf } from '../src/data/outlook.ts'
 
 const risk = JSON.parse(readFileSync(new URL('../src/data/risk.json', import.meta.url), 'utf8'))
 const fruits = ['ORANGE', 'APPLE', 'CHERRY']
@@ -36,4 +36,8 @@ test('價格預測的白話說明先講方向，數字放佐證', () => {
   assert.match(find(say(14, 25, 38), '準不準')!.text, /不要直接拿來報價/)
   // 結論裡只能有週數和日期，價格和百分比都放佐證
   for (const p of say(14, 25, 38)) assert.doesNotMatch(p.text, /%|元/)
+})
+
+test('漲跌不到 5% 不亮紅綠燈', () => {
+  assert.deepEqual([0.06, -0.06, 0.04, -0.04, 0].map(trendOf), ['up', 'down', 'unknown', 'unknown', 'unknown'])
 })

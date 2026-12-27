@@ -1,4 +1,6 @@
 import { Card, Loading, NeedLogin, Page, Source } from '../components/Parts'
+import { SignalTag } from '../components/Signal'
+import { signalOf } from '../data/quote'
 import { modeText, slash, slugs, useApi, type FeedCard, type ProductSummary, type Slug } from '../data/api'
 
 /** 近 13 週的小走勢線，只看形狀；數字寫在旁邊 */
@@ -22,10 +24,11 @@ function ProductCard({ p }: { p: ProductSummary }) {
       </span>
       <span className="flex items-baseline justify-between gap-2">
         <span><b className="text-[24px]">{p.price.toFixed(1)}</b><span className="ml-1 text-[13px] text-ink-soft">元/公斤</span></span>
-        <span className={`rounded-full px-2.5 py-0.5 text-[13px] font-medium ${c === null || Math.abs(c) < 5 ? 'bg-ink/8' : c > 0 ? 'bg-tomato/25' : 'bg-sprout/60'}`}>
+        <span className={`text-[14px] font-bold ${c === null || Math.abs(c) < 5 ? 'text-ink-soft' : c > 0 ? 'text-[#c62f2f]' : 'text-[#1f7a3d]'}`}>
           {c === null ? '4 週前沒有交易' : c === 0 ? '和 4 週前一樣' : `比 4 週前${c > 0 ? `漲 ${c}` : `跌 ${-c}`}%`}
         </span>
       </span>
+      <span className="flex items-center gap-2 border-t border-ink/10 pt-2 text-[13px] text-ink-soft">AI 判讀<SignalTag trend={signalOf(p.slug).trend} /></span>
     </a>
   )
 }
@@ -56,7 +59,7 @@ function Dashboard() {
               <div className="mt-2 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{others.map((p) => <ProductCard key={p.slug} p={p} />)}</div>
             </>
           )}
-          <Source meta={{ ...list.reply.meta, note: '臺北一、二市場最近一週的加權批發均價。蘋果和櫻桃看進口貨，其他看國產貨。' }} />
+          <Source meta={{ ...list.reply.meta, note: '臺北一、二市場最近一週的加權批發均價。蘋果和櫻桃看進口貨，其他看國產貨。AI 判讀的紅色▲是偏漲，綠色▼是偏跌，尚未經人工審核。' }} />
         </>
       )}
 

@@ -1,4 +1,5 @@
-import type { Plain } from './outlook'
+import type { Slug } from './api'
+import type { Plain, Trend } from './outlook'
 import raw from './risk.json'
 
 export type ProductId = 'CABBAGE' | 'CHN_CABBAGE' | 'CAULIFLOWER' | 'SCALLION' | 'ORANGE' | 'APPLE' | 'CHERRY'
@@ -51,6 +52,8 @@ export const risk = raw.products as unknown as Record<ProductId, ProductRisk>
 
 export interface Product {
   id: ProductId
+  /** API 和商品頁用的代號 */
+  slug: Slug
   name: string
   image: string
   /** 欄位預填的範例，不是建議報價 */
@@ -59,6 +62,8 @@ export interface Product {
   seedlingNote: string
   /** 只有水果有：行情用的是國產還是進口。水果只比較冬天交貨的漲跌 */
   series?: string
+  /** AI 判讀的燈號：up 紅燈、down 綠燈；證據互相矛盾時是 unknown。和 aiReading 一起重寫。 */
+  signal: { trend: Trend; why: string }
   /** AI 判讀的撰寫日期 */
   readingDate: string
   /** AI 判讀：由 Claude 依 risk.json 等官方資料撰寫，未經人工審核。先用白話講結論，數字放 fact 佐證。資料更新時要重寫。 */
@@ -68,6 +73,8 @@ export interface Product {
 export const products: Product[] = [
   {
     id: 'CABBAGE',
+    slug: 'cabbage',
+    signal: { trend: 'down', why: '貨看起來夠，往年這時候也比較便宜。' },
     name: '高麗菜',
     image: './assets/illust/crop-cabbage.webp',
     example: { price: '30', cost: '22', other: '2', qty: '1000' },
@@ -82,6 +89,8 @@ export const products: Product[] = [
   },
   {
     id: 'CHN_CABBAGE',
+    slug: 'chinese_cabbage',
+    signal: { trend: 'unknown', why: '貨可能變少會推高價格，但往年這時候會變便宜，兩邊方向相反。' },
     name: '大白菜',
     image: './assets/illust/crop-napa.webp',
     example: { price: '34', cost: '26', other: '2', qty: '1000' },
@@ -96,6 +105,8 @@ export const products: Product[] = [
   },
   {
     id: 'CAULIFLOWER',
+    slug: 'cauliflower',
+    signal: { trend: 'down', why: '往年這時候比較便宜。菜苗雖然少，過去卻看不出會讓價格變貴。' },
     name: '白花椰菜',
     image: './assets/illust/crop-cauliflower.webp',
     example: { price: '60', cost: '45', other: '3', qty: '500' },
@@ -109,6 +120,8 @@ export const products: Product[] = [
   },
   {
     id: 'SCALLION',
+    slug: 'scallion',
+    signal: { trend: 'down', why: '最近價格往下，往年這時候也比較便宜，但青蔥隨時可能大漲。' },
     name: '青蔥',
     image: './assets/illust/crop-scallion.webp',
     example: { price: '85', cost: '65', other: '4', qty: '300' },
@@ -123,6 +136,8 @@ export const products: Product[] = [
   },
   {
     id: 'ORANGE',
+    slug: 'sweet_orange',
+    signal: { trend: 'up', why: '往年過了 1 月會慢慢變貴。' },
     name: '國產柳橙',
     image: './assets/illust/crop-orange.webp',
     example: { price: '38', cost: '29', other: '3', qty: '500' },
@@ -138,6 +153,8 @@ export const products: Product[] = [
   },
   {
     id: 'APPLE',
+    slug: 'apple',
+    signal: { trend: 'up', why: '最近進口比去年少，往年過年前也會變貴。' },
     name: '進口蘋果',
     image: './assets/illust/crop-apple.webp',
     example: { price: '100', cost: '79', other: '4', qty: '300' },
@@ -153,6 +170,8 @@ export const products: Product[] = [
   },
   {
     id: 'CHERRY',
+    slug: 'cherry',
+    signal: { trend: 'unknown', why: '往年冬天跌價的次數比較多，但價格推估微幅往上，兩邊方向相反。' },
     name: '進口櫻桃',
     image: './assets/illust/crop-cherry.webp',
     example: { price: '380', cost: '280', other: '10', qty: '100' },
@@ -167,6 +186,8 @@ export const products: Product[] = [
     ],
   },
 ]
+
+export const signalOf = (slug: Slug) => products.find((p) => p.slug === slug)!.signal
 
 export interface Period {
   id: string
@@ -220,7 +241,7 @@ export function evaluate(q: Quote, ratios: number[]) {
 
 export interface Factor {
   title: string
-  effect: 'up' | 'down' | 'unknown'
+  effect: Trend
   /** 白話結論；fact 是佐證的數字 */
   plain: string
   fact: string
