@@ -38,7 +38,7 @@ describe('API', { skip: !DATABASE_URL || !ETL_DATA }, () => {
     await sql.unsafe(`drop schema if exists agri cascade; drop table if exists public.push_admins; drop schema if exists auth cascade;
       create schema auth; create table auth.users (id uuid primary key); create table public.push_admins (user_id uuid primary key);
       insert into auth.users values ('${boss}'), ('${shop}'); insert into public.push_admins values ('${boss}');`)
-    await sql.unsafe(await readFile(new URL('../supabase/migrations/20261228100000_data_api.sql', import.meta.url), 'utf8'))
+    for (const file of ['20261228100000_data_api', '20261228110000_agri_rls']) await sql.unsafe(await readFile(new URL(`../supabase/migrations/${file}.sql`, import.meta.url), 'utf8'))
     const read = (path: string) => readFile(`${ETL_DATA}/${path}`, 'utf8')
     for (const name of Object.keys(TABLES)) await load(sql, name, read)
   })
