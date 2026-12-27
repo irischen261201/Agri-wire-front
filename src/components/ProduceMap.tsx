@@ -98,8 +98,8 @@ export default function ProduceMap() {
                     onMouseLeave={() => setHoverCrop(null)}
                     onFocus={() => setHoverCrop(c.id)}
                     onBlur={() => setHoverCrop(null)}
-                    className={`group flex h-full flex-col gap-3 border-2 border-dotted bg-[#fffefa] p-5 transition hover:-translate-y-0.5 hover:border-field hover:bg-white hover:shadow-[0_12px_30px_-18px_rgba(48,69,56,0.5)] ${
-                      dim ? 'border-transparent opacity-45' : 'border-field'
+                    className={`group flex h-full flex-col gap-3 p-4 transition hover:-translate-y-0.5 hover:shadow-[0_12px_30px_-18px_rgba(48,69,56,0.5)] ${
+                      dim ? 'bg-[#fffefa]/60 opacity-45' : 'dotted-card'
                     }`}
                   >
                     <div className="flex items-center gap-3">

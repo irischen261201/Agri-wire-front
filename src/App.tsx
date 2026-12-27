@@ -1,5 +1,5 @@
 import './craft.css'
-import { RoughEdge, useReveal } from './components/Craft'
+import { StickerFilter, craftVars, useReveal } from './components/Craft'
 import Header from './components/Header'
 import Hero from './components/Hero'
 import ProduceMap from './components/ProduceMap'
@@ -12,11 +12,11 @@ import { BottomPair, Footer, MoreLinks, QuoteSteps, Reasons } from './components
 export default function App() {
   useReveal()
   return (
-    <div className="craft">
+    <div className="craft" style={craftVars}>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded focus:bg-white focus:px-4 focus:py-2">
         跳到主要內容
       </a>
-      <RoughEdge />
+      <StickerFilter />
       <Header />
       <Hero />
       <main id="main">

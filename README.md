@@ -10,7 +10,7 @@ npm run build    # 型別檢查＋打包到 dist/
 
 ## 目前內容
 
-- 首頁（對外介紹頁）：2026-12-27 改版為手作風單欄版面（版面與動態參考日本豆苗介紹頁，程式、插畫與文字都是自己的）。綠布車縫選單列、水彩首屏與木框看板、報價試算三步驟、看得懂的理由、七項商品產地（產區互動）、最新情報與聯絡、延伸連結。樣式在 `src/craft.css`，共用元件在 `src/components/Craft.tsx`，只用於首頁。字體為 Google Fonts 的 Huninn（粉圓）。
+- 首頁（對外介紹頁）：2026-12-27 改版為手作風單欄版面（版面與動態參考日本豆苗介紹頁，程式、插畫與文字都是自己的）。綠布車縫選單列、水彩首屏與木框看板、報價試算三步驟、看得懂的理由、七項商品產地（產區互動）、最新情報與聯絡、延伸連結。樣式在 `src/craft.css`，布料、緞帶、木框與貼紙圖由 `scripts/build_craft_assets.py` 產生到 `public/assets/craft/`，共用元件在 `src/components/Craft.tsx`，只用於首頁。字體為 Google Fonts 的 Huninn（粉圓）。
 - 報價風險檢查（`#quote-check`）：選商品、交貨時間、填報價，直接看會不會賠；下方列官方資料的風險因素與 AI 判讀，並可下載每月報價前的行事曆提醒。
   - 數字在 `src/data/risk.json`，由 `python scripts/build_risk_data.py <ETL repo 路徑>`（需要 pandas）產生。
   - AI 判讀是事先寫好的文字（`src/data/quote.ts`），不是即時呼叫；更新資料時要一起重寫並更新 `aiReadingDate`。

@@ -1,4 +1,4 @@
-import { useEffect, type ReactNode } from 'react'
+import { useEffect, type CSSProperties, type ReactNode } from 'react'
 
 /** 手作風元件：緞帶標題、對話框、標籤按鈕、橫線紙文字。樣式在 src/craft.css。 */
 
@@ -20,13 +20,38 @@ export function useReveal() {
   }, [])
 }
 
-/** 讓布料、木板邊緣略為不規則的濾鏡，整頁放一次即可。 */
-export function RoughEdge() {
+const asset = (name: string) => `url("${new URL(`./assets/craft/${name}`, document.baseURI).href}")`
+
+/** 素材網址交給 craft.css 使用；以網頁位置為準，放在子路徑也找得到。 */
+export const craftVars = {
+  '--linen': asset('linen.webp'),
+  '--felt-img': asset('felt.webp'),
+  '--header-edge': asset('header-edge.webp'),
+  '--stitch-v': asset('stitch-v.svg'),
+  '--stitch-frame': asset('stitch-frame.svg'),
+  '--shelf': asset('shelf.webp'),
+  '--board': asset('board.webp'),
+  '--ribbon': asset('ribbon.webp'),
+  '--ribbon-tail': asset('ribbon-tail.webp'),
+  '--stamp': asset('stamp.webp'),
+  '--dots': asset('dots.svg'),
+  '--dots-frame': asset('dots-frame.svg'),
+  '--dots-round': asset('dots-frame-round.svg'),
+  '--bubble-tail': asset('bubble-tail.svg'),
+} as CSSProperties
+
+/** 標題的貼紙白邊：外擴後取中線，轉角保持圓滑，再加一層淡影。整頁放一次即可。 */
+export function StickerFilter() {
   return (
     <svg width="0" height="0" className="absolute" aria-hidden="true">
-      <filter id="rough-edge" x="-5%" y="-20%" width="110%" height="140%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="7" />
-        <feDisplacementMap in="SourceGraphic" scale="4" xChannelSelector="R" yChannelSelector="G" />
+      <filter id="sticker-outline" x="-5%" y="-15%" width="110%" height="135%" colorInterpolationFilters="sRGB">
+        <feMorphology in="SourceAlpha" operator="dilate" radius="4" result="wide" />
+        <feGaussianBlur in="wide" stdDeviation="3" />
+        <feComponentTransfer result="edge"><feFuncA type="linear" slope="7" intercept="-1.6" /></feComponentTransfer>
+        <feFlood floodColor="#fffefa" />
+        <feComposite in2="edge" operator="in" result="white" />
+        <feDropShadow in="white" dx="0" dy="3" stdDeviation="3" floodColor="#30382a" floodOpacity="0.35" result="base" />
+        <feMerge><feMergeNode in="base" /><feMergeNode in="SourceGraphic" /></feMerge>
       </filter>
     </svg>
   )

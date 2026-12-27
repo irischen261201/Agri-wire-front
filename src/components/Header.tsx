@@ -14,10 +14,10 @@ export default function Header() {
   const [open, setOpen] = useState(false)
 
   return (
-    <header className="linen-forest stitch-bar sticky top-0 z-40 text-white">
+    <header className="felt stitch-bar sticky top-0 z-40 text-white">
       <div className="mx-auto flex h-[68px] max-w-[1120px] items-stretch px-4 lg:h-[88px]">
         <a href="#top" className="flex items-center pr-5" aria-label="回到首頁頂端">
-          <Logo inverse className="w-[104px] lg:w-[128px]" />
+          <Logo inverse className="mb-2 w-[92px] lg:w-[122px]" />
         </a>
 
         <nav aria-label="主選單" className="hidden flex-1 items-stretch lg:flex">
@@ -50,7 +50,7 @@ export default function Header() {
       </div>
 
       {open && (
-        <nav id="mobile-nav" aria-label="主選單" className="linen-forest absolute inset-x-0 top-full px-5 pt-1 pb-5 shadow-lg lg:hidden">
+        <nav id="mobile-nav" aria-label="主選單" className="felt absolute inset-x-0 top-full px-5 pt-4 pb-5 shadow-lg lg:hidden">
           {[...nav, { href: links.line, label: '加入 LINE', sub: '收預警', icon: './assets/web/leaf-green.webp' }].map((n) => (
             <a key={n.label} href={n.href} onClick={() => setOpen(false)} className="flex items-center gap-3 border-b-2 border-dashed border-white/40 py-3 text-[18px]">
               <img src={n.icon} alt="" className="h-9 w-10 object-contain" />

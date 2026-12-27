@@ -21,10 +21,10 @@ export default function Hero() {
         />
         <img src="./assets/web/cloud.webp" alt="" className="anim-drift pointer-events-none absolute top-6 left-0 w-40 opacity-80 md:w-56" style={{ animationDuration: '80s' }} />
         {/* 下緣桌面：蔬果站在上面 */}
-        <div className="linen absolute inset-x-0 bottom-0 h-40 border-t-[6px] border-[#c9a56b] sm:h-36" aria-hidden="true" />
+        <div className="linen absolute inset-x-0 bottom-0 h-40 sm:h-36" aria-hidden="true"><div className="shelf absolute inset-x-0 -top-2 h-5" /></div>
 
         <div className="relative mx-auto flex max-w-[1120px] flex-col items-center px-4 pt-10 sm:pt-14">
-          <h1 className="sticker text-center text-[42px] leading-[1.25] tracking-[0.04em] sm:text-[60px] lg:text-[76px]" aria-label="報價前，先看會不會賠">
+          <h1 className="sticker-text text-center text-[42px] leading-[1.25] tracking-[0.04em] sm:text-[60px] lg:text-[76px]" aria-label="報價前，先看會不會賠">
             <span aria-hidden="true">
               {title.map(([c, color], i) => (
                 <span key={i} style={{ color }}>
@@ -34,7 +34,7 @@ export default function Hero() {
               ))}
             </span>
           </h1>
-          <div className="mt-5 rounded-xl bg-[#fffefa]/90 px-5 py-2 text-center">
+          <div className="mt-5 rounded-xl bg-[#fffefa]/92 px-6 pt-2 pb-3 text-center">
             <Ruled className="sm:text-[19px]" lines={['選商品、填你的報價，', '馬上知道進貨漲到多少會賠錢。']} />
           </div>
 
@@ -42,7 +42,7 @@ export default function Hero() {
             {crops.map((c, i) => (
               <li key={c.id} className={`crop-pop w-[24%] sm:w-[13%] ${i > 3 ? 'hidden sm:block' : ''}`} style={{ animationDelay: `${0.5 + i * 0.15}s` }}>
                 <div className="crop-sway" style={{ animationDelay: `${-i * 0.7}s`, animationDuration: `${2.4 + (i % 3) * 0.4}s` }}>
-                  <img src={c.image} alt={c.name} width={240} height={240} className="sticker h-auto w-full" />
+                  <img src={`./assets/craft/sticker-crop-${c.id}.webp`} alt={c.name} width={268} height={268} className="h-auto w-full" />
                 </div>
               </li>
             ))}
@@ -53,7 +53,7 @@ export default function Hero() {
       <div className="relative z-10 mx-auto -mt-20 max-w-[900px] px-4 pb-20 sm:-mt-16">
         <div className="board flex flex-col items-center gap-5 px-8 py-8 sm:flex-row sm:gap-8 sm:px-10">
           <Logo className="w-44 shrink-0 sm:w-48" />
-          <p className="flex-1 text-center text-[20px] leading-relaxed text-forest sm:border-l-2 sm:border-dotted sm:border-field sm:pl-8 sm:text-left">
+          <p className="flex-1 text-center text-[20px] leading-relaxed text-forest sm:pl-4 sm:text-left">
             超越價格，
             <br />
             看懂農業經濟

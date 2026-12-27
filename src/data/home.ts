@@ -63,9 +63,9 @@ export const reasons: Reason[] = [
 
 /** 報價試算三步驟。系統只算風險，不給建議價（SRS 非目標）。 */
 export const quoteSteps = [
-  { step: '步驟 1', name: '選商品', bubble: '要報哪一項？', lines: ['選商品與供貨期，', '系統帶出過去的行情。'], wash: '#dcebb9', image: './assets/illust/step-1-calendar.webp' },
-  { step: '步驟 2', name: '填報價', bubble: '你打算報多少？', lines: ['輸入你的報價', '與進貨成本。'], wash: '#f5e29a', image: './assets/illust/step-2-quote.webp' },
-  { step: '步驟 3', name: '看毛利', bubble: '撐不撐得住？', lines: ['歷史情境下的毛利，', '一次看清楚。'], wash: '#c3e4e4', image: './assets/illust/step-3-margin.webp' },
+  { step: '步驟 1', name: '選商品', bubble: '要報哪一項？', lines: ['選商品與供貨期，', '系統帶出過去的行情。'], wash: '#dcebb9', sticker: './assets/craft/sticker-step-1-calendar.webp' },
+  { step: '步驟 2', name: '填報價', bubble: '你打算報多少？', lines: ['輸入你的報價', '與進貨成本。'], wash: '#f5e29a', sticker: './assets/craft/sticker-step-2-quote.webp' },
+  { step: '步驟 3', name: '看毛利', bubble: '撐不撐得住？', lines: ['歷史情境下的毛利，', '一次看清楚。'], wash: '#c3e4e4', sticker: './assets/craft/sticker-step-3-margin.webp' },
 ]
 
 export interface NewsItem {

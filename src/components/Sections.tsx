@@ -16,14 +16,14 @@ export function QuoteSteps() {
             <li key={s.step} className="mx-auto flex w-full max-w-[320px] flex-col items-center">
               <Bubble>{s.bubble}</Bubble>
               <div className="mt-4 flex items-center gap-3 text-forest">
-                <span className="stamp h-[76px] w-[76px] text-[38px]" aria-hidden="true">{i + 1}</span>
+                <span className="stamp text-[38px]" aria-hidden="true">{i + 1}</span>
                 <span className="flex flex-col leading-tight">
                   <span className="text-[16px]">{s.step}</span>
                   <span className="text-[25px]">{s.name}</span>
                 </span>
               </div>
               <div className="blob mt-6 flex aspect-[1/0.95] w-full max-w-[280px] items-center justify-center" style={{ backgroundColor: s.wash, animationDelay: `${-i * 3}s` }}>
-                <img src={s.image} alt="" width={240} height={160} loading="lazy" className="sticker w-[78%]" />
+                <img src={s.sticker} alt="" width={536} height={376} loading="lazy" className="w-[84%]" />
               </div>
               <Ruled className="mt-6 w-full max-w-[250px]" lines={s.lines} />
             </li>
@@ -73,7 +73,7 @@ export function BottomPair() {
           <p className="text-[15px] text-ink-soft">版面示意：情報卡 API 上線後顯示真實內容與來源</p>
           <ul className="mt-2 flex flex-col">
             {newsCategories.map((k) => (
-              <li key={k.name} className="flex items-center gap-4 border-b-2 border-dotted border-field/60 py-3">
+              <li key={k.name} className="flex items-center gap-4 dotted-row py-3">
                 <CropBadge name={k.name} tone={k.tone} size={48} />
                 <div>
                   <p className="text-[15px] text-forest">{k.name}</p>
@@ -85,7 +85,7 @@ export function BottomPair() {
         </div>
 
         <div id="contact" className="flex scroll-mt-28 flex-col items-center gap-10">
-          <img src="./assets/illust/trader.webp" alt="" width={160} height={160} loading="lazy" className="sticker w-40" />
+          <img src="./assets/craft/sticker-trader.webp" alt="" width={376} height={376} loading="lazy" className="w-44" />
           <div className="note w-full">
             <h3>我們可以幫忙</h3>
             <p className="text-[20px] leading-[1.8] text-forest">
@@ -144,7 +144,7 @@ const footerNav = [
 
 export function Footer() {
   return (
-    <footer id="sources" className="linen-forest text-white">
+    <footer id="sources" className="felt text-white">
       <div className={`${wrap} flex flex-col gap-6 py-8 md:flex-row md:items-center md:justify-between`}>
         <div className="flex flex-col gap-3 text-[16px]">
           <nav aria-label="頁尾選單" className="flex flex-wrap gap-x-5">
