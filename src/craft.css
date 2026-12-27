@@ -1,18 +1,18 @@
 /* 首頁的手作風樣式。布料、緞帶、木框、貼紙由 scripts/build_craft_assets.py 產生，放在 public/assets/craft/。 */
 
 @layer components {
-.craft { --felt: #568c3b; font-family: 'Huninn', 'Noto Sans TC', system-ui, sans-serif; font-synthesis: none; overflow-x: clip; }
+.craft { --felt: #3f7d3a; --cta: #c4532c; --cream: #f8f0dc; --leaf: #e6efd9; font-family: 'Huninn', 'Noto Sans TC', system-ui, sans-serif; font-synthesis: none; overflow-x: clip; }
 .craft p { text-wrap: balance; }
 
 /* 底紋 */
-.linen { background: var(--linen) 0 0 / 384px, #f8f0dc; }
-.linen-field { background: var(--linen) 0 0 / 384px, #bad151; }
+.linen { background: var(--linen) 0 0 / 384px, var(--cream); }
+.linen-leaf { background: var(--linen) 0 0 / 384px, var(--leaf); }
 .felt { background: var(--felt-img) 0 0 / 256px, var(--felt); }
 .grid-paper {
   background:
-    linear-gradient(#eef0e2 1px, transparent 1px) 0 0 / 22px 22px,
-    linear-gradient(90deg, #eef0e2 1px, transparent 1px) 0 0 / 22px 22px,
-    #fffefa;
+    linear-gradient(#d9e5c8 1px, transparent 1px) 0 0 / 22px 22px,
+    linear-gradient(90deg, #d9e5c8 1px, transparent 1px) 0 0 / 22px 22px,
+    var(--leaf);
 }
 
 /* 選單列：下緣是手剪的布邊與縫線 */
@@ -34,17 +34,19 @@
 
 /* 地圖上的產區：滑過或選到時整個縣市亮起 */
 .county { cursor: pointer; }
-.county path { fill: #ffe45c; fill-opacity: 0; stroke: #fffefa; stroke-width: 7; stroke-opacity: 0; stroke-linejoin: round; transition: fill-opacity 0.2s, stroke-opacity 0.2s; }
-.county rect { fill: #fffefa; stroke: #c9a56b; stroke-width: 5; transition: fill 0.2s; }
+.county path { fill: #e07a50; fill-opacity: 0; stroke: #fffefa; stroke-width: 7; stroke-opacity: 0; stroke-linejoin: round; transition: fill-opacity 0.2s, stroke-opacity 0.2s; }
+.county rect { fill: #fffefa; stroke: #b98b52; stroke-width: 5; transition: fill 0.2s; }
 .county text { fill: var(--color-ink); transition: fill 0.2s; }
 .county:hover path { fill-opacity: 0.4; stroke-opacity: 1; }
 .county-lit path { fill-opacity: 0.8 !important; stroke-opacity: 1; }
-.county-lit rect { fill: #a5452f; }
+.county-lit rect { fill: var(--cta); }
 .county-lit text { fill: #fff; }
 
 /* 看板由上方落下 */
 .board-drop { animation: board-drop 0.8s cubic-bezier(0.39, 0.58, 0.57, 1) 0.5s both; }
 @keyframes board-drop { from { opacity: 0; transform: translateY(-46px); } }
+
+@keyframes sign-swing { 0% { transform: rotate(-1.6deg); } 30% { transform: rotate(1.1deg); } 58% { transform: rotate(-0.6deg); } 82% { transform: rotate(0.25deg); } 100% { transform: rotate(0); } }
 
 /* 緞帶標題 */
 .ribbon { position: relative; isolation: isolate; width: min(660px, 100% - 104px); height: 72px; margin-inline: auto; scroll-margin-top: 120px; }
@@ -53,25 +55,31 @@
 .ribbon::before { left: -42px; }
 .ribbon::after { right: -42px; transform: scaleX(-1); }
 
-/* 對話框 */
-.bubble { position: relative; width: fit-content; border: 18px solid transparent; border-image: var(--dots-round) 18 / 18px round; padding: 0 6px; margin-block: -6px 0; font-size: 17px; line-height: 1.2; color: var(--color-forest); transform-origin: 80% 120%; }
-.bubble::after { content: ''; position: absolute; right: 12px; bottom: -28px; width: 24px; height: 14px; background: #fffefa var(--bubble-tail) 0 0 / 24px 14px no-repeat; clip-path: polygon(0 0, 100% 0, 60% 100%, 40% 100%); }
-
 /* 圓徽章 */
 .stamp { display: grid; place-items: center; flex-shrink: 0; width: 84px; height: 84px; padding: 0 8px 8px 0; background: var(--stamp) 0 0 / 84px; color: #fff; }
 
-/* 插畫底：緩慢變形的布塊 */
-.blob { background-image: var(--linen); background-size: 384px; border-radius: 48% 52% 46% 54% / 44% 48% 52% 56%; animation: blob 6s ease-in-out infinite alternate; }
-@keyframes blob {
-  33% { border-radius: 54% 46% 52% 48% / 50% 43% 57% 50%; }
-  66% { border-radius: 45% 55% 49% 51% / 55% 52% 48% 45%; }
-  to { border-radius: 52% 48% 56% 44% / 46% 56% 44% 54%; }
-}
-
 /* 橫線紙文字 */
 .ruled { font-size: 17px; line-height: 34px; color: var(--color-forest); }
-.ruled span { display: block; background: var(--dots) 0 100% / 240px 3px repeat-x; }
+.ruled > * { display: block; background: var(--dots) 0 100% / 240px 3px repeat-x; }
 .dotted-row { background: var(--dots) 0 100% / 240px 3px repeat-x; }
+
+/* 功能介紹區 */
+.sign { position: relative; padding-top: 118px; transform-origin: 50% 0; }
+.sign::before, .sign::after { content: ''; position: absolute; top: 0; width: 6px; height: 124px; background: var(--rope) 0 0 / 6px 48px repeat-y; }
+.sign::before { left: 14%; }
+.sign::after { right: 14%; }
+.sign-tab { position: absolute; top: 88px; left: 50%; width: min(340px, 64%); height: 38px; transform: translateX(-50%); display: grid; place-items: center; padding-top: 4px; background: var(--sign-tab) 50% 0 / 100% 38px; color: #2e1d05; font-size: 17px; white-space: nowrap; }
+.ruled-list { font-size: 18px; line-height: 30px; }
+.ruled-list li { display: flex; align-items: baseline; gap: 12px; padding: 7px 0 8px; }
+.ruled-list b, .ruled-list i { flex: 0 0 66px; }
+.ruled-list b { font-weight: 400; font-size: 16px; line-height: 26px; text-align: center; color: #fff; background: var(--felt-img) 0 0 / 256px, var(--felt); clip-path: polygon(0 1px, 100% 0, 98% 100%, 2% 97%); }
+.entry-card { display: flex; align-items: center; gap: 14px; height: 100%; padding: 10px 14px 10px 10px; background: #fffefa; color: var(--color-forest); box-shadow: 4px 4px 0 rgb(48 90 60 / 0.16); transition: transform 0.15s, box-shadow 0.15s; }
+.entry-card:hover { transform: translate(3px, 3px); box-shadow: 1px 1px 0 rgb(48 90 60 / 0.16); }
+.entry-card-pic { display: grid; place-items: center; flex: 0 0 72px; height: 72px; }
+.entry-card-pic img { width: 62px; height: 62px; object-fit: contain; }
+.dots-box { border: 6px solid transparent; border-image: var(--dots-frame) 6 / 6px round; padding: 14px; }
+.speech-tag { position: relative; width: fit-content; padding: 5px 26px; background: var(--felt-img) 0 0 / 256px, var(--felt); color: #fff; font-size: 17px; }
+.speech-tag::before { content: ''; position: absolute; left: -9px; top: calc(50% - 6px); border: solid transparent; border-width: 6px 10px 6px 0; border-right-color: var(--felt); }
 
 /* 標籤按鈕：手剪布片、上緣小缺角、錯位淺色底 */
 .label-link { position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 8px 28px 6px; color: #fff; font-size: 17px; text-align: center; transition: transform 0.15s; }
@@ -80,30 +88,25 @@
   clip-path: polygon(0 9px, calc(50% - 7px) 8px, calc(50% - 1px) 0, calc(50% + 6px) 8px, 78% 7px, 100% 6px, calc(100% - 1px) 60%, 100% calc(100% - 1px), 60% 100%, 1px calc(100% - 2px), 2px 45%);
 }
 .label-link::before { background: var(--felt-img) 0 0 / 256px, var(--felt); }
-.label-link::after { z-index: -2; background: #ceddab; transform: translate(4px, 4px); transition: transform 0.15s; }
+.label-link::after { z-index: -2; background: #c8d8b2; transform: translate(4px, 4px); transition: transform 0.15s; }
 .label-link:hover { transform: translate(3px, 3px); }
 .label-link:hover::after { transform: translate(1px, 1px); }
 .label-link:hover::before { filter: brightness(0.9); }
 .label-link-big { min-height: 60px; padding-inline: 40px; font-size: 21px; }
+.label-link-big::before { background: var(--cta); }
+.label-link-big::after { background: #efcfb9; }
 
 /* 點線框＋左上標籤 */
 .note { position: relative; border: 6px solid transparent; border-image: var(--dots-frame) 6 / 6px round; background: rgb(255 254 250 / 0.72) padding-box; padding: 42px 20px 18px; }
 .note > h3 { position: absolute; isolation: isolate; top: -24px; left: -14px; padding: 7px 28px; color: #fff; font-size: 18px; }
 .note > h3::before, .note > h3::after { content: ''; position: absolute; inset: 0; z-index: -1; clip-path: polygon(0 2px, 60% 0, 100% 1px, calc(100% - 2px) 55%, 100% 100%, 45% calc(100% - 1px), 1px 100%); }
 .note > h3::before { background: var(--felt-img) 0 0 / 256px, var(--felt); }
-.note > h3::after { z-index: -2; background: #ceddab; transform: translate(4px, 4px); }
+.note > h3::after { z-index: -2; background: #c8d8b2; transform: translate(4px, 4px); }
 .dotted-card { border: 6px solid transparent; border-image: var(--dots-frame) 6 / 6px round; background: #fffefa padding-box; }
 
-/* 釘在牆上的紙卡 */
-.pinned { position: relative; background: linear-gradient(170deg, #fffefb, #fbf8ee); box-shadow: 0 1px 1px rgb(80 64 30 / 0.12), 2px 6px 12px rgb(80 64 30 / 0.16); transition: transform 0.25s; }
-.pinned::before { content: ''; position: absolute; top: -10px; left: calc(50% - 32px); width: 64px; height: 21px; background: var(--linen) 0 0 / 384px, rgb(238 212 128 / 0.82); clip-path: polygon(0 0, 3% 20%, 0 40%, 3% 60%, 0 80%, 2% 100%, 98% 100%, 100% 80%, 97% 60%, 100% 40%, 97% 20%, 100% 0); transform: rotate(-3deg); }
-.pinned:nth-child(odd) { transform: rotate(-1.4deg); }
-.pinned:nth-child(even) { transform: rotate(1.2deg); }
-.pinned:hover { transform: rotate(0) translateY(-4px); }
-
-/* 黃色車縫卡 */
+/* 米白車縫卡 */
 .patch { position: relative; isolation: isolate; filter: drop-shadow(0 3px 5px rgb(70 80 20 / 0.28)); }
-.patch::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 18px 21px 17px 20px; background: var(--linen) 0 0 / 384px, #fdec62; }
+.patch::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 18px 21px 17px 20px; background: var(--linen) 0 0 / 384px, var(--cream); }
 .patch::after { content: ''; position: absolute; inset: 9px; z-index: -1; border: 18px solid transparent; border-image: var(--stitch-frame) 18 / 18px round; }
 
 /* 首屏蔬果：彈出後輕輕搖晃 */
@@ -118,13 +121,12 @@
   .ribbon:not([data-in]) { width: 110px; }
   .ribbon h2 { transition: color 0.4s 0.5s; }
   .ribbon:not([data-in]) h2 { color: transparent; }
-  .bubble { transition: transform 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) var(--late, 0s), opacity 0.2s var(--late, 0s); }
-  .bubble:not([data-in]) { transform: scale(0.3); opacity: 0; }
-  .ruled span { transition: clip-path 1s cubic-bezier(0.77, 0, 0.18, 1); clip-path: inset(0); }
-  .ruled:not([data-in]) span { clip-path: inset(0 100% 0 0); }
+  .sign[data-in] { animation: sign-swing 1.8s ease-out; }
+  .ruled > * { transition: clip-path 1s cubic-bezier(0.77, 0, 0.18, 1); clip-path: inset(0); }
+  .ruled:not([data-in]) > * { clip-path: inset(0 100% 0 0); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .blob, .crop-pop, .crop-sway, .board-drop { animation: none; }
+  .crop-pop, .crop-sway, .board-drop { animation: none; }
 }
 @media (max-width: 639px) {
   .ribbon h2 { font-size: 22px; letter-spacing: 0.06em; }

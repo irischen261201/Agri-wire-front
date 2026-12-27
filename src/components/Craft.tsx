@@ -1,6 +1,6 @@
 import { useEffect, type CSSProperties, type ReactNode } from 'react'
 
-/** 手作風元件：緞帶標題、對話框、標籤按鈕、橫線紙文字。樣式在 src/craft.css。 */
+/** 手作風元件：緞帶標題、標籤按鈕、橫線紙文字。樣式在 src/craft.css。 */
 
 /** 捲到畫面內時加上 data-in，讓帶 data-reveal 的元素播放一次進場動畫。 */
 export function useReveal() {
@@ -36,8 +36,8 @@ export const craftVars = {
   '--stamp': asset('stamp.webp'),
   '--dots': asset('dots.svg'),
   '--dots-frame': asset('dots-frame.svg'),
-  '--dots-round': asset('dots-frame-round.svg'),
-  '--bubble-tail': asset('bubble-tail.svg'),
+  '--sign-tab': asset('sign-tab.webp'),
+  '--rope': asset('rope.webp'),
 } as CSSProperties
 
 /** 標題的貼紙白邊：外擴後取中線，轉角保持圓滑，再加一層淡影。整頁放一次即可。 */
@@ -66,21 +66,16 @@ export function Ribbon({ id, children }: { id?: string; children: ReactNode }) {
   )
 }
 
-/** late：晚幾秒彈出，讓並排的幾個依序出現。 */
-export function Bubble({ children, late = 0 }: { children: ReactNode; late?: number }) {
-  return <p data-reveal className="bubble" style={{ '--late': `${late}s` } as CSSProperties}>{children}</p>
-}
-
 export function LabelLink({ href, children, big = false }: { href: string; children: ReactNode; big?: boolean }) {
   return <a href={href} className={big ? 'label-link label-link-big' : 'label-link'}>{children}</a>
 }
 
 /** 每行一條點線的橫線紙，文字由左往右逐行出現。 */
-export function Ruled({ lines, className = '', late = 0 }: { lines: string[]; className?: string; late?: number }) {
+export function Ruled({ lines, className = '' }: { lines: string[]; className?: string }) {
   return (
     <p data-reveal className={`ruled ${className}`}>
       {lines.map((l, i) => (
-        <span key={l} style={{ transitionDelay: `${late + i * 0.2}s` }}>{l}</span>
+        <span key={l} style={{ transitionDelay: `${i * 0.2}s` }}>{l}</span>
       ))}
     </p>
   )
