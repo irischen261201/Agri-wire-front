@@ -24,7 +24,7 @@ npm run build    # 型別檢查＋打包到 dist/
 ## 報價單與價格預測
 
 - 報價單（`#quotation`）：內容與輸出格式在 `src/data/quotation.ts`，A4 版面在 `src/data/quotationPage.ts`（畫成圖片再包成 PDF），分享、儲存、複製在 `src/data/deliver.ts`。公司章與填過的資料只存在使用者的裝置，簽名不儲存。
-- 價格預測是參考資訊，預設收合，不影響賠賺試算。算法與回測在 `scripts/build_risk_data.py`，和 `risk.json` 一起產生。
+- 價格預測是參考資訊，以趨勢圖顯示過去週均價與預測範圍（`src/components/ForecastChart.tsx`），不影響賠賺試算。算法與回測在 `scripts/build_risk_data.py`，和 `risk.json` 一起產生。
 
 ## 手機 App（Android）
 

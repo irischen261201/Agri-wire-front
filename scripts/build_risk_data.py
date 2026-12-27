@@ -3,6 +3,7 @@
 用法：python scripts/build_risk_data.py <ETL repo 路徑>
 - 價格：國產合計（in_domestic_total）臺北一＋臺北二加權週均價
 - ratios[h]：過去資料中「h 週後週均價 ÷ 當週週均價」的 0–100 百分位
+- history：最近 52 週的實際週均價，畫趨勢圖用
 - forecast：未來 12 週的參考價。從最新週均價出發，逐週靠向往年同週的平均。
   2026-12-28 回測比較過沿用現價、往年同週、ETS 等方法，這個做法在 5–8 週後大致最準或接近最準。
 """
@@ -74,6 +75,7 @@ def main(etl: Path) -> None:
             "lastPrice": round(float(price.dropna().iloc[-1]), 1),
             "prev4Price": round(float(price.dropna().iloc[-5]), 1),
             "forecast": forecast(price.dropna()),
+            "history": [[str(d.date()), round(float(v), 1)] for d, v in price.dropna().iloc[-52:].items()],
             "ratios": ratios,
             "samples": samples,
             "seedlings": [

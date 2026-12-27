@@ -23,6 +23,8 @@ export interface ForecastWeek {
 
 interface ProductRisk {
   forecast: ForecastWeek[]
+  /** 最近 52 週的實際週均價：[週日日期, 元/公斤] */
+  history: [string, number][]
   lastPrice: number
   prev4Price: number
   ratios: Record<string, number[]>
@@ -32,7 +34,7 @@ interface ProductRisk {
 }
 
 export const dataEnd = raw.dataEnd
-export const risk = raw.products as Record<ProductId, ProductRisk>
+export const risk = raw.products as unknown as Record<ProductId, ProductRisk>
 
 export interface Product {
   id: ProductId
