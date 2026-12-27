@@ -1,5 +1,5 @@
 import { crops, links } from '../data/home'
-import { LabelLink, Ruled } from './Craft'
+import { LabelLink } from './Craft'
 import Logo from './Logo'
 
 const title = [...'報價前，先看會不會賠']
@@ -33,11 +33,8 @@ export default function Hero() {
               ))}
             </span>
           </h1>
-          <div className="mt-5 rounded-xl bg-[#fffefa]/92 px-6 pt-2 pb-3 text-center">
-            <Ruled className="sm:text-[19px]" lines={['選商品、填你的報價，', '馬上知道進貨漲到多少會賠錢。']} />
-          </div>
 
-          <ul className="mt-24 flex w-full items-end justify-center gap-1 sm:mt-28 sm:gap-3" aria-label="七項商品">
+          <ul className="mt-40 flex w-full items-end justify-center gap-1 sm:mt-48 sm:gap-3" aria-label="七項商品">
             {crops.map((c, i) => (
               <li key={c.id} className={`crop-pop w-[24%] sm:w-[13%] ${i > 3 ? 'hidden sm:block' : ''}`} style={{ animationDelay: `${0.5 + i * 0.3}s` }}>
                 <div className="crop-sway" style={{ animationDelay: `${-i * 0.7}s`, animationDuration: `${2.4 + (i % 3) * 0.4}s` }}>
