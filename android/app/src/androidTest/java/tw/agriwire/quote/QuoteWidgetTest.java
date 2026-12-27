@@ -53,21 +53,50 @@ public class QuoteWidgetTest {
         assertEquals(View.GONE, quiet.findViewById(R.id.widget_count).getVisibility());
     }
 
+    @Test
+    public void panelCalculatesAndConverts() throws Exception {
+        Context themed = new android.view.ContextThemeWrapper(context, R.style.AppTheme);
+        View[] panel = new View[1];
+        InstrumentationRegistry.getInstrumentation().runOnMainSync(() -> {
+            panel[0] = new CalculatorPanel(themed, new Calculator()).view;
+            for (String key : new String[] { "1", "2", "×", "5" }) press(panel[0], key);
+            panel[0].findViewById(R.id.unit_catty).performClick();
+        });
+        save(panel[0], "panel.png", 320, 0);
+        assertEquals("12×5", ((TextView) panel[0].findViewById(R.id.panel_expression)).getText().toString());
+        assertEquals("= 60", ((TextView) panel[0].findViewById(R.id.panel_result)).getText().toString());
+        assertEquals("36\n公斤", ((TextView) panel[0].findViewById(R.id.unit_kg)).getText().toString());
+        assertEquals("960\n兩", ((TextView) panel[0].findViewById(R.id.unit_tael)).getText().toString());
+    }
+
+    private static void press(View panel, String key) {
+        java.util.ArrayList<View> found = new java.util.ArrayList<>();
+        panel.findViewById(R.id.panel_keys).findViewsWithText(found, key, View.FIND_VIEWS_WITH_TEXT);
+        found.get(0).performClick();
+    }
+
     /** 照 4x2 格的大小畫出來並存檔，方便用眼睛檢查 */
     private View draw(String name, Date now) throws Exception {
         View[] result = new View[1];
         InstrumentationRegistry.getInstrumentation().runOnMainSync(() -> result[0] = QuoteWidget.render(context, now).apply(context, new FrameLayout(context)));
-        View view = result[0];
+        save(result[0], name, 320, 150);
+        return result[0];
+    }
+
+    /** heightDp 為 0 時依內容決定高度 */
+    private void save(View view, String name, int widthDp, int heightDp) throws Exception {
         float density = context.getResources().getDisplayMetrics().density;
-        int width = Math.round(320 * density);
-        int height = Math.round(150 * density);
-        view.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(height, View.MeasureSpec.EXACTLY));
-        view.layout(0, 0, width, height);
-        Bitmap bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
+        int width = Math.round(widthDp * density);
+        int height = Math.round(heightDp * density);
+        view.measure(
+            View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
+            View.MeasureSpec.makeMeasureSpec(height, heightDp == 0 ? View.MeasureSpec.UNSPECIFIED : View.MeasureSpec.EXACTLY)
+        );
+        view.layout(0, 0, width, view.getMeasuredHeight());
+        Bitmap bitmap = Bitmap.createBitmap(width, view.getMeasuredHeight(), Bitmap.Config.ARGB_8888);
         view.draw(new Canvas(bitmap));
         try (FileOutputStream out = new FileOutputStream(new File(context.getFilesDir(), name))) {
             bitmap.compress(Bitmap.CompressFormat.PNG, 100, out);
         }
-        return view;
     }
 }

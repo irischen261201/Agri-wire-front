@@ -1,4 +1,4 @@
-// 透過 WebView 的除錯介面，像使用者一樣設定 27 日報價、提前 2 天、19 點推播
+// 透過 WebView 的除錯介面，像使用者一樣設定 27 日報價、提前 2 天、19 點推播，並開啟懸浮工具
 const [page] = await (await fetch('http://localhost:9222/json')).json()
 const socket = new WebSocket(page.webSocketDebuggerUrl)
 await new Promise((resolve) => socket.addEventListener('open', resolve))
@@ -32,4 +32,12 @@ const status = await run(`(async () => {
 })()`)
 console.log(status)
 if (!status.startsWith('已開啟')) throw new Error('提醒沒有開成功')
+
+const floating = await run(`(async () => {
+  document.querySelector('#floating button').click()
+  await new Promise((r) => setTimeout(r, 1500))
+  return document.querySelector('#floating [role=status]').textContent
+})()`)
+console.log(floating)
+if (!floating.startsWith('已開啟')) throw new Error('懸浮工具沒有開成功')
 socket.close()

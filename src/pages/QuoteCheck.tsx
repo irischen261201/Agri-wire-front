@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import FloatingTool from '../components/FloatingTool'
 import InstallApp from '../components/InstallApp'
 import Logo from '../components/Logo'
 import { isNative } from '../data/native'
@@ -301,6 +302,7 @@ export default function QuoteCheck() {
 
         <div className="mt-8 grid items-start gap-5 lg:grid-cols-2">
           <Reminder />
+          <FloatingTool />
           <InstallApp />
         </div>
       </main>

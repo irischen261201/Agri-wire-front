@@ -27,6 +27,12 @@ public class QuoteWidget extends AppWidgetProvider {
         context.getSharedPreferences(STORE, Context.MODE_PRIVATE).edit().putString(TIMELINE, timeline).apply();
         AppWidgetManager manager = AppWidgetManager.getInstance(context);
         manager.updateAppWidget(new ComponentName(context, QuoteWidget.class), render(context, new Date()));
+        FloatingService.contentChanged();
+    }
+
+    /** 今天要顯示的內容 */
+    static JSONObject current(Context context, Date now) {
+        return current(context.getSharedPreferences(STORE, Context.MODE_PRIVATE).getString(TIMELINE, "[]"), now);
     }
 
     @Override
@@ -54,8 +60,7 @@ public class QuoteWidget extends AppWidgetProvider {
     }
 
     static RemoteViews render(Context context, Date now) {
-        String timeline = context.getSharedPreferences(STORE, Context.MODE_PRIVATE).getString(TIMELINE, "[]");
-        JSONObject state = current(timeline, now);
+        JSONObject state = current(context, now);
         int count = state == null ? 0 : state.optInt("count");
 
         RemoteViews views = new RemoteViews(context.getPackageName(), R.layout.quote_widget);
