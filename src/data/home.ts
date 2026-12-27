@@ -1,6 +1,8 @@
 // 首頁內容。商品、產區依專案 12/15 決定與 113 年農情統計核對的測站產區。
 // 最新情報由後端的情報卡提供，見 components/Sections.tsx。
 
+import type { SceneName } from '../components/Scene'
+
 export type RegionId = 'yilan' | 'nantou' | 'changhua' | 'yunlin' | 'import'
 
 export interface Region {
@@ -55,7 +57,7 @@ export interface Feature {
   lines: { label?: string; text: string }[]
   cards: { href: string; image: string; sub: string; title: string }[]
   note: { tag: string; text: string; image: string }
-  scene: string
+  scene: SceneName
   sceneAlt: string
 }
 
@@ -78,7 +80,7 @@ export const features: Feature[] = [
       { href: '#reminder', image: './assets/craft/tone-step-1-calendar.webp', sub: '每月不漏看', title: '報價前提醒我' },
     ],
     note: { tag: '先說清楚', text: '報價由你自己填，系統只算風險，不提供建議價。', image: './assets/craft/sticker-step-3-margin.webp' },
-    scene: './assets/craft/scene-desk.webp',
+    scene: 'desk',
     sceneAlt: '行口工作桌插畫：蔬菜、磅秤、報價單和計算機',
   },
   {
@@ -99,7 +101,7 @@ export const features: Feature[] = [
       { href: '#news', image: './assets/craft/tone-reason-03-typhoon.webp', sub: '預警與月報', title: '最新情報' },
     ],
     note: { tag: '我們做的事', text: '把散在各處的官方產銷資料，整理成提前一個月報價時用得上的情報。', image: './assets/craft/sticker-magnifier.webp' },
-    scene: './assets/craft/scene-lab.webp',
+    scene: 'lab',
     sceneAlt: '觀察桌插畫：氣象測站、菜苗、放大鏡，牆上掛著颱風和貨輪的畫',
   },
 ]

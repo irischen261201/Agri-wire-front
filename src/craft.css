@@ -46,8 +46,6 @@
 .board-drop { animation: board-drop 0.8s cubic-bezier(0.39, 0.58, 0.57, 1) 0.5s both; }
 @keyframes board-drop { from { opacity: 0; transform: translateY(-46px); } }
 
-@keyframes sign-swing { 0% { transform: rotate(-1.6deg); } 30% { transform: rotate(1.1deg); } 58% { transform: rotate(-0.6deg); } 82% { transform: rotate(0.25deg); } 100% { transform: rotate(0); } }
-
 /* 緞帶標題 */
 .ribbon { position: relative; isolation: isolate; width: min(660px, 100% - 104px); height: 72px; margin-inline: auto; scroll-margin-top: 120px; }
 .ribbon h2 { height: 100%; padding-bottom: 6px; display: flex; align-items: center; justify-content: center; overflow: hidden; white-space: nowrap; background: var(--ribbon) 50% 0 / 660px 72px; color: #fff; font-size: 26px; letter-spacing: 0.1em; }
@@ -64,7 +62,7 @@
 .dotted-row { background: var(--dots) 0 100% / 240px 3px repeat-x; }
 
 /* 功能介紹區 */
-.sign { position: relative; padding-top: 118px; transform-origin: 50% 0; }
+.sign { position: relative; padding-top: 118px; }
 .sign::before, .sign::after { content: ''; position: absolute; top: 0; width: 6px; height: 124px; background: var(--rope) 0 0 / 6px 48px repeat-y; }
 .sign::before { left: 14%; }
 .sign::after { right: 14%; }
@@ -116,14 +114,23 @@
 @keyframes crop-sway { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
 
 /* 進場動畫 */
+@keyframes show { from { opacity: 0; } }
+@keyframes rise { from { transform: translateY(5px); } }
+@keyframes drop { from { transform: translateY(-30px); } }
+@keyframes wipe { from { clip-path: inset(-8px calc(100% + 12px) -8px -12px); } to { clip-path: inset(-8px -8px -8px -12px); } }
 @media (prefers-reduced-motion: no-preference) {
   .ribbon { transition: width 0.8s cubic-bezier(0.77, 0, 0.18, 1); }
   .ribbon:not([data-in]) { width: 110px; }
   .ribbon h2 { transition: color 0.4s 0.5s; }
   .ribbon:not([data-in]) h2 { color: transparent; }
-  .sign[data-in] { animation: sign-swing 1.8s ease-out; }
-  .ruled > * { transition: clip-path 1s cubic-bezier(0.77, 0, 0.18, 1); clip-path: inset(0); }
-  .ruled:not([data-in]) > * { clip-path: inset(0 100% 0 0); }
+
+  /* rise 由下浮出、drop 由上放下、fade 淡入、wipe 由左往右拉開；延遲用 --d */
+  [data-reveal]:not([data-in]) :is(.rise, .drop, .fade, .wipe) { opacity: 0; }
+  [data-in] .rise { animation: rise 0.3s cubic-bezier(0.25, 1, 0.5, 1) var(--d, 0s) backwards, show 0.1s linear var(--d, 0s) backwards; }
+  [data-in] .drop { animation: drop 0.3s cubic-bezier(0.5, 0, 0.75, 0) var(--d, 0s) backwards, show 0.1s linear var(--d, 0s) backwards; }
+  [data-in] .fade { animation: show 0.1s linear var(--d, 0s) backwards; }
+  [data-in] .wipe { animation: wipe 0.7s cubic-bezier(0.83, 0, 0.17, 1) var(--d, 0s) backwards; }
+  [data-in] .wipe-slow { animation-duration: 1.1s; }
 }
 @media (prefers-reduced-motion: reduce) {
   .crop-pop, .crop-sway, .board-drop { animation: none; }

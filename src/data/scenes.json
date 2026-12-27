@@ -1,0 +1,296 @@
+{
+ "desk": [
+  {
+   "src": "./assets/craft/scene-desk-chart.webp",
+   "motion": "rise",
+   "order": 0,
+   "w": 260,
+   "h": 323,
+   "left": 7.143,
+   "top": 10.556,
+   "width": 30.952
+  },
+  {
+   "src": "./assets/craft/scene-desk-note-1.webp",
+   "motion": "rise",
+   "order": 1,
+   "w": 72,
+   "h": 70,
+   "left": 39.048,
+   "top": 28.981,
+   "width": 8.571
+  },
+  {
+   "src": "./assets/craft/scene-desk-note-2.webp",
+   "motion": "rise",
+   "order": 2,
+   "w": 73,
+   "h": 72,
+   "left": 46.19,
+   "top": 32.685,
+   "width": 8.69
+  },
+  {
+   "src": "./assets/craft/scene-desk-shelf-1.webp",
+   "motion": "rise",
+   "order": 3,
+   "w": 323,
+   "h": 61,
+   "left": 57.976,
+   "top": 20.185,
+   "width": 38.452
+  },
+  {
+   "src": "./assets/craft/scene-desk-cabbage.webp",
+   "motion": "drop",
+   "order": 5,
+   "w": 134,
+   "h": 123,
+   "left": 60.833,
+   "top": 10.833,
+   "width": 15.952
+  },
+  {
+   "src": "./assets/craft/scene-desk-napa.webp",
+   "motion": "drop",
+   "order": 6,
+   "w": 135,
+   "h": 146,
+   "left": 76.905,
+   "top": 8.704,
+   "width": 16.071
+  },
+  {
+   "src": "./assets/craft/scene-desk-shelf-2.webp",
+   "motion": "rise",
+   "order": 4,
+   "w": 322,
+   "h": 60,
+   "left": 57.976,
+   "top": 37.222,
+   "width": 38.333
+  },
+  {
+   "src": "./assets/craft/scene-desk-orange.webp",
+   "motion": "drop",
+   "order": 7,
+   "w": 134,
+   "h": 131,
+   "left": 60.952,
+   "top": 27.13,
+   "width": 15.952
+  },
+  {
+   "src": "./assets/craft/scene-desk-cherry.webp",
+   "motion": "drop",
+   "order": 8,
+   "w": 136,
+   "h": 154,
+   "left": 76.905,
+   "top": 24.907,
+   "width": 16.19
+  },
+  {
+   "src": "./assets/craft/scene-desk-floor.webp",
+   "motion": "fade",
+   "order": 9,
+   "w": 688,
+   "h": 56,
+   "left": 10.595,
+   "top": 92.963,
+   "width": 81.905
+  },
+  {
+   "src": "./assets/craft/scene-desk-table.webp",
+   "motion": "drop",
+   "order": 9,
+   "w": 716,
+   "h": 352,
+   "left": 7.857,
+   "top": 64.63,
+   "width": 85.238
+  },
+  {
+   "src": "./assets/craft/scene-desk-harvest.webp",
+   "motion": "drop",
+   "order": 13,
+   "w": 294,
+   "h": 189,
+   "left": 9.643,
+   "top": 49.352,
+   "width": 35.0
+  },
+  {
+   "src": "./assets/craft/scene-desk-scale.webp",
+   "motion": "drop",
+   "order": 14,
+   "w": 207,
+   "h": 166,
+   "left": 43.214,
+   "top": 51.574,
+   "width": 24.643
+  },
+  {
+   "src": "./assets/craft/scene-desk-quote.webp",
+   "motion": "drop",
+   "order": 15,
+   "w": 202,
+   "h": 164,
+   "left": 67.5,
+   "top": 51.574,
+   "width": 24.048
+  },
+  {
+   "src": "./assets/craft/scene-desk-cauliflower.webp",
+   "motion": "drop",
+   "order": 11,
+   "w": 137,
+   "h": 133,
+   "left": 33.214,
+   "top": 74.352,
+   "width": 16.31
+  },
+  {
+   "src": "./assets/craft/scene-desk-scallion.webp",
+   "motion": "drop",
+   "order": 12,
+   "w": 140,
+   "h": 143,
+   "left": 48.929,
+   "top": 73.056,
+   "width": 16.667
+  },
+  {
+   "src": "./assets/craft/scene-desk-crate.webp",
+   "motion": "drop",
+   "order": 10,
+   "w": 327,
+   "h": 161,
+   "left": 30.357,
+   "top": 81.944,
+   "width": 38.929
+  }
+ ],
+ "lab": [
+  {
+   "src": "./assets/craft/scene-lab-typhoon.webp",
+   "motion": "rise",
+   "order": 0,
+   "w": 356,
+   "h": 277,
+   "left": 5.952,
+   "top": 9.074,
+   "width": 42.381
+  },
+  {
+   "src": "./assets/craft/scene-lab-ship.webp",
+   "motion": "rise",
+   "order": 1,
+   "w": 357,
+   "h": 268,
+   "left": 52.619,
+   "top": 15.093,
+   "width": 42.5
+  },
+  {
+   "src": "./assets/craft/scene-lab-note-1.webp",
+   "motion": "rise",
+   "order": 2,
+   "w": 73,
+   "h": 72,
+   "left": 25.714,
+   "top": 36.667,
+   "width": 8.69
+  },
+  {
+   "src": "./assets/craft/scene-lab-note-2.webp",
+   "motion": "rise",
+   "order": 3,
+   "w": 73,
+   "h": 72,
+   "left": 33.214,
+   "top": 39.63,
+   "width": 8.69
+  },
+  {
+   "src": "./assets/craft/scene-lab-floor.webp",
+   "motion": "fade",
+   "order": 4,
+   "w": 688,
+   "h": 56,
+   "left": 10.595,
+   "top": 92.963,
+   "width": 81.905
+  },
+  {
+   "src": "./assets/craft/scene-lab-table.webp",
+   "motion": "drop",
+   "order": 4,
+   "w": 713,
+   "h": 352,
+   "left": 8.095,
+   "top": 64.63,
+   "width": 84.881
+  },
+  {
+   "src": "./assets/craft/scene-lab-station.webp",
+   "motion": "drop",
+   "order": 8,
+   "w": 313,
+   "h": 237,
+   "left": 9.881,
+   "top": 44.907,
+   "width": 37.262
+  },
+  {
+   "src": "./assets/craft/scene-lab-seedling.webp",
+   "motion": "drop",
+   "order": 9,
+   "w": 221,
+   "h": 165,
+   "left": 43.81,
+   "top": 51.667,
+   "width": 26.31
+  },
+  {
+   "src": "./assets/craft/scene-lab-magnifier.webp",
+   "motion": "drop",
+   "order": 10,
+   "w": 186,
+   "h": 160,
+   "left": 69.405,
+   "top": 52.037,
+   "width": 22.143
+  },
+  {
+   "src": "./assets/craft/scene-lab-apple.webp",
+   "motion": "drop",
+   "order": 6,
+   "w": 137,
+   "h": 138,
+   "left": 34.405,
+   "top": 74.259,
+   "width": 16.31
+  },
+  {
+   "src": "./assets/craft/scene-lab-orange.webp",
+   "motion": "drop",
+   "order": 7,
+   "w": 142,
+   "h": 139,
+   "left": 49.048,
+   "top": 74.167,
+   "width": 16.905
+  },
+  {
+   "src": "./assets/craft/scene-lab-crate.webp",
+   "motion": "drop",
+   "order": 5,
+   "w": 328,
+   "h": 160,
+   "left": 30.357,
+   "top": 81.944,
+   "width": 39.048
+  }
+ ]
+}
