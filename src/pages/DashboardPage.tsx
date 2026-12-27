@@ -59,7 +59,7 @@ function Dashboard() {
               <div className="mt-2 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{others.map((p) => <ProductCard key={p.slug} p={p} />)}</div>
             </>
           )}
-          <Source meta={{ ...list.reply.meta, note: '臺北一、二市場最近一週的加權批發均價。蘋果和櫻桃看進口貨，其他看國產貨。AI 判讀的紅色▲是偏漲，綠色▼是偏跌，尚未經人工審核。' }} />
+          <Source meta={{ ...list.reply.meta, note: '臺北一、二市場最近一週的加權批發均價。蘋果和櫻桃看進口貨，其他看國產貨。AI 判讀的紅色上升線是偏漲，綠色下降線是偏跌，尚未經人工審核。' }} />
         </>
       )}
 

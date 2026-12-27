@@ -387,7 +387,7 @@ export default function ProductPage({ slug }: { slug: Slug }) {
         </nav>
         <section aria-label="AI 判讀" className="mt-4 rounded-2xl border-2 border-field bg-white p-4">
           <SignalLight {...signalOf(slug)} />
-          <p className="mt-2 text-[12px] text-ink-soft">AI 判讀，尚未經人工審核。紅色▲偏漲，綠色▼偏跌，灰色看不出方向。<a href="#quote-check" className="text-forest underline">到報價檢查看完整判讀</a></p>
+          <p className="mt-2 text-[12px] text-ink-soft">AI 判讀，尚未經人工審核。紅色上升線偏漲，綠色下降線偏跌，灰色看不出方向。<a href="#quote-check" className="text-forest underline">到報價檢查看完整判讀</a></p>
         </section>
         <Tabs label="看哪一種資料" items={[...tabs]} value={tab} onChange={setTab} />
         <div className="mt-4"><View key={slug} slug={slug} /></div>

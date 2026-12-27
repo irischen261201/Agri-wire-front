@@ -4,7 +4,7 @@ import FloatingTool from '../components/FloatingTool'
 import InstallApp from '../components/InstallApp'
 import { PlainList } from '../components/Parts'
 import PriceForecast from '../components/PriceForecast'
-import { SignalLight, signals, SignalTag } from '../components/Signal'
+import { SignalIcon, SignalLight, signals, SignalTag } from '../components/Signal'
 import WidgetCard from '../components/WidgetCard'
 import { isNative } from '../data/native'
 import { getReminder, QUOTE_STORE, read, saveReminder, write } from '../data/notices'
@@ -200,7 +200,7 @@ export default function QuoteCheck() {
             <div className="grid grid-cols-4 gap-2" role="group" aria-label="選商品">
               {products.map((p) => (
                 <button key={p.id} type="button" aria-pressed={p.id === pid} onClick={() => setPid(p.id)} className={`relative flex flex-col items-center px-1 py-2 text-[14px] ${pick(p.id === pid)}`}>
-                  <span role="img" aria-label={`AI 判讀${signals[p.signal.trend].label}`} className={`absolute top-1 right-1 flex h-5 w-5 items-center justify-center rounded-full text-[10px] ring-2 ring-white ${signals[p.signal.trend].solid}`}>{signals[p.signal.trend].mark}</span>
+                  <span role="img" aria-label={`AI 判讀${signals[p.signal.trend].label}`} className={`absolute top-1 right-1 flex h-5 w-5 items-center justify-center rounded-full ring-2 ring-white ${signals[p.signal.trend].solid}`}><SignalIcon trend={p.signal.trend} className="h-3.5 w-3.5" /></span>
                   <img src={p.image} alt="" className="h-11 w-14 object-contain" />
                   {p.name}
                 </button>
@@ -280,7 +280,7 @@ export default function QuoteCheck() {
             <div className="mt-3 rounded-2xl border-2 border-field bg-white p-5">
               <p className="mb-2 text-[13px] font-bold text-forest">AI 判讀</p>
               <SignalLight {...product.signal} />
-              <p className="mt-2 mb-4 border-b border-ink/10 pb-3 text-[13px] text-ink-soft">紅色▲是行情偏漲，綠色▼是偏跌，和股市一樣；灰色是看不出方向。行情漲，你的進價也會跟著變貴。</p>
+              <p className="mt-2 mb-4 border-b border-ink/10 pb-3 text-[13px] text-ink-soft">紅色上升線是行情偏漲，綠色下降線是偏跌，和股市一樣；灰色是看不出方向。行情漲，你的進價也會跟著變貴。</p>
               <PlainList items={product.aiReading} />
               <p className="mt-2 text-[12px] text-ink-soft">
                 Claude 於 {slash(product.readingDate)} 依下列官方資料撰寫，尚未經人工審核。上面的賠賺試算不使用這段文字。
