@@ -10,6 +10,7 @@ from scipy import ndimage
 
 ROOT = Path(__file__).resolve().parent.parent
 RES = ROOT / "android/app/src/main/res"
+IOS = ROOT / "ios/App"
 PAPER = (247, 245, 236, 255)
 
 
@@ -73,6 +74,14 @@ def main() -> None:
         splash = Image.new("RGB", (width, height), PAPER[:3])
         art = place(mark, side // 2, 1)
         splash.paste(art, ((width - art.width) // 2, (height - art.height) // 2), art)
+        splash.save(path)
+
+    app = IOS / "App/Assets.xcassets"
+    place(mark, 1024, 0.8, PAPER).convert("RGB").save(app / "AppIcon.appiconset/AppIcon-512@2x.png")
+    place(mark, 176, 1).save(IOS / "QuoteWidget/Assets.xcassets/Logo.imageset/logo.png")
+    # 手機會裁掉左右兩邊，圖案要小一點
+    splash = place(mark, 2732, 0.2, PAPER).convert("RGB")
+    for path in (app / "Splash.imageset").glob("*.png"):
         splash.save(path)
 
 
