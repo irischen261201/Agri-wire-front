@@ -1,6 +1,6 @@
 name: iPhone App
+# GitHub 的 Mac 主機常常排不到，會讓每個 PR 都變紅燈，所以只在需要時手動執行
 on:
-  pull_request:
   workflow_dispatch:
 permissions:
   contents: read
