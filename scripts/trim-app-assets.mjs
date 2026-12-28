@@ -7,4 +7,6 @@ const isCode = (f) => /\.(js|css)$/.test(f)
 const code = ['dist/index.html', ...files.filter(isCode)].map((f) => readFileSync(f, 'utf8')).join('\n')
 const unused = files.filter((f) => !isCode(f) && !code.includes(basename(f)))
 unused.forEach((f) => rmSync(f))
+// API 文件只給網站用
+rmSync('dist/api-docs.html')
 console.log(`刪掉 ${unused.length} 個沒用到的素材`)
