@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react'
 import { Capacitor } from '@capacitor/core'
 import { QuoteWidget } from '../data/native'
 
-const isAndroidApp = Capacitor.getPlatform() === 'android'
+const platform = Capacitor.getPlatform()
+const isAndroidApp = platform === 'android'
 
 /** 從 App 直接把小工具放到桌面，只有 Android 做得到；iPhone 要從主畫面自己加。 */
 export default function WidgetCard() {
@@ -24,6 +25,15 @@ export default function WidgetCard() {
     }
   }, [])
 
+  if (platform === 'ios') {
+    return (
+      <section id="widget" className="rounded-2xl border border-ink/10 bg-white p-5">
+        <h2 className="font-serif text-[20px] font-bold">桌面小工具</h2>
+        <p className="mt-2 text-[15px]">放在主畫面，不用打開 App 就看得到新消息和下次報價日。</p>
+        <p className="mt-2 text-[13px] text-ink-soft">長按主畫面空白處，按左上角的「編輯」或「＋」，選「加入小工具」，再找「蔬菜小道」。</p>
+      </section>
+    )
+  }
   if (!state) return null
 
   const manual = '請長按手機桌面空白處，選「小工具」，再找「蔬菜小道」。'
