@@ -68,3 +68,15 @@ npm run build    # 型別檢查＋打包到 dist/
 - 資料表在 `agri` schema，不會被 Supabase 的自動 API 開放。資料固定到 2026-11-30，由 `load.ts` 從 ETL repo 的固定版本載入。
 - 年度產量（農情調查、果品生產概況）放在 `supabase/data/`，由 `scripts/build_production_data.py` 從官方回應整理；農業部網站只接受臺灣的網路。
 - 測試 API 要有 PostgreSQL：`DATABASE_URL=… ETL_DATA=<ETL repo>/etl/data npm test`。會清空那個資料庫的 `agri` 和 `auth`，不要指到正式環境。沒設定時會略過。
+
+## 備份資料庫
+
+正式專案（agri-wire-push）每天臺北凌晨 3 點把資料複製到另一個 Supabase 專案（agri-wire-backup）。
+
+- 流程：`supabase/functions/backup` 讀出 21 張表、簽章後送出，`supabase/backup/functions/receive` 檢查簽章並暫存，最後由 `backup.apply` 一次換上。筆數或內容和正式資料庫不同時整次取消，保留上一次的備份。
+- `agri` 和 `public` 的資料表和正式專案相同。會變動的小表另外每天留一份在 `backup.history`，保留 30 天。每次備份的紀錄在 `backup.runs`。
+- 帳號只備份 id、電子郵件和登入方式，不含密碼。推播訂閱和金鑰不備份，換到新專案時要請使用者重新開啟通知。
+- 這是資料備份，網站不會自動切換過去。
+- 新增資料表時，要一起改 `send.ts` 的 `SOURCES`、`schema.sql` 的 `backup.apply`，並在備份專案建立同樣的表。
+- 重建備份專案：執行 `push_approval`、`data_api`、`agri_rls`、`production` 四個 migration，再執行 `supabase/backup/schema.sql`，部署 `receive`，最後把正式專案 `public.backup_config` 的 `public_key` 放進 `backup.config`。
+- 測試：`BACKUP_TEST_URL=<本機 PostgreSQL> ETL_DATA=<ETL repo>/etl/data npm test`。
