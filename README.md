@@ -2,6 +2,15 @@
 
 技術棧：React + TypeScript、Vite、Tailwind CSS v4（依 SRS）。
 
+## 相關 repo
+
+| repo | 放什麼 |
+|---|---|
+| Agri-wire-front（這裡） | 網站、手機 App、API 與推播程式 |
+| [Agri-wire](https://github.com/irischen261201/Agri-wire) | ETL 程式、資料規格、官方原始資料與清洗後資料表 |
+
+行情、供苗、氣象、貿易、颱風資料都來自 Agri-wire；線上 API 固定讀其中一個 commit（`supabase/functions/api/load.ts`），那邊更新後要改這個 commit 再重新部署。產量資料（DS03、DS04）放在這裡的 `supabase/data/`。
+
 ```bash
 npm install
 npm run dev      # 開發伺服器 http://localhost:5173
